@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="ChaptersTableViewCell" rowHeight="167" id="Xxw-Tr-uuo" customClass="ChaptersTableViewCell" customModule="Outdoor_iOS" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="415" height="167"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Xxw-Tr-uuo" id="KC4-jz-YbT">
+                <rect key="frame" x="0.0" y="0.0" width="415" height="167"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IV0-zN-d13" userLabel="Image View">
+                        <rect key="frame" x="20" y="20" width="375" height="127"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BackGround Image" translatesAutoresizingMaskIntoConstraints="NO" id="cqH-4i-P0S" userLabel="Background Image">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="127"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.59999999999999998" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Society" translatesAutoresizingMaskIntoConstraints="NO" id="Kzf-mv-gWn">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="127"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="cqH-4i-P0S" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" id="02L-Se-QQs"/>
+                            <constraint firstItem="cqH-4i-P0S" firstAttribute="leading" secondItem="IV0-zN-d13" secondAttribute="leading" id="3Ga-CJ-gqV"/>
+                            <constraint firstAttribute="bottom" secondItem="Kzf-mv-gWn" secondAttribute="bottom" id="93m-6g-L5Y"/>
+                            <constraint firstAttribute="trailing" secondItem="Kzf-mv-gWn" secondAttribute="trailing" id="Hsa-XZ-pJA"/>
+                            <constraint firstItem="Kzf-mv-gWn" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" id="ULf-Va-zy8"/>
+                            <constraint firstAttribute="trailing" secondItem="cqH-4i-P0S" secondAttribute="trailing" id="Wxp-8R-L2z"/>
+                            <constraint firstAttribute="bottom" secondItem="cqH-4i-P0S" secondAttribute="bottom" id="bm1-1g-QWL"/>
+                            <constraint firstItem="Kzf-mv-gWn" firstAttribute="leading" secondItem="IV0-zN-d13" secondAttribute="leading" id="cQU-Q3-jNq"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="IV0-zN-d13" secondAttribute="bottom" constant="20" id="JIj-Fx-cJr"/>
+                    <constraint firstItem="IV0-zN-d13" firstAttribute="top" secondItem="KC4-jz-YbT" secondAttribute="top" constant="20" id="MKw-qy-vkf"/>
+                    <constraint firstItem="IV0-zN-d13" firstAttribute="leading" secondItem="KC4-jz-YbT" secondAttribute="leading" constant="20" id="Y9g-8K-H6A"/>
+                    <constraint firstAttribute="trailing" secondItem="IV0-zN-d13" secondAttribute="trailing" constant="20" id="bec-j5-K3w"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="vaS-9V-5Ox"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="ContentView" destination="KC4-jz-YbT" id="1Ep-XV-quI"/>
+                <outlet property="contentImage" destination="Kzf-mv-gWn" id="Pxv-OP-Sdb"/>
+            </connections>
+            <point key="canvasLocation" x="-81.884057971014499" y="-39.174107142857139"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="BackGround Image" width="375" height="187"/>
+        <image name="Society" width="375" height="187"/>
+    </resources>
+</document>
