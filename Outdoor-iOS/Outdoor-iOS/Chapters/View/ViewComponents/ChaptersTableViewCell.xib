@@ -25,19 +25,16 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.59999999999999998" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Society" translatesAutoresizingMaskIntoConstraints="NO" id="Kzf-mv-gWn">
                                 <rect key="frame" x="0.0" y="0.0" width="375" height="288"/>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Society" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bqD-Uz-BeL">
-                                <rect key="frame" x="10" y="80" width="355" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="Ebo-5r-rdy"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="36"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Society" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bqD-Uz-BeL">
+                                <rect key="frame" x="10" y="80" width="355" height="36"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="BL6-lM-5sk">
-                                <rect key="frame" x="10" y="128" width="355" height="155"/>
-                                <mutableString key="text">orem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</mutableString>
-                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="BL6-lM-5sk">
+                                <rect key="frame" x="10" y="121" width="355" height="162"/>
+                                <string key="text">orem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</string>
+                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -51,7 +48,7 @@
                             <constraint firstItem="BL6-lM-5sk" firstAttribute="leading" secondItem="bqD-Uz-BeL" secondAttribute="leading" id="B6A-HY-VJ4"/>
                             <constraint firstItem="bqD-Uz-BeL" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" constant="80" id="Dou-GC-1rU"/>
                             <constraint firstAttribute="trailing" secondItem="Kzf-mv-gWn" secondAttribute="trailing" id="Hsa-XZ-pJA"/>
-                            <constraint firstItem="BL6-lM-5sk" firstAttribute="top" secondItem="bqD-Uz-BeL" secondAttribute="bottom" constant="8" symbolic="YES" id="R4D-QP-Xfd"/>
+                            <constraint firstItem="BL6-lM-5sk" firstAttribute="top" secondItem="bqD-Uz-BeL" secondAttribute="bottom" constant="5" id="R4D-QP-Xfd"/>
                             <constraint firstItem="Kzf-mv-gWn" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" id="ULf-Va-zy8"/>
                             <constraint firstAttribute="trailing" secondItem="cqH-4i-P0S" secondAttribute="trailing" id="Wxp-8R-L2z"/>
                             <constraint firstAttribute="bottom" secondItem="cqH-4i-P0S" secondAttribute="bottom" id="bm1-1g-QWL"/>
@@ -74,6 +71,8 @@
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
                 <outlet property="ContentView" destination="KC4-jz-YbT" id="1Ep-XV-quI"/>
+                <outlet property="chapterDesc" destination="BL6-lM-5sk" id="9Qd-1E-ML4"/>
+                <outlet property="chapterTitle" destination="bqD-Uz-BeL" id="0ik-dJ-loI"/>
                 <outlet property="contentImage" destination="Kzf-mv-gWn" id="Pxv-OP-Sdb"/>
             </connections>
             <point key="canvasLocation" x="-83.206106870229007" y="9.8591549295774659"/>

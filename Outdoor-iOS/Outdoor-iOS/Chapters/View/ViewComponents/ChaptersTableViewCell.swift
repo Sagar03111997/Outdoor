@@ -12,6 +12,9 @@ class ChaptersTableViewCell: UITableViewCell {
     @IBOutlet weak var ContentView: UIView!
     @IBOutlet weak var contentImage: UIImageView!
     
+    @IBOutlet weak var chapterTitle: UILabel!
+    @IBOutlet weak var chapterDesc: UILabel!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
 //        ContentView.layer.cornerRadius = 25
