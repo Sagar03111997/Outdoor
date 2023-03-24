@@ -10,6 +10,9 @@
 		1B00433329BEA07F000AF21D /* VedioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433229BEA07F000AF21D /* VedioViewController.swift */; };
 		1B00433529BEA0AA000AF21D /* AudioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433429BEA0AA000AF21D /* AudioViewController.swift */; };
 		1B00433729BEA0C3000AF21D /* PhotoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433629BEA0C3000AF21D /* PhotoViewController.swift */; };
+		1B52270F29CD5B2B000F385E /* GlobalConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52270E29CD5B2B000F385E /* GlobalConstant.swift */; };
+		1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271029CD5B3F000F385E /* UrlConstant.swift */; };
+		1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271229CD5B4D000F385E /* ColorConstant.swift */; };
 		1B5462EC29B809E30095AC64 /* ChaptersTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5462EA29B809E30095AC64 /* ChaptersTableViewCell.swift */; };
 		1B5462ED29B809E30095AC64 /* ChaptersTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1B5462EB29B809E30095AC64 /* ChaptersTableViewCell.xib */; };
 		1B564E1029ABAEB50037629F /* Chapters.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1B564E0F29ABAEB50037629F /* Chapters.storyboard */; };
@@ -32,6 +35,9 @@
 		1B00433229BEA07F000AF21D /* VedioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VedioViewController.swift; sourceTree = "<group>"; };
 		1B00433429BEA0AA000AF21D /* AudioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioViewController.swift; sourceTree = "<group>"; };
 		1B00433629BEA0C3000AF21D /* PhotoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewController.swift; sourceTree = "<group>"; };
+		1B52270E29CD5B2B000F385E /* GlobalConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstant.swift; sourceTree = "<group>"; };
+		1B52271029CD5B3F000F385E /* UrlConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrlConstant.swift; sourceTree = "<group>"; };
+		1B52271229CD5B4D000F385E /* ColorConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorConstant.swift; sourceTree = "<group>"; };
 		1B5462EA29B809E30095AC64 /* ChaptersTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersTableViewCell.swift; sourceTree = "<group>"; };
 		1B5462EB29B809E30095AC64 /* ChaptersTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChaptersTableViewCell.xib; sourceTree = "<group>"; };
 		1B564E0F29ABAEB50037629F /* Chapters.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Chapters.storyboard; sourceTree = "<group>"; };
@@ -63,6 +69,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1B52270D29CD5B01000F385E /* SupportingResources */ = {
+			isa = PBXGroup;
+			children = (
+				1B52270E29CD5B2B000F385E /* GlobalConstant.swift */,
+				1B52271029CD5B3F000F385E /* UrlConstant.swift */,
+				1B52271229CD5B4D000F385E /* ColorConstant.swift */,
+			);
+			path = SupportingResources;
+			sourceTree = "<group>";
+		};
 		1B5462E929B809C40095AC64 /* ViewComponents */ = {
 			isa = PBXGroup;
 			children = (
@@ -309,6 +325,7 @@
 		1BDF85C82998ABAF00FD5F7B /* Outdoor-iOS */ = {
 			isa = PBXGroup;
 			children = (
+				1B52270D29CD5B01000F385E /* SupportingResources */,
 				1B85065729BD1ED6007C9139 /* TabBar */,
 				1BC5820029BBC11A00625F14 /* PointOfinterest */,
 				1B564E0929ABAE3B0037629F /* Chapters */,
@@ -401,9 +418,12 @@
 				1B85066129BD204B007C9139 /* TabBarViewController.swift in Sources */,
 				1B85065529BCEA92007C9139 /* PointOfInterestTableViewCell.swift in Sources */,
 				1B564E1229ABAF1B0037629F /* ChaptersViewController.swift in Sources */,
+				1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */,
+				1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */,
 				1BDF85CE2998ABAF00FD5F7B /* ViewController.swift in Sources */,
 				1B5462EC29B809E30095AC64 /* ChaptersTableViewCell.swift in Sources */,
 				1BDF85CA2998ABAF00FD5F7B /* AppDelegate.swift in Sources */,
+				1B52270F29CD5B2B000F385E /* GlobalConstant.swift in Sources */,
 				1BC5820A29BBC49A00625F14 /* PointOfInterestViewController.swift in Sources */,
 				1B00433329BEA07F000AF21D /* VedioViewController.swift in Sources */,
 				1BDF85CC2998ABAF00FD5F7B /* SceneDelegate.swift in Sources */,
