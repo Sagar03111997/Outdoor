@@ -23,7 +23,7 @@ class PointOfInterestTableViewCell: UITableViewCell {
         interestImageView.layer.cornerRadius = 25
         interestImageView.layer.borderWidth = 0.2
         mainView.layer.shadowColor = UIColor.black.cgColor
-        mainView.layer.shadowOpacity = 0.2
+        mainView.layer.shadowOpacity = 0.75
         mainView.layer.shadowOffset = .zero
         mainView.layer.shadowRadius = 1
         

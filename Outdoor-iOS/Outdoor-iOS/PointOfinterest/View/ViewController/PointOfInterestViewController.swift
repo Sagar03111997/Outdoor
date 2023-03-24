@@ -10,27 +10,49 @@ import UIKit
 class PointOfInterestViewController: UIViewController {
     
     // MARK:- IBOutlets
-
+    
     @IBOutlet weak var TableViewPointOfInterest: UITableView!
     
     // MARK:- Variable Declaration
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.navigationItem.title = "Point Of Interest"
         doIntialSsetup()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        navigationBarSetup()
+    }
+    
+    func navigationBarSetup() {
+        self.navigationItem.title = "Point Of Interest"
+        // Set the tint color of the Back button in the navigation bar
+        navigationItem.backBarButtonItem?.tintColor = UIColor.red
+
+//        self.navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(named: "Back Button"), style: .plain, target: self, action: #selector(navigationButtonTapped))
+        
+    }
+        
+    
+//    @objc func navigationButtonTapped() {
+//        self.navigationController?.popViewController(animated: true)
+//    }
+    
+    
     func doIntialSsetup() {
+        let backButton = UIBarButtonItem()
+        backButton.title = ""
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backButton
         tableViewSetup()
     }
+    
     
     func tableViewSetup() {
         TableViewPointOfInterest.delegate = self
         TableViewPointOfInterest.dataSource = self
         TableViewPointOfInterest.register(UINib(nibName: "PointOfInterestTableViewCell", bundle: nil), forCellReuseIdentifier: "PointOfInterestTableViewCell")
     }
-
+    
 }
 
 extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSource {

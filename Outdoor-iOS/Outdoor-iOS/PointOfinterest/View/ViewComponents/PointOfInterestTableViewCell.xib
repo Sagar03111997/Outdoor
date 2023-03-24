@@ -18,16 +18,16 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ttr-tm-23L" userLabel="Main View">
-                        <rect key="frame" x="10" y="10" width="395" height="260"/>
+                        <rect key="frame" x="20" y="10" width="375" height="300"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Best Foodie" translatesAutoresizingMaskIntoConstraints="NO" id="mP3-Qt-4Oy">
-                                <rect key="frame" x="0.0" y="0.0" width="395" height="180"/>
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="200"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="180" id="p6q-Fb-esi"/>
+                                    <constraint firstAttribute="height" constant="200" id="p6q-Fb-esi"/>
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="America’s Best Foodie Cities America’s Best Foodie Cities" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="taE-BI-fme">
-                                <rect key="frame" x="5" y="190" width="395" height="60"/>
+                                <rect key="frame" x="5" y="210" width="375" height="80"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                 <color key="textColor" red="0.090196078431372548" green="0.77647058823529413" blue="0.60784313725490191" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
@@ -41,7 +41,7 @@
                             <constraint firstItem="taE-BI-fme" firstAttribute="trailing" secondItem="mP3-Qt-4Oy" secondAttribute="trailing" constant="5" id="q1q-dV-c62"/>
                             <constraint firstItem="taE-BI-fme" firstAttribute="leading" secondItem="mP3-Qt-4Oy" secondAttribute="leading" constant="5" id="qdV-wF-Hyd"/>
                             <constraint firstItem="mP3-Qt-4Oy" firstAttribute="leading" secondItem="ttr-tm-23L" secondAttribute="leading" id="rY4-xh-tyU"/>
-                            <constraint firstAttribute="height" constant="260" id="tGQ-BD-CgS"/>
+                            <constraint firstAttribute="height" constant="300" id="tGQ-BD-CgS"/>
                             <constraint firstItem="taE-BI-fme" firstAttribute="top" secondItem="mP3-Qt-4Oy" secondAttribute="bottom" constant="10" id="v3C-6T-dGo"/>
                         </constraints>
                     </view>
@@ -49,9 +49,9 @@
                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
                     <constraint firstItem="ttr-tm-23L" firstAttribute="top" secondItem="7vh-tZ-uxN" secondAttribute="top" constant="10" id="3RY-1H-yt9"/>
-                    <constraint firstAttribute="trailing" secondItem="ttr-tm-23L" secondAttribute="trailing" constant="10" id="BTI-vq-ZSb"/>
+                    <constraint firstAttribute="trailing" secondItem="ttr-tm-23L" secondAttribute="trailing" constant="20" id="BTI-vq-ZSb"/>
                     <constraint firstAttribute="bottom" secondItem="ttr-tm-23L" secondAttribute="bottom" constant="10" id="vbW-Lq-TLh"/>
-                    <constraint firstItem="ttr-tm-23L" firstAttribute="leading" secondItem="7vh-tZ-uxN" secondAttribute="leading" constant="10" id="yKm-Co-KAc"/>
+                    <constraint firstItem="ttr-tm-23L" firstAttribute="leading" secondItem="7vh-tZ-uxN" secondAttribute="leading" constant="20" id="yKm-Co-KAc"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="qHo-wN-QxJ"/>

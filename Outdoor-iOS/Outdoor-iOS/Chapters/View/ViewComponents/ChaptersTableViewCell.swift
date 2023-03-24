@@ -16,6 +16,11 @@ class ChaptersTableViewCell: UITableViewCell {
         super.awakeFromNib()
 //        ContentView.layer.cornerRadius = 25
 //        contentImage.layer.cornerRadius = 25
+        ContentView.layer.shadowColor = UIColor.black.cgColor
+        ContentView.layer.shadowOpacity = 0.75
+        ContentView.layer.shadowOffset = .zero
+        ContentView.layer.shadowRadius = 1
+        contentImage.layer.cornerRadius = 25
         
     }
 

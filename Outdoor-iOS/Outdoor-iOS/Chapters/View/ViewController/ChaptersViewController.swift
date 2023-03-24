@@ -17,7 +17,6 @@ class ChaptersViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.navigationItem.title = "Chapters"
         doIntialSsetup()
     }
     
@@ -26,6 +25,10 @@ class ChaptersViewController: UIViewController {
         chapterTableView.dataSource = self
         chapterTableView.register(UINib(nibName: "ChaptersTableViewCell", bundle: nil), forCellReuseIdentifier: "ChaptersTableViewCell")
         
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        self.navigationItem.title = "Chapters"
     }
     
 }
@@ -46,6 +49,7 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
         let storyboard = UIStoryboard.init(name: "pointOfInterest", bundle: nil)
         let controller = storyboard.instantiateViewController(withIdentifier: "pointOfInterest")
         guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+        self.navigationItem.title = ""
         navigationController.pushViewController(controller, animated: false)
     }
     

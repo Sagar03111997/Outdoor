@@ -29,13 +29,8 @@ class ViewController: UIViewController {
         let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
         let controller = storyboard.instantiateViewController(withIdentifier: "Chapters")
         guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+        self.navigationItem.title = ""
         navigationController.pushViewController(controller, animated: false)
-        
-//        let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
-//        guard let allSet = storyboard.instantiateViewController(withIdentifier: "Chapters") as? ChaptersViewController else { return }
-//        allSet.modalPresentationStyle = UIModalPresentationStyle.overCurrentContext
-//        allSet.modalTransitionStyle = UIModalTransitionStyle.crossDissolve
-//        self.present(allSet, animated: false, completion: nil)
         
     }
     
