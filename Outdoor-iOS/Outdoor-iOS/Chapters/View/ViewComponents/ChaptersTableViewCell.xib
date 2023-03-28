@@ -4,82 +4,79 @@
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="ChaptersTableViewCell" rowHeight="308" id="Xxw-Tr-uuo" customClass="ChaptersTableViewCell" customModule="Outdoor_iOS" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="415" height="308"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="ChaptersTableViewCell" rowHeight="634" id="NLs-kX-Pol" customClass="ChaptersTableViewCell" customModule="Outdoor_iOS" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="412" height="501"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Xxw-Tr-uuo" id="KC4-jz-YbT">
-                <rect key="frame" x="0.0" y="0.0" width="415" height="308"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="NLs-kX-Pol" id="h0B-Kt-wxu">
+                <rect key="frame" x="0.0" y="0.0" width="412" height="501"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IV0-zN-d13" userLabel="Image View">
-                        <rect key="frame" x="20" y="10" width="375" height="288"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WZY-Lk-MQr" userLabel="Main View">
+                        <rect key="frame" x="20" y="10" width="372" height="481"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BackGround Image" translatesAutoresizingMaskIntoConstraints="NO" id="cqH-4i-P0S" userLabel="Background Image">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="288"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Best Foodie" translatesAutoresizingMaskIntoConstraints="NO" id="WXx-rl-2tt">
+                                <rect key="frame" x="0.0" y="0.0" width="372" height="300"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="300" id="fIK-q4-SPO"/>
+                                </constraints>
                             </imageView>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.59999999999999998" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Society" translatesAutoresizingMaskIntoConstraints="NO" id="Kzf-mv-gWn">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="288"/>
-                            </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Society" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bqD-Uz-BeL">
-                                <rect key="frame" x="10" y="80" width="355" height="36"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" text="America’s Best Foodie Cities " textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="ZBr-tE-PeP">
+                                <rect key="frame" x="5" y="320" width="372" height="30"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
+                                <color key="textColor" red="0.090196078430000007" green="0.77647058820000003" blue="0.60784313729999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="BL6-lM-5sk">
-                                <rect key="frame" x="10" y="121" width="355" height="162"/>
-                                <string key="text">orem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</string>
-                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.69999999999999996" translatesAutoresizingMaskIntoConstraints="NO" id="h8P-G3-yNt">
+                                <rect key="frame" x="5" y="360" width="362" height="111"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
-                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="cqH-4i-P0S" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" id="02L-Se-QQs"/>
-                            <constraint firstItem="cqH-4i-P0S" firstAttribute="leading" secondItem="IV0-zN-d13" secondAttribute="leading" id="3Ga-CJ-gqV"/>
-                            <constraint firstAttribute="bottom" secondItem="BL6-lM-5sk" secondAttribute="bottom" constant="5" id="5dj-X5-Ebk"/>
-                            <constraint firstAttribute="bottom" secondItem="Kzf-mv-gWn" secondAttribute="bottom" id="93m-6g-L5Y"/>
-                            <constraint firstItem="BL6-lM-5sk" firstAttribute="leading" secondItem="bqD-Uz-BeL" secondAttribute="leading" id="B6A-HY-VJ4"/>
-                            <constraint firstItem="bqD-Uz-BeL" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" constant="80" id="Dou-GC-1rU"/>
-                            <constraint firstAttribute="trailing" secondItem="Kzf-mv-gWn" secondAttribute="trailing" id="Hsa-XZ-pJA"/>
-                            <constraint firstItem="BL6-lM-5sk" firstAttribute="top" secondItem="bqD-Uz-BeL" secondAttribute="bottom" constant="5" id="R4D-QP-Xfd"/>
-                            <constraint firstItem="Kzf-mv-gWn" firstAttribute="top" secondItem="IV0-zN-d13" secondAttribute="top" id="ULf-Va-zy8"/>
-                            <constraint firstAttribute="trailing" secondItem="cqH-4i-P0S" secondAttribute="trailing" id="Wxp-8R-L2z"/>
-                            <constraint firstAttribute="bottom" secondItem="cqH-4i-P0S" secondAttribute="bottom" id="bm1-1g-QWL"/>
-                            <constraint firstItem="Kzf-mv-gWn" firstAttribute="leading" secondItem="IV0-zN-d13" secondAttribute="leading" id="cQU-Q3-jNq"/>
-                            <constraint firstAttribute="trailing" secondItem="bqD-Uz-BeL" secondAttribute="trailing" constant="10" id="f5g-A5-jmB"/>
-                            <constraint firstItem="bqD-Uz-BeL" firstAttribute="leading" secondItem="IV0-zN-d13" secondAttribute="leading" constant="10" id="wC2-2J-j46"/>
-                            <constraint firstItem="BL6-lM-5sk" firstAttribute="trailing" secondItem="bqD-Uz-BeL" secondAttribute="trailing" id="wdT-H2-acP"/>
+                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="top" secondItem="WXx-rl-2tt" secondAttribute="bottom" constant="20" id="CUQ-QU-dVk"/>
+                            <constraint firstAttribute="trailing" secondItem="WXx-rl-2tt" secondAttribute="trailing" id="ErL-Wd-inJ"/>
+                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="trailing" secondItem="h8P-G3-yNt" secondAttribute="trailing" constant="10" id="G1r-6O-fh8"/>
+                            <constraint firstItem="h8P-G3-yNt" firstAttribute="top" secondItem="ZBr-tE-PeP" secondAttribute="bottom" constant="10" id="Hdh-QF-P6U"/>
+                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="trailing" secondItem="WXx-rl-2tt" secondAttribute="trailing" constant="5" id="Iu8-E2-XLb"/>
+                            <constraint firstItem="WXx-rl-2tt" firstAttribute="top" secondItem="WZY-Lk-MQr" secondAttribute="top" id="TJx-D5-60B"/>
+                            <constraint firstItem="h8P-G3-yNt" firstAttribute="leading" secondItem="ZBr-tE-PeP" secondAttribute="leading" id="WGl-34-Gcp"/>
+                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="leading" secondItem="WXx-rl-2tt" secondAttribute="leading" constant="5" id="jdN-rs-TMI"/>
+                            <constraint firstAttribute="bottom" secondItem="h8P-G3-yNt" secondAttribute="bottom" constant="10" id="ssl-xn-MuW"/>
+                            <constraint firstItem="WXx-rl-2tt" firstAttribute="leading" secondItem="WZY-Lk-MQr" secondAttribute="leading" id="vIa-WZ-7E2"/>
                         </constraints>
                     </view>
                 </subviews>
                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
-                    <constraint firstAttribute="bottom" secondItem="IV0-zN-d13" secondAttribute="bottom" constant="10" id="JIj-Fx-cJr"/>
-                    <constraint firstItem="IV0-zN-d13" firstAttribute="top" secondItem="KC4-jz-YbT" secondAttribute="top" constant="10" id="MKw-qy-vkf"/>
-                    <constraint firstItem="IV0-zN-d13" firstAttribute="leading" secondItem="KC4-jz-YbT" secondAttribute="leading" constant="20" id="Y9g-8K-H6A"/>
-                    <constraint firstAttribute="trailing" secondItem="IV0-zN-d13" secondAttribute="trailing" constant="20" id="bec-j5-K3w"/>
+                    <constraint firstAttribute="trailing" secondItem="WZY-Lk-MQr" secondAttribute="trailing" constant="20" id="LPk-W7-84j"/>
+                    <constraint firstAttribute="bottom" secondItem="WZY-Lk-MQr" secondAttribute="bottom" constant="10" id="Qg6-Bz-GCW"/>
+                    <constraint firstItem="WZY-Lk-MQr" firstAttribute="leading" secondItem="h0B-Kt-wxu" secondAttribute="leading" constant="20" id="wZP-sM-5DN"/>
+                    <constraint firstItem="WZY-Lk-MQr" firstAttribute="top" secondItem="h0B-Kt-wxu" secondAttribute="top" constant="10" id="xGm-m6-Xf8"/>
                 </constraints>
             </tableViewCellContentView>
-            <viewLayoutGuide key="safeArea" id="vaS-9V-5Ox"/>
+            <viewLayoutGuide key="safeArea" id="bl8-yU-uYu"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
-                <outlet property="ContentView" destination="KC4-jz-YbT" id="1Ep-XV-quI"/>
-                <outlet property="chapterDesc" destination="BL6-lM-5sk" id="9Qd-1E-ML4"/>
-                <outlet property="chapterTitle" destination="bqD-Uz-BeL" id="0ik-dJ-loI"/>
-                <outlet property="contentImage" destination="Kzf-mv-gWn" id="Pxv-OP-Sdb"/>
+                <outlet property="chapterDesc" destination="h8P-G3-yNt" id="n7H-Fd-4v1"/>
+                <outlet property="chapterTitle" destination="ZBr-tE-PeP" id="U05-TM-7Qf"/>
+                <outlet property="contentImage" destination="WXx-rl-2tt" id="oyB-Pp-VBO"/>
+                <outlet property="mainView" destination="WZY-Lk-MQr" id="aC7-9s-1Xk"/>
             </connections>
-            <point key="canvasLocation" x="-83.206106870229007" y="9.8591549295774659"/>
+            <point key="canvasLocation" x="-435" y="-110"/>
         </tableViewCell>
     </objects>
     <resources>
-        <image name="BackGround Image" width="375" height="187"/>
-        <image name="Society" width="375" height="187"/>
+        <image name="Best Foodie" width="325" height="203"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

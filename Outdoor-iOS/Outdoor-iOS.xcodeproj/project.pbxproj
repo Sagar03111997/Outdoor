@@ -42,8 +42,8 @@
 		1B52270E29CD5B2B000F385E /* GlobalConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstant.swift; sourceTree = "<group>"; };
 		1B52271029CD5B3F000F385E /* UrlConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrlConstant.swift; sourceTree = "<group>"; };
 		1B52271229CD5B4D000F385E /* ColorConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorConstant.swift; sourceTree = "<group>"; };
-		1B52271429CD6177000F385E /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Service.swift; path = "Outdoor-iOS/SupportingResources/Service.swift"; sourceTree = SOURCE_ROOT; };
-		1B52271629CE0936000F385E /* ChaptersData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChaptersData.swift; path = "Outdoor-iOS/SupportingResources/ChaptersData.swift"; sourceTree = SOURCE_ROOT; };
+		1B52271429CD6177000F385E /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Service.swift; path = "Outdoor-iOS/Chapters/Model/Service.swift"; sourceTree = SOURCE_ROOT; };
+		1B52271629CE0936000F385E /* ChaptersData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChaptersData.swift; path = "Outdoor-iOS/Chapters/Model/ChaptersData.swift"; sourceTree = SOURCE_ROOT; };
 		1B5462EA29B809E30095AC64 /* ChaptersTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersTableViewCell.swift; sourceTree = "<group>"; };
 		1B5462EB29B809E30095AC64 /* ChaptersTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChaptersTableViewCell.xib; sourceTree = "<group>"; };
 		1B564E0F29ABAEB50037629F /* Chapters.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Chapters.storyboard; sourceTree = "<group>"; };
@@ -78,6 +78,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1B3AF8E929CF9CED006CFD72 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				1B52271429CD6177000F385E /* Service.swift */,
+				1B52271629CE0936000F385E /* ChaptersData.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
 		1B52270D29CD5B01000F385E /* SupportingResources */ = {
 			isa = PBXGroup;
 			children = (
@@ -149,20 +158,10 @@
 		1B564E0929ABAE3B0037629F /* Chapters */ = {
 			isa = PBXGroup;
 			children = (
-				1B564E0A29ABAE450037629F /* Model */,
+				1B3AF8E929CF9CED006CFD72 /* Model */,
 				1B564E0B29ABAE4B0037629F /* View */,
-				1B564E0C29ABAE580037629F /* Presenter */,
 			);
 			path = Chapters;
-			sourceTree = "<group>";
-		};
-		1B564E0A29ABAE450037629F /* Model */ = {
-			isa = PBXGroup;
-			children = (
-				1B52271429CD6177000F385E /* Service.swift */,
-				1B52271629CE0936000F385E /* ChaptersData.swift */,
-			);
-			path = Model;
 			sourceTree = "<group>";
 		};
 		1B564E0B29ABAE4B0037629F /* View */ = {
@@ -173,13 +172,6 @@
 				1B564E0D29ABAE8F0037629F /* StoryBoard */,
 			);
 			path = View;
-			sourceTree = "<group>";
-		};
-		1B564E0C29ABAE580037629F /* Presenter */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Presenter;
 			sourceTree = "<group>";
 		};
 		1B564E0D29ABAE8F0037629F /* StoryBoard */ = {
@@ -262,24 +254,8 @@
 			isa = PBXGroup;
 			children = (
 				1BC5820329BBC18200625F14 /* View */,
-				1BC5820229BBC16D00625F14 /* Presenter */,
-				1BC5820129BBC12D00625F14 /* Model */,
 			);
 			path = PointOfinterest;
-			sourceTree = "<group>";
-		};
-		1BC5820129BBC12D00625F14 /* Model */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Model;
-			sourceTree = "<group>";
-		};
-		1BC5820229BBC16D00625F14 /* Presenter */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Presenter;
 			sourceTree = "<group>";
 		};
 		1BC5820329BBC18200625F14 /* View */ = {

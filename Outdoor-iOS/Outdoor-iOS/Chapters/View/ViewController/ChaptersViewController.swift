@@ -60,6 +60,9 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
         let chapters = chapters[indexPath.row]
         cell.chapterTitle.text = chapters.title
         cell.chapterDesc.text = chapters.description
+        if let url = chapters.imageURL {
+            cell.loadImageFromUrl(url: url)
+        }
         return cell
         
     }
