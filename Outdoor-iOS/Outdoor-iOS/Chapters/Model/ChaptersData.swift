@@ -9,7 +9,7 @@ import Foundation
 import Alamofire
 
 struct ChaptersData: Decodable {
-    var id: Int? = 0
+    var id: Int = 0
     var description: String? = ""
     var title: String? = ""
     var thumbnailImageURL: String? = ""

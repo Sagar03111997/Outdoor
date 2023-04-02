@@ -57,6 +57,7 @@
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
                 <outlet property="interestImageView" destination="mP3-Qt-4Oy" id="gQJ-LP-VeS"/>
+                <outlet property="lblTitle" destination="taE-BI-fme" id="DPb-QC-R8a"/>
                 <outlet property="mainView" destination="ttr-tm-23L" id="Ddj-J7-onn"/>
             </connections>
             <point key="canvasLocation" x="-107.63358778625954" y="-54.929577464788736"/>
