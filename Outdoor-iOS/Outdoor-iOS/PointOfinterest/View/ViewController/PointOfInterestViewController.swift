@@ -12,12 +12,15 @@ class PointOfInterestViewController: UIViewController {
     // MARK:- IBOutlets
     
     @IBOutlet weak var TableViewPointOfInterest: UITableView!
+    var individualChapterData: ChaptersData?
+    
     
     // MARK:- Variable Declaration
     
     override func viewDidLoad() {
         super.viewDidLoad()
         doIntialSsetup()
+        print("Chapters data", individualChapterData)
     }
     
     override func viewWillAppear(_ animated: Bool) {

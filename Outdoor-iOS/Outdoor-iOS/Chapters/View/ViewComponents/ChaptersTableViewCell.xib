@@ -27,30 +27,57 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" text="America’s Best Foodie Cities " textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="ZBr-tE-PeP">
-                                <rect key="frame" x="5" y="320" width="372" height="30"/>
+                                <rect key="frame" x="10" y="320" width="352" height="30"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
                                 <color key="textColor" red="0.090196078430000007" green="0.77647058820000003" blue="0.60784313729999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.69999999999999996" translatesAutoresizingMaskIntoConstraints="NO" id="h8P-G3-yNt">
-                                <rect key="frame" x="5" y="360" width="362" height="111"/>
+                                <rect key="frame" x="10" y="360" width="352" height="20.333333333333314"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jWq-Zi-EXl">
+                                <rect key="frame" x="10" y="388" width="352" height="83"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <attributedString key="attributedTitle">
+                                        <fragment content="Show More">
+                                            <attributes>
+                                                <color key="NSColor" red="0.1798059642" green="0.36946353320000003" blue="0.66792827840000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <font key="NSFont" size="12" name="Helvetica"/>
+                                                <font key="NSOriginalFont" size="12" name="Helvetica"/>
+                                                <shadow key="NSShadow" blurRadius="10">
+                                                    <size key="offset" width="9.1848509936051484e-17" height="1.5"/>
+                                                    <color key="color" red="0.0" green="0.0" blue="0.0" alpha="0.33333333333333331" colorSpace="calibratedRGB"/>
+                                                </shadow>
+                                                <integer key="NSUnderline" value="1"/>
+                                                <color key="NSUnderlineColor" red="0.1798059642" green="0.36946353320000003" blue="0.66792827840000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="btnReadMoreTapped:" destination="NLs-kX-Pol" eventType="touchUpInside" id="68G-qI-WOc"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="top" secondItem="WXx-rl-2tt" secondAttribute="bottom" constant="20" id="CUQ-QU-dVk"/>
+                            <constraint firstAttribute="bottom" secondItem="jWq-Zi-EXl" secondAttribute="bottom" constant="10" id="8HN-NW-8YE"/>
+                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="leading" secondItem="WZY-Lk-MQr" secondAttribute="leading" constant="10" id="9gi-dg-YQH"/>
                             <constraint firstAttribute="trailing" secondItem="WXx-rl-2tt" secondAttribute="trailing" id="ErL-Wd-inJ"/>
-                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="trailing" secondItem="h8P-G3-yNt" secondAttribute="trailing" constant="10" id="G1r-6O-fh8"/>
-                            <constraint firstItem="h8P-G3-yNt" firstAttribute="top" secondItem="ZBr-tE-PeP" secondAttribute="bottom" constant="10" id="Hdh-QF-P6U"/>
-                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="trailing" secondItem="WXx-rl-2tt" secondAttribute="trailing" constant="5" id="Iu8-E2-XLb"/>
+                            <constraint firstItem="h8P-G3-yNt" firstAttribute="trailing" secondItem="ZBr-tE-PeP" secondAttribute="trailing" id="NDD-03-wXX"/>
                             <constraint firstItem="WXx-rl-2tt" firstAttribute="top" secondItem="WZY-Lk-MQr" secondAttribute="top" id="TJx-D5-60B"/>
-                            <constraint firstItem="h8P-G3-yNt" firstAttribute="leading" secondItem="ZBr-tE-PeP" secondAttribute="leading" id="WGl-34-Gcp"/>
-                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="leading" secondItem="WXx-rl-2tt" secondAttribute="leading" constant="5" id="jdN-rs-TMI"/>
-                            <constraint firstAttribute="bottom" secondItem="h8P-G3-yNt" secondAttribute="bottom" constant="10" id="ssl-xn-MuW"/>
+                            <constraint firstItem="jWq-Zi-EXl" firstAttribute="top" secondItem="h8P-G3-yNt" secondAttribute="bottom" constant="7.6666666666666856" id="Vdl-6b-nts"/>
+                            <constraint firstItem="ZBr-tE-PeP" firstAttribute="top" secondItem="WXx-rl-2tt" secondAttribute="bottom" constant="20" id="dbM-TC-ipv"/>
+                            <constraint firstItem="jWq-Zi-EXl" firstAttribute="leading" secondItem="h8P-G3-yNt" secondAttribute="leading" id="f00-dC-Qfn"/>
+                            <constraint firstItem="h8P-G3-yNt" firstAttribute="leading" secondItem="ZBr-tE-PeP" secondAttribute="leading" id="gnW-LI-C2g"/>
+                            <constraint firstAttribute="trailing" secondItem="ZBr-tE-PeP" secondAttribute="trailing" constant="10" id="kDX-RF-pZ8"/>
+                            <constraint firstItem="h8P-G3-yNt" firstAttribute="top" secondItem="ZBr-tE-PeP" secondAttribute="bottom" constant="10" id="nV7-WW-Cga"/>
                             <constraint firstItem="WXx-rl-2tt" firstAttribute="leading" secondItem="WZY-Lk-MQr" secondAttribute="leading" id="vIa-WZ-7E2"/>
+                            <constraint firstItem="jWq-Zi-EXl" firstAttribute="trailing" secondItem="h8P-G3-yNt" secondAttribute="trailing" id="xX2-9I-svH"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -65,12 +92,13 @@
             <viewLayoutGuide key="safeArea" id="bl8-yU-uYu"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
+                <outlet property="btnReadMore" destination="jWq-Zi-EXl" id="Mmy-CO-kgG"/>
                 <outlet property="chapterDesc" destination="h8P-G3-yNt" id="n7H-Fd-4v1"/>
                 <outlet property="chapterTitle" destination="ZBr-tE-PeP" id="U05-TM-7Qf"/>
                 <outlet property="contentImage" destination="WXx-rl-2tt" id="oyB-Pp-VBO"/>
                 <outlet property="mainView" destination="WZY-Lk-MQr" id="aC7-9s-1Xk"/>
             </connections>
-            <point key="canvasLocation" x="-435" y="-110"/>
+            <point key="canvasLocation" x="-435.1145038167939" y="-110.21126760563381"/>
         </tableViewCell>
     </objects>
     <resources>
