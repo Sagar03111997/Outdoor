@@ -66,6 +66,7 @@
                     <navigationItem key="navigationItem" id="Pnw-U5-zLQ"/>
                     <connections>
                         <outlet property="btnExplore" destination="jDc-5N-7uN" id="c95-Ny-FFO"/>
+                        <outlet property="lblQuote" destination="Y5g-2o-ds5" id="xNR-nL-2mk"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

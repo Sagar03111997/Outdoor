@@ -37,19 +37,6 @@ class ChaptersViewController: UIViewController {
     
     // MARK: Api Calling
     func getChaptersData() {
-        //        let service = Service(baseUrl: "http://localhost:8000/api/")
-        //        service.getAllCountryNameFrom(endPoint: "chapters")
-        //        service.completionHandler { [weak self] (chaptersData, status, message) in
-        //            if status {
-        //                guard let self = self else {return}
-        //                guard let chapters = chaptersData else {return}
-        //                self.chapters = chapters
-        //                DispatchQueue.main.async {
-        //                    self.chapterTableView.reloadData()
-        //                }
-        //            }
-        //        }
-        
         networker.getChapters { [weak self] (chaptersData, status, message, error) -> (Void) in
             if let _ = error {
                 return

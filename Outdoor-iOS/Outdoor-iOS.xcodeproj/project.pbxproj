@@ -34,6 +34,8 @@
 		1BDF85D62998ABB000FD5F7B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1BDF85D42998ABB000FD5F7B /* LaunchScreen.storyboard */; };
 		1BF67C2D29D9514A00B235A8 /* PointOfInterestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF67C2C29D9514A00B235A8 /* PointOfInterestModel.swift */; };
 		1BF67C2F29D9520600B235A8 /* PointOfInterestData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF67C2E29D9520600B235A8 /* PointOfInterestData.swift */; };
+		1BF67C3129DA3D2700B235A8 /* HomeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF67C3029DA3D2700B235A8 /* HomeModel.swift */; };
+		1BF67C3329DA3D6A00B235A8 /* HomeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF67C3229DA3D6A00B235A8 /* HomeData.swift */; };
 		3B482397021C0CD895689D37 /* Pods_Outdoor_iOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B8454F2D7209DCB6E674771E /* Pods_Outdoor_iOS.framework */; };
 /* End PBXBuildFile section */
 
@@ -68,6 +70,8 @@
 		1BDF85D72998ABB000FD5F7B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1BF67C2C29D9514A00B235A8 /* PointOfInterestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestModel.swift; sourceTree = "<group>"; };
 		1BF67C2E29D9520600B235A8 /* PointOfInterestData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestData.swift; sourceTree = "<group>"; };
+		1BF67C3029DA3D2700B235A8 /* HomeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeModel.swift; sourceTree = "<group>"; };
+		1BF67C3229DA3D6A00B235A8 /* HomeData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeData.swift; sourceTree = "<group>"; };
 		4DCF1F274959977D8C88629D /* Pods-Outdoor-iOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Outdoor-iOS.debug.xcconfig"; path = "Target Support Files/Pods-Outdoor-iOS/Pods-Outdoor-iOS.debug.xcconfig"; sourceTree = "<group>"; };
 		B8454F2D7209DCB6E674771E /* Pods_Outdoor_iOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Outdoor_iOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -118,7 +122,6 @@
 			children = (
 				1B564E0429ABA9D80037629F /* Model */,
 				1B564E0529ABA9E10037629F /* View */,
-				1B564E0629ABA9E80037629F /* Presenter */,
 			);
 			name = Home;
 			sourceTree = "<group>";
@@ -126,6 +129,8 @@
 		1B564E0429ABA9D80037629F /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				1BF67C3029DA3D2700B235A8 /* HomeModel.swift */,
+				1BF67C3229DA3D6A00B235A8 /* HomeData.swift */,
 			);
 			name = Model;
 			sourceTree = "<group>";
@@ -137,13 +142,6 @@
 				1B564E0829ABAA080037629F /* StoryBoard */,
 			);
 			name = View;
-			sourceTree = "<group>";
-		};
-		1B564E0629ABA9E80037629F /* Presenter */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Presenter;
 			sourceTree = "<group>";
 		};
 		1B564E0729ABA9FF0037629F /* ViewController */ = {
@@ -490,8 +488,10 @@
 				1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */,
 				1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */,
 				1BDF85CE2998ABAF00FD5F7B /* ViewController.swift in Sources */,
+				1BF67C3129DA3D2700B235A8 /* HomeModel.swift in Sources */,
 				1B12737B29D3F61A00C984C9 /* ChaptersModel.swift in Sources */,
 				1B5462EC29B809E30095AC64 /* ChaptersTableViewCell.swift in Sources */,
+				1BF67C3329DA3D6A00B235A8 /* HomeData.swift in Sources */,
 				1BDF85CA2998ABAF00FD5F7B /* AppDelegate.swift in Sources */,
 				1BF67C2D29D9514A00B235A8 /* PointOfInterestModel.swift in Sources */,
 				1B52270F29CD5B2B000F385E /* GlobalConstant.swift in Sources */,

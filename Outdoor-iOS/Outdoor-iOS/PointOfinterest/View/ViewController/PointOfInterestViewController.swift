@@ -32,15 +32,7 @@ class PointOfInterestViewController: UIViewController {
         self.navigationItem.title = "Point Of Interest"
         // Set the tint color of the Back button in the navigation bar
         navigationItem.backBarButtonItem?.tintColor = UIColor.red
-        
-        //        self.navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(named: "Back Button"), style: .plain, target: self, action: #selector(navigationButtonTapped))
-        
     }
-    
-    
-    //    @objc func navigationButtonTapped() {
-    //        self.navigationController?.popViewController(animated: true)
-    //    }
     
     
     func doIntialSsetup() {
@@ -88,7 +80,6 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
         guard let cell = TableViewPointOfInterest.dequeueReusableCell(withIdentifier: "PointOfInterestTableViewCell", for: indexPath) as? PointOfInterestTableViewCell else {return UITableViewCell()}
         let data = self.pointOfInterest?[indexPath.row]
         cell.lblTitle.text = data?.title
-        //        cell.chapterDesc.text = chapters.description
         if let url = data?.thumbnailDefaultontentURL {
             cell.loadImageFromUrl(url: url)
             return cell

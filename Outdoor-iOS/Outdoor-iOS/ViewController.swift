@@ -10,18 +10,42 @@ import UIKit
 class ViewController: UIViewController {
     
     @IBOutlet weak var btnExplore: UIButton!
+    @IBOutlet weak var lblQuote: UILabel!
     
+    let networker = HomeModel.shared
+    var homeData: HomeData?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         initialSetup()
         
+        
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        getQuote()
     }
     
     func initialSetup() {
         btnExplore.layer.cornerRadius = 25
     }
     
+    func getQuote() {
+        networker.getRandomQuote { [weak self] (data, status, error) -> (Void) in
+            if let _ = error {
+                return
+            }
+            if (status != nil) {
+                guard let self = self else {return}
+                guard let homeData = data else {return}
+                self.homeData = homeData
+                DispatchQueue.main.async {
+                    self.lblQuote.text = self.homeData?.quote
+                }
+            }
+            
+        }
+    }
     
     @IBAction func btnExploreWithUsTapped(_ sender: Any) {
         
