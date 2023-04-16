@@ -17,6 +17,6 @@ struct ColorConstant {
         static let whiteColorConstant = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
         static let blackColorConstant = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)
         static let clearColorConstant = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 0)
-        
+        static let textFieldSearchColor =  #colorLiteral(red: 0.1882352941, green: 0.3725490196, blue: 0.4470588235, alpha: 1)
     }
 }
