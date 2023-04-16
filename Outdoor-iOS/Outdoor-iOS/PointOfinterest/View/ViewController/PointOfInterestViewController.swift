@@ -48,6 +48,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.textFieldSearchColor
         ]
         txtFieldSearchPOI.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
+        btnSearch.setTitle("", for: .normal)
+        btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
     }
     
     

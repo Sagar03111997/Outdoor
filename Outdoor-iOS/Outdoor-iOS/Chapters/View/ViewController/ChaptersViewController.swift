@@ -44,9 +44,8 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         ]
         
         txtFieldSearchChapter.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
-        
-        btnSearch.titleLabel?.text = ""
-        
+        btnSearch.setTitle("", for: .normal)
+        btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
     }
     
     // MARK: Api Calling
@@ -78,7 +77,6 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
                 guard let self = self else {return}
                 guard let chapters = chaptersData else {return}
                 self.chapters = chapters
-                self.btnSearch.titleLabel?.text = ""
                 DispatchQueue.main.async {
                     self.chapterTableView.reloadData()
                 }
@@ -141,7 +139,6 @@ extension ChaptersViewController: UITextViewDelegate {
         
         // Check if the new text is empty
         if newText.isEmpty {
-            btnSearch.titleLabel?.text = ""
             getChaptersData()
         }
         
