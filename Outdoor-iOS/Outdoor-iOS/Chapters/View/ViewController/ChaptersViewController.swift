@@ -46,6 +46,7 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         txtFieldSearchChapter.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
         btnSearch.setTitle("", for: .normal)
         btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
+        self.clearBackButtonTitle()
     }
     
     // MARK: Api Calling
@@ -115,12 +116,18 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+//        let storyboard = UIStoryboard.init(name: "pointOfInterest", bundle: nil)
+//        guard let vc = storyboard.instantiateViewController(withIdentifier: "pointOfInterest") as? PointOfInterestViewController else {return}
+//        vc.individualChapterData = chapters[indexPath.row]
+//        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+//        self.navigationItem.title = ""
+//        navigationController.pushViewController(vc, animated: false)
+        
         let storyboard = UIStoryboard.init(name: "pointOfInterest", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "pointOfInterest") as? PointOfInterestViewController else {return}
         vc.individualChapterData = chapters[indexPath.row]
-        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
         self.navigationItem.title = ""
-        navigationController.pushViewController(vc, animated: false)
+        self.navigationController?.pushViewController(vc, animated: false)
     }
     
 }

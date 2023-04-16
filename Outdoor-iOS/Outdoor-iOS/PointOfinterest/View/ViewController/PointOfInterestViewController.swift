@@ -50,6 +50,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         txtFieldSearchPOI.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
         btnSearch.setTitle("", for: .normal)
         btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
+        self.clearBackButtonTitle()
     }
     
     
@@ -120,11 +121,15 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+//        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
+//        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
+//        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+//        self.navigationItem.title = ""
+//        navigationController.pushViewController(vc, animated: false)
+        
         let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
-        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
-        self.navigationItem.title = ""
-        navigationController.pushViewController(vc, animated: false)
+        self.navigationController?.pushViewController(vc, animated: false)
         
     }
     

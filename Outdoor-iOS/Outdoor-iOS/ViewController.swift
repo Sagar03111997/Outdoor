@@ -48,14 +48,22 @@ class ViewController: UIViewController {
     }
     
     @IBAction func btnExploreWithUsTapped(_ sender: Any) {
-        
-
         let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
-        let controller = storyboard.instantiateViewController(withIdentifier: "Chapters")
-        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+        guard let controller = storyboard.instantiateViewController(withIdentifier: "Chapters") as? ChaptersViewController else {return}
         self.navigationItem.title = ""
-        navigationController.pushViewController(controller, animated: false)
+        self.navigationController?.pushViewController(controller, animated: false)
         
     }
     
 }
+
+
+// Clean Up Code
+//let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
+//let controller = storyboard.instantiateViewController(withIdentifier: "Chapters")
+////  guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+//guard let controller = storyboard.instantiateViewController(withIdentifier: "Chapters") as? ChaptersViewController else {return}
+//self.navigationItem.title = ""
+//self.navigationController?.pushViewController(controller, animated: false)
+////        self.navigationItem.title = ""
+////        navigationController.pushViewController(controller, animated: false)
