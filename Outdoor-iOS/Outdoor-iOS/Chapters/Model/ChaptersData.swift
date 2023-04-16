@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Alamofire
 
 struct ChaptersData: Decodable {
     var id: Int = 0

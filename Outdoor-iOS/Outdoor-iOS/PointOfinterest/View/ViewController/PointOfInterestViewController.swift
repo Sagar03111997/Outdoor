@@ -87,6 +87,25 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
         return cell
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
+        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
+        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
+        self.navigationItem.title = ""
+        navigationController.pushViewController(vc, animated: false)
+        
+        
+    }
     
 }
 
+//for scene in UIApplication.shared.connectedScenes {
+//    if let windowScene = scene as? UIWindowScene {
+//        let windows = windowScene.windows
+//        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
+//        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
+//        guard let navigationController = windows.first?.rootViewController as? UINavigationController else { return }
+//        self.navigationItem.title = ""
+//        navigationController.pushViewController(vc, animated: false)
+//    }
+//}

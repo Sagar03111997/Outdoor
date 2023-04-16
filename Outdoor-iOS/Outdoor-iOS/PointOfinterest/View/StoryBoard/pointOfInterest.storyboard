@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -18,9 +19,21 @@
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vAI-Lr-2oW" userLabel="SearchBarView">
                                 <rect key="frame" x="0.0" y="103" width="393" height="60"/>
-                                <color key="backgroundColor" systemColor="tertiarySystemGroupedBackgroundColor"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Search for new technologies!!" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="myh-W6-tbI">
+                                        <rect key="frame" x="20" y="10" width="353" height="40"/>
+                                        <color key="textColor" red="0.18823529411764706" green="0.37254901960784315" blue="0.44705882352941173" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" spellCheckingType="yes"/>
+                                    </textField>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
+                                    <constraint firstItem="myh-W6-tbI" firstAttribute="leading" secondItem="vAI-Lr-2oW" secondAttribute="leading" constant="20" id="Bcq-TL-llI"/>
                                     <constraint firstAttribute="height" constant="60" id="Kho-uJ-G6i"/>
+                                    <constraint firstAttribute="trailing" secondItem="myh-W6-tbI" secondAttribute="trailing" constant="20" id="LQ5-mz-DjL"/>
+                                    <constraint firstItem="myh-W6-tbI" firstAttribute="top" secondItem="vAI-Lr-2oW" secondAttribute="top" constant="10" id="Y7e-wZ-7GM"/>
+                                    <constraint firstAttribute="bottom" secondItem="myh-W6-tbI" secondAttribute="bottom" constant="10" id="gy0-ef-D4f"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ggy-Sq-91X" userLabel="Table View">
