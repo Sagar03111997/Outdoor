@@ -20,18 +20,34 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vAI-Lr-2oW" userLabel="SearchBarView">
                                 <rect key="frame" x="0.0" y="103" width="393" height="60"/>
                                 <subviews>
-                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Search for new technologies!!" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="myh-W6-tbI">
-                                        <rect key="frame" x="20" y="10" width="353" height="40"/>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="Search for new technologies!!" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="myh-W6-tbI">
+                                        <rect key="frame" x="20" y="10" width="313" height="40"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.18823529411764706" green="0.37254901960784315" blue="0.44705882352941173" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <textInputTraits key="textInputTraits" spellCheckingType="yes"/>
                                     </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jvi-f1-HQG">
+                                        <rect key="frame" x="333" y="17.666666666666671" width="50" height="25"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="50" id="5C9-cs-PC5"/>
+                                            <constraint firstAttribute="height" constant="25" id="6xh-Ml-baw"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="SearchBar"/>
+                                        <connections>
+                                            <action selector="btnSearchTapped:" destination="Dlq-O8-3oc" eventType="touchUpInside" id="Jeb-mB-M9C"/>
+                                        </connections>
+                                    </button>
                                 </subviews>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="backgroundColor" systemColor="tertiarySystemGroupedBackgroundColor"/>
                                 <constraints>
+                                    <constraint firstItem="Jvi-f1-HQG" firstAttribute="leading" secondItem="myh-W6-tbI" secondAttribute="trailing" id="1rd-QH-VGV"/>
+                                    <constraint firstItem="Jvi-f1-HQG" firstAttribute="centerY" secondItem="myh-W6-tbI" secondAttribute="centerY" id="ARk-Wj-XTR"/>
                                     <constraint firstItem="myh-W6-tbI" firstAttribute="leading" secondItem="vAI-Lr-2oW" secondAttribute="leading" constant="20" id="Bcq-TL-llI"/>
                                     <constraint firstAttribute="height" constant="60" id="Kho-uJ-G6i"/>
-                                    <constraint firstAttribute="trailing" secondItem="myh-W6-tbI" secondAttribute="trailing" constant="20" id="LQ5-mz-DjL"/>
+                                    <constraint firstAttribute="trailing" secondItem="Jvi-f1-HQG" secondAttribute="trailing" constant="10" id="Vug-GJ-zxb"/>
                                     <constraint firstItem="myh-W6-tbI" firstAttribute="top" secondItem="vAI-Lr-2oW" secondAttribute="top" constant="10" id="Y7e-wZ-7GM"/>
                                     <constraint firstAttribute="bottom" secondItem="myh-W6-tbI" secondAttribute="bottom" constant="10" id="gy0-ef-D4f"/>
                                 </constraints>
@@ -72,6 +88,8 @@
                     <navigationItem key="navigationItem" id="6Yf-5a-pku"/>
                     <connections>
                         <outlet property="TableViewPointOfInterest" destination="sez-A8-oOl" id="gIN-8V-Ppb"/>
+                        <outlet property="btnSearch" destination="Jvi-f1-HQG" id="LXG-Gd-L2q"/>
+                        <outlet property="txtFieldSearchPOI" destination="myh-W6-tbI" id="4xc-Io-hsn"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xQX-aO-Dls" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -99,6 +117,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="SearchBar" width="24" height="24"/>
         <systemColor name="tertiarySystemGroupedBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

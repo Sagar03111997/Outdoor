@@ -7,16 +7,18 @@
 
 import UIKit
 
-class PointOfInterestViewController: UIViewController {
+class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
     // MARK:- IBOutlets
     
     @IBOutlet weak var TableViewPointOfInterest: UITableView!
+    @IBOutlet weak var btnSearch: UIButton!
+    @IBOutlet weak var txtFieldSearchPOI: UITextField!
+    
+    // MARK:- Variable Declaration
     var individualChapterData: ChaptersData?
     let networker = PointOfInterestModel.shared
     var pointOfInterest: PointOfInterest?
-    
-    // MARK:- Variable Declaration
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -25,6 +27,7 @@ class PointOfInterestViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
+        txtFieldSearchPOI.delegate = self
         navigationBarSetup()
     }
     
@@ -40,6 +43,11 @@ class PointOfInterestViewController: UIViewController {
         backButton.title = ""
         self.navigationController?.navigationBar.topItem?.backBarButtonItem = backButton
         tableViewSetup()
+        let placeholderText = "Search for new knowledge!"
+        let attributes = [
+            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.textFieldSearchColor
+        ]
+        txtFieldSearchPOI.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
     }
     
     
@@ -50,7 +58,6 @@ class PointOfInterestViewController: UIViewController {
     }
     
     // MARK: API call
-    
     func getPointOfInterestData(id: Int) {
         networker.getPointOfInterest(id: id, completion: { [weak self] (data, status, error) in
             if let responseError = error {
@@ -68,6 +75,29 @@ class PointOfInterestViewController: UIViewController {
         })
     }
     
+    func searchPointOfInterestData(keyword: String) {
+        networker.searchPointOfInterest(keyword: keyword, completion: { [weak self] (data, status, error) in
+            if let responseError = error {
+                debugPrint("error", responseError.localizedDescription)
+                return
+            }
+            if (status != nil) {
+                guard let self = self else {return}
+                guard let response = data else {return}
+                self.pointOfInterest = response
+                DispatchQueue.main.async {
+                    self.TableViewPointOfInterest.reloadData()
+                }
+            }
+        })
+    }
+    
+    @IBAction func btnSearchTapped(_ sender: Any) {
+        btnSearch.titleLabel?.text = ""
+        btnSearch.titleLabel?.textColor = .none
+        guard let text = txtFieldSearchPOI.text else {return}
+        searchPointOfInterestData(keyword: text)
+    }
 }
 
 extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSource {
@@ -94,9 +124,32 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
         self.navigationItem.title = ""
         navigationController.pushViewController(vc, animated: false)
         
-        
     }
     
+}
+
+extension PointOfInterestViewController: UITextViewDelegate {
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        // Dismiss the keyboard or perform other actions
+        textField.resignFirstResponder()
+        return true
+    }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let currentText = txtFieldSearchPOI.text ?? ""
+        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
+        
+        // Check if the new text is empty
+        if newText.isEmpty {
+            btnSearch.titleLabel?.text = ""
+            getPointOfInterestData(id: individualChapterData?.id ?? 1)
+        }
+        
+        return true
+    }
+    
+
 }
 
 //for scene in UIApplication.shared.connectedScenes {
