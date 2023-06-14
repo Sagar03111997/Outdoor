@@ -6,41 +6,47 @@
 //
 
 import UIKit
+import ProgressHUD
 
 class ViewController: UIViewController {
     
     @IBOutlet weak var btnExplore: UIButton!
     @IBOutlet weak var lblQuote: UILabel!
     @IBOutlet weak var lblAuthorName: UILabel!
+    @IBOutlet weak var mainView: UIView!
     
     let networker = HomeModel.shared
     var homeData: HomeData?
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        initialSetup()
-    }
-    
-    override func viewWillAppear(_ animated: Bool) {
+        mainView.isHidden = true
+        ProgressHUD.show()
         getQuote()
     }
     
     func initialSetup() {
+        mainView.isHidden = false
         btnExplore.layer.cornerRadius = 25
     }
     
     func getQuote() {
         networker.getRandomQuote { [weak self] (data, status, error) -> (Void) in
-            if let _ = error {
+            if let error = error {
+                ProgressHUD.showError(error.localizedDescription)
                 return
             }
             if (status != nil) {
+                ProgressHUD.dismiss()
                 guard let self = self else {return}
                 guard let homeData = data else {return}
+                self.initialSetup()
                 self.homeData = homeData
                 DispatchQueue.main.async {
                     self.lblQuote.text = self.homeData?.quote
-                    self.lblAuthorName.text = self.homeData?.author
+                    if let author = self.homeData?.author {
+                        self.lblAuthorName.text = "- \(author)"
+                    }
                 }
             }
             

@@ -17,51 +17,61 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="&quot;Now I see the secrets of making the best person, it is to grow in the open air and to eat slepp with the earth&quot;" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y5g-2o-ds5">
-                                <rect key="frame" x="20" y="278" width="353" height="150"/>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Gf8-Uu-VBo" userLabel="MainView">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="&quot;Now I see the secrets of making the best person, it is to grow in the open air and to eat slepp with the earth&quot;" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y5g-2o-ds5">
+                                        <rect key="frame" x="20" y="340.33333333333331" width="353" height="71.666666666666686"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" name="HelveticaNeue-Bold" family="Helvetica Neue" pointSize="20"/>
+                                        <color key="textColor" red="0.50709408519999999" green="0.50709414480000004" blue="0.50709408519999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="- Walt Whiteman" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MjZ-y1-9MM">
+                                        <rect key="frame" x="20" y="427" width="353" height="30"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="30" id="S9D-3T-fPj"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                        <color key="textColor" red="0.50709408519999999" green="0.50709414480000004" blue="0.50709408519999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jDc-5N-7uN">
+                                        <rect key="frame" x="45" y="657" width="303" height="50"/>
+                                        <color key="backgroundColor" red="0.87450981139999995" green="0.38823530080000002" blue="0.26274511220000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="tV0-Yi-4UO"/>
+                                        </constraints>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Explore With Us"/>
+                                        <connections>
+                                            <action selector="btnExploreWithUsTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="hHf-ci-S9y"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="150" id="MwS-R6-P5W"/>
+                                    <constraint firstItem="Y5g-2o-ds5" firstAttribute="leading" secondItem="Gf8-Uu-VBo" secondAttribute="leading" constant="20" id="5Wc-MD-fpS"/>
+                                    <constraint firstItem="jDc-5N-7uN" firstAttribute="leading" secondItem="MjZ-y1-9MM" secondAttribute="leading" constant="25" id="5eY-mD-HLv"/>
+                                    <constraint firstItem="Y5g-2o-ds5" firstAttribute="centerX" secondItem="Gf8-Uu-VBo" secondAttribute="centerX" id="5gK-VK-aQV"/>
+                                    <constraint firstItem="MjZ-y1-9MM" firstAttribute="top" secondItem="Y5g-2o-ds5" secondAttribute="bottom" constant="15" id="9c4-st-lLH"/>
+                                    <constraint firstItem="Y5g-2o-ds5" firstAttribute="centerY" secondItem="Gf8-Uu-VBo" secondAttribute="centerY" constant="-50" id="AG5-ZG-sEE"/>
+                                    <constraint firstAttribute="trailing" secondItem="Y5g-2o-ds5" secondAttribute="trailing" constant="20" id="HzL-AI-3lv"/>
+                                    <constraint firstItem="jDc-5N-7uN" firstAttribute="top" secondItem="MjZ-y1-9MM" secondAttribute="bottom" constant="200" id="Pwt-Iz-MaU"/>
+                                    <constraint firstItem="MjZ-y1-9MM" firstAttribute="trailing" secondItem="Y5g-2o-ds5" secondAttribute="trailing" id="aqW-J9-aJi"/>
+                                    <constraint firstItem="MjZ-y1-9MM" firstAttribute="leading" secondItem="Y5g-2o-ds5" secondAttribute="leading" id="lXE-3j-N9v"/>
+                                    <constraint firstItem="MjZ-y1-9MM" firstAttribute="trailing" secondItem="jDc-5N-7uN" secondAttribute="trailing" constant="25" id="nfT-OU-xgf"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
-                                <color key="textColor" red="0.50709408519999999" green="0.50709414480000004" blue="0.50709408519999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="- Walt Whiteman" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MjZ-y1-9MM">
-                                <rect key="frame" x="20" y="438" width="353" height="30"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="30" id="V3J-c5-0Or"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
-                                <color key="textColor" red="0.50709408519999999" green="0.50709414480000004" blue="0.50709408519999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jDc-5N-7uN">
-                                <rect key="frame" x="50" y="618" width="293" height="50"/>
-                                <color key="backgroundColor" red="0.87450981139999995" green="0.38823530080000002" blue="0.26274511220000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="50" id="fgR-oZ-hXn"/>
-                                </constraints>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Explore With Us"/>
-                                <connections>
-                                    <action selector="btnExploreWithUsTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="hHf-ci-S9y"/>
-                                </connections>
-                            </button>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="MjZ-y1-9MM" firstAttribute="trailing" secondItem="jDc-5N-7uN" secondAttribute="trailing" constant="30" id="1lR-Bx-U5H"/>
-                            <constraint firstItem="MjZ-y1-9MM" firstAttribute="trailing" secondItem="Y5g-2o-ds5" secondAttribute="trailing" id="3lb-D1-xLB"/>
-                            <constraint firstItem="jDc-5N-7uN" firstAttribute="top" secondItem="MjZ-y1-9MM" secondAttribute="bottom" constant="150" id="51q-nh-Mw4"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Y5g-2o-ds5" secondAttribute="trailing" constant="20" id="BU8-QT-vuJ"/>
-                            <constraint firstItem="jDc-5N-7uN" firstAttribute="leading" secondItem="MjZ-y1-9MM" secondAttribute="leading" constant="30" id="CwW-UF-JM7"/>
-                            <constraint firstItem="Y5g-2o-ds5" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="175" id="WWX-Up-1Ww"/>
-                            <constraint firstItem="MjZ-y1-9MM" firstAttribute="leading" secondItem="Y5g-2o-ds5" secondAttribute="leading" id="WqS-8k-o12"/>
-                            <constraint firstItem="Y5g-2o-ds5" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="gXU-O8-fKV"/>
-                            <constraint firstItem="MjZ-y1-9MM" firstAttribute="top" secondItem="Y5g-2o-ds5" secondAttribute="bottom" constant="10" id="tW9-EV-djO"/>
+                            <constraint firstItem="Gf8-Uu-VBo" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="9BZ-IF-BU0"/>
+                            <constraint firstItem="Gf8-Uu-VBo" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="Ji6-Fw-sZh"/>
+                            <constraint firstItem="Gf8-Uu-VBo" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="PIS-gN-nBv"/>
+                            <constraint firstAttribute="bottom" secondItem="Gf8-Uu-VBo" secondAttribute="bottom" id="rgt-ht-RXR"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="Pnw-U5-zLQ"/>
@@ -69,6 +79,7 @@
                         <outlet property="btnExplore" destination="jDc-5N-7uN" id="c95-Ny-FFO"/>
                         <outlet property="lblAuthorName" destination="MjZ-y1-9MM" id="ddc-2s-s2T"/>
                         <outlet property="lblQuote" destination="Y5g-2o-ds5" id="xNR-nL-2mk"/>
+                        <outlet property="mainView" destination="Gf8-Uu-VBo" id="KPv-3D-XRf"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

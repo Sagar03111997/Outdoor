@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import ProgressHUD
 
 class TabBarViewController: UITabBarController {
     
@@ -18,6 +19,7 @@ class TabBarViewController: UITabBarController {
         super.viewDidLoad()
         self.title = "Point Of Interest Content"
         self.clearBackButtonTitle()
+        ProgressHUD.show()
         getPointOfInterestContentData(id: 1)
     }
     
@@ -25,10 +27,11 @@ class TabBarViewController: UITabBarController {
     func getPointOfInterestContentData(id: Int) {
         networker.getPointOfInterestContent(id: id, completion: { [weak self] (data, status, error) in
             if let responseError = error {
-                debugPrint("error", responseError.localizedDescription)
+                ProgressHUD.showError(responseError.localizedDescription)
                 return
             }
             if (status != nil) {
+                ProgressHUD.dismiss()
                 guard let self = self else {return}
                 guard let response = data else {return}
                 self.contentData = response
