@@ -8,5 +8,6 @@
 import Foundation
 
 struct HomeData: Codable {
-  let quote: String
+    let quote: String
+    let author: String
 }

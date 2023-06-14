@@ -6,28 +6,30 @@
 //
 
 import UIKit
+import AVFoundation
 
 class AudioViewController: UIViewController {
-
+    
+    @IBOutlet weak var txtView: UITextView!
+    @IBOutlet weak var btnPlay: UIButton!
+    @IBOutlet weak var btnPause: UIButton!
+    
+    let speechSynthesizer = AVSpeechSynthesizer()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        self.navigationItem.title = "Audio"
+    
+    @IBAction func btnPlayTapped(_ sender: Any) {
+        guard let text = txtView.text else { return }
+        let speechUtterance = AVSpeechUtterance(string: text)
+        speechSynthesizer.speak(speechUtterance)
+        speechSynthesizer.continueSpeaking()
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func btnPauseTapped(_ sender: Any) {
+        speechSynthesizer.pauseSpeaking(at: .word)
     }
-    */
-
+    
 }

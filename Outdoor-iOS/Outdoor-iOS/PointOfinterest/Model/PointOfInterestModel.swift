@@ -17,12 +17,12 @@ class PointOfInterestModel {
         session = URLSession(configuration: config)
     }
     
-    func getPointOfInterest(id: Int, completion: @escaping (PointOfInterest?, _ status: Bool?, Error?) -> (Void)) {
+    func getPointOfInterest(id: Int, completion: @escaping ([PointOfInterestData]?, _ status: Bool?, Error?) -> (Void)) {
         
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "http://localhost:8001/point-of-interests/bychapterid/" + "\(id)"
+            let baseUrl = "http://146.115.2.17:8080/OutdoorsApi/point-of-interests/bychapterid/" + "\(id)"
             let url = URL(string: baseUrl)!
             
             var request = URLRequest(url: url)
@@ -59,7 +59,7 @@ class PointOfInterestModel {
                 }
                 
                 do {
-                    let response = try JSONDecoder().decode(PointOfInterest.self, from: data)
+                    let response = try JSONDecoder().decode([PointOfInterestData].self, from: data)
                     DispatchQueue.main.async {
                         completion(response, true, nil)
                     }
@@ -76,12 +76,12 @@ class PointOfInterestModel {
         }
     }
     
-    func searchPointOfInterest(keyword: String, completion: @escaping (PointOfInterest?, _ status: Bool?, Error?) -> (Void)) {
+    func searchPointOfInterest(keyword: String, completion: @escaping ([PointOfInterestData]?, _ status: Bool?, Error?) -> (Void)) {
         
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "http://localhost:8001/point-of-interests/search/" + "\(keyword)"
+            let baseUrl = "http://146.115.2.17:8080/OutdoorsApi/point-of-interests/bychapterid/" + "\(keyword)"
             let url = URL(string: baseUrl)!
             
             var request = URLRequest(url: url)
@@ -118,7 +118,7 @@ class PointOfInterestModel {
                 }
                 
                 do {
-                    let response = try JSONDecoder().decode(PointOfInterest.self, from: data)
+                    let response = try JSONDecoder().decode([PointOfInterestData].self, from: data)
                     DispatchQueue.main.async {
                         completion(response, true, nil)
                     }

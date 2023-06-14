@@ -6,26 +6,75 @@
 //
 
 import UIKit
+import AVFoundation
 
 class VedioViewController: UIViewController {
-
+    
+    @IBOutlet weak var vedioView: UIView!
+    @IBOutlet weak var btnBack: UIButton!
+    @IBOutlet weak var btnPause: UIButton!
+    @IBOutlet weak var btnForward: UIButton!
+    
+    var player: AVPlayer!
+    var playerLayer: AVPlayerLayer!
+    var isVedioPlaying = false
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        btnPause.setImage(UIImage(systemName: "play.circle.fill"), for: .normal)
+        btnBack.setTitle("", for: .normal)
+        btnPause.setTitle("", for: .normal)
+        btnForward.setTitle("", for: .normal)
+        guard let url = URL(string: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4") else {return}
+        player = AVPlayer(url: url)
+        
+        
+        playerLayer = AVPlayerLayer(player: player)
+        playerLayer.videoGravity = .resize
+        
+        vedioView.layer.addSublayer(playerLayer)
+        
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        self.navigationItem.title = "Vedios"
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        playerLayer.frame = vedioView.bounds
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    
+    @IBAction func btnBackPressed(_ sender: Any) {
+        let currentTime = CMTimeGetSeconds(player.currentTime())
+        var newTime = currentTime - 5.0
+        
+        if newTime < 0 {
+            newTime = 0
+        }
+        
+        let time: CMTime = CMTimeMake(value: Int64(newTime) * 1000, timescale: 1000)
+        player.seek(to: time)
     }
-    */
-
+    
+    @IBAction func btnPausePressed(_ sender: Any) {
+        if isVedioPlaying {
+            btnPause.setImage(UIImage(systemName: "pause.circle.fill"), for: .normal)
+            player.pause()
+        } else {
+            btnPause.setImage(UIImage(systemName: "play.circle.fill"), for: .normal)
+            player.play()
+        }
+        isVedioPlaying = !isVedioPlaying
+    }
+    
+    @IBAction func btnForwardPressed(_ sender: Any) {
+        guard let duration = player.currentItem?.duration else {return}
+        let currentTime = CMTimeGetSeconds(player.currentTime())
+        let newTime = currentTime + 5.0
+        
+        if newTime < (CMTimeGetSeconds(duration) - 5.0) {
+            let time: CMTime = CMTimeMake(value: Int64(newTime) * 1000, timescale: 1000)
+            player.seek(to: time)
+        }
+    }
 }

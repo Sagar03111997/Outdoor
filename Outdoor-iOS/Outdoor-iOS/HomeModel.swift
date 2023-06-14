@@ -23,7 +23,7 @@ class HomeModel {
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let url = URL(string: "http://localhost:8001/api/quotes/random")!
+            let url = URL(string: "http://146.115.2.17:8080/OutdoorsApi/api/quotes/random")!
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"

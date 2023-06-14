@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -32,21 +33,21 @@
                                 <color key="textColor" red="0.090196078430000007" green="0.77647058820000003" blue="0.60784313729999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.69999999999999996" translatesAutoresizingMaskIntoConstraints="NO" id="h8P-G3-yNt">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h8P-G3-yNt">
                                 <rect key="frame" x="10" y="360" width="352" height="20.333333333333314"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jWq-Zi-EXl">
-                                <rect key="frame" x="10" y="388" width="352" height="83"/>
+                                <rect key="frame" x="10" y="385.33333333333331" width="352" height="85.666666666666686"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
                                     <attributedString key="attributedTitle">
                                         <fragment content="Show More">
                                             <attributes>
                                                 <color key="NSColor" red="0.1798059642" green="0.36946353320000003" blue="0.66792827840000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <font key="NSFont" size="12" name="Helvetica"/>
+                                                <font key="NSFont" size="14" name="Helvetica"/>
                                                 <font key="NSOriginalFont" size="12" name="Helvetica"/>
                                                 <shadow key="NSShadow" blurRadius="10">
                                                     <size key="offset" width="9.1848509936051484e-17" height="1.5"/>
@@ -58,9 +59,6 @@
                                         </fragment>
                                     </attributedString>
                                 </buttonConfiguration>
-                                <connections>
-                                    <action selector="btnReadMoreTapped:" destination="NLs-kX-Pol" eventType="touchUpInside" id="68G-qI-WOc"/>
-                                </connections>
                             </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -70,7 +68,7 @@
                             <constraint firstAttribute="trailing" secondItem="WXx-rl-2tt" secondAttribute="trailing" id="ErL-Wd-inJ"/>
                             <constraint firstItem="h8P-G3-yNt" firstAttribute="trailing" secondItem="ZBr-tE-PeP" secondAttribute="trailing" id="NDD-03-wXX"/>
                             <constraint firstItem="WXx-rl-2tt" firstAttribute="top" secondItem="WZY-Lk-MQr" secondAttribute="top" id="TJx-D5-60B"/>
-                            <constraint firstItem="jWq-Zi-EXl" firstAttribute="top" secondItem="h8P-G3-yNt" secondAttribute="bottom" constant="7.6666666666666856" id="Vdl-6b-nts"/>
+                            <constraint firstItem="jWq-Zi-EXl" firstAttribute="top" secondItem="h8P-G3-yNt" secondAttribute="bottom" constant="5" id="Vdl-6b-nts"/>
                             <constraint firstItem="ZBr-tE-PeP" firstAttribute="top" secondItem="WXx-rl-2tt" secondAttribute="bottom" constant="20" id="dbM-TC-ipv"/>
                             <constraint firstItem="jWq-Zi-EXl" firstAttribute="leading" secondItem="h8P-G3-yNt" secondAttribute="leading" id="f00-dC-Qfn"/>
                             <constraint firstItem="h8P-G3-yNt" firstAttribute="leading" secondItem="ZBr-tE-PeP" secondAttribute="leading" id="gnW-LI-C2g"/>

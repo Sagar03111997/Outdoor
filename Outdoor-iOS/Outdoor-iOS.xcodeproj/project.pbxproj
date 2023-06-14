@@ -11,11 +11,14 @@
 		1B00433529BEA0AA000AF21D /* AudioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433429BEA0AA000AF21D /* AudioViewController.swift */; };
 		1B00433729BEA0C3000AF21D /* PhotoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433629BEA0C3000AF21D /* PhotoViewController.swift */; };
 		1B12737B29D3F61A00C984C9 /* ChaptersModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B12737A29D3F61A00C984C9 /* ChaptersModel.swift */; };
+		1B3626982A1ACBA800E33720 /* PlayRecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B3626972A1ACBA800E33720 /* PlayRecordingViewController.swift */; };
 		1B52270F29CD5B2B000F385E /* GlobalConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52270E29CD5B2B000F385E /* GlobalConstant.swift */; };
 		1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271029CD5B3F000F385E /* UrlConstant.swift */; };
 		1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271229CD5B4D000F385E /* ColorConstant.swift */; };
 		1B52271529CD6177000F385E /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271429CD6177000F385E /* Service.swift */; };
 		1B52271729CE0936000F385E /* ChaptersData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271629CE0936000F385E /* ChaptersData.swift */; };
+		1B52715F2A0863F7005DE9E7 /* MovieCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52715E2A0863F7005DE9E7 /* MovieCollectionViewCell.swift */; };
+		1B5271612A086400005DE9E7 /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5271602A086400005DE9E7 /* Movie.swift */; };
 		1B5462EC29B809E30095AC64 /* ChaptersTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5462EA29B809E30095AC64 /* ChaptersTableViewCell.swift */; };
 		1B5462ED29B809E30095AC64 /* ChaptersTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1B5462EB29B809E30095AC64 /* ChaptersTableViewCell.xib */; };
 		1B564E1029ABAEB50037629F /* Chapters.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1B564E0F29ABAEB50037629F /* Chapters.storyboard */; };
@@ -24,6 +27,10 @@
 		1B85065629BCEA92007C9139 /* PointOfInterestTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1B85065429BCEA92007C9139 /* PointOfInterestTableViewCell.xib */; };
 		1B85065F29BD1F2D007C9139 /* tabBar.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1B85065E29BD1F2D007C9139 /* tabBar.storyboard */; };
 		1B85066129BD204B007C9139 /* TabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B85066029BD204B007C9139 /* TabBarViewController.swift */; };
+		1B8B1C1B2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1A2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift */; };
+		1B8B1C1D2A2D175A00AA4C40 /* PointOfInterestContentData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1C2A2D175A00AA4C40 /* PointOfInterestContentData.swift */; };
+		1B8B1C1F2A2D3A9600AA4C40 /* DetailImage.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1E2A2D3A9600AA4C40 /* DetailImage.storyboard */; };
+		1B8B1C212A2D3B6B00AA4C40 /* DetailedImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8B1C202A2D3B6B00AA4C40 /* DetailedImageViewController.swift */; };
 		1BC5820829BBC29C00625F14 /* pointOfInterest.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1BC5820729BBC29C00625F14 /* pointOfInterest.storyboard */; };
 		1BC5820A29BBC49A00625F14 /* PointOfInterestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC5820929BBC49A00625F14 /* PointOfInterestViewController.swift */; };
 		1BDF85CA2998ABAF00FD5F7B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF85C92998ABAF00FD5F7B /* AppDelegate.swift */; };
@@ -49,11 +56,14 @@
 		1B00433429BEA0AA000AF21D /* AudioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioViewController.swift; sourceTree = "<group>"; };
 		1B00433629BEA0C3000AF21D /* PhotoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewController.swift; sourceTree = "<group>"; };
 		1B12737A29D3F61A00C984C9 /* ChaptersModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersModel.swift; sourceTree = "<group>"; };
+		1B3626972A1ACBA800E33720 /* PlayRecordingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayRecordingViewController.swift; sourceTree = "<group>"; };
 		1B52270E29CD5B2B000F385E /* GlobalConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstant.swift; sourceTree = "<group>"; };
 		1B52271029CD5B3F000F385E /* UrlConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrlConstant.swift; sourceTree = "<group>"; };
 		1B52271229CD5B4D000F385E /* ColorConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorConstant.swift; sourceTree = "<group>"; };
 		1B52271429CD6177000F385E /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Service.swift; path = "Outdoor-iOS/Chapters/Model/Service.swift"; sourceTree = SOURCE_ROOT; };
 		1B52271629CE0936000F385E /* ChaptersData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChaptersData.swift; path = "Outdoor-iOS/Chapters/Model/ChaptersData.swift"; sourceTree = SOURCE_ROOT; };
+		1B52715E2A0863F7005DE9E7 /* MovieCollectionViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MovieCollectionViewCell.swift; path = "../../../../../../Downloads/ios-tutorials-CollectionViews-Complete/CollectionViews/MovieCollectionViewCell.swift"; sourceTree = "<group>"; };
+		1B5271602A086400005DE9E7 /* Movie.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Movie.swift; path = "../../../../../../Downloads/ios-tutorials-CollectionViews-Complete/CollectionViews/Movie.swift"; sourceTree = "<group>"; };
 		1B5462EA29B809E30095AC64 /* ChaptersTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersTableViewCell.swift; sourceTree = "<group>"; };
 		1B5462EB29B809E30095AC64 /* ChaptersTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChaptersTableViewCell.xib; sourceTree = "<group>"; };
 		1B564E0F29ABAEB50037629F /* Chapters.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Chapters.storyboard; sourceTree = "<group>"; };
@@ -62,6 +72,10 @@
 		1B85065429BCEA92007C9139 /* PointOfInterestTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PointOfInterestTableViewCell.xib; sourceTree = "<group>"; };
 		1B85065E29BD1F2D007C9139 /* tabBar.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = tabBar.storyboard; sourceTree = "<group>"; };
 		1B85066029BD204B007C9139 /* TabBarViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabBarViewController.swift; sourceTree = "<group>"; };
+		1B8B1C1A2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestContentModel.swift; sourceTree = "<group>"; };
+		1B8B1C1C2A2D175A00AA4C40 /* PointOfInterestContentData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestContentData.swift; sourceTree = "<group>"; };
+		1B8B1C1E2A2D3A9600AA4C40 /* DetailImage.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = DetailImage.storyboard; sourceTree = "<group>"; };
+		1B8B1C202A2D3B6B00AA4C40 /* DetailedImageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedImageViewController.swift; sourceTree = "<group>"; };
 		1BC5820729BBC29C00625F14 /* pointOfInterest.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = pointOfInterest.storyboard; sourceTree = "<group>"; };
 		1BC5820929BBC49A00625F14 /* PointOfInterestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestViewController.swift; sourceTree = "<group>"; };
 		1BDF85C62998ABAF00FD5F7B /* Outdoor-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Outdoor-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -210,6 +224,7 @@
 		1B85065729BD1ED6007C9139 /* TabBar */ = {
 			isa = PBXGroup;
 			children = (
+				1B8B1C182A2D060300AA4C40 /* Model */,
 				1B85065829BD1EE2007C9139 /* View */,
 			);
 			path = TabBar;
@@ -228,6 +243,7 @@
 			isa = PBXGroup;
 			children = (
 				1B85065E29BD1F2D007C9139 /* tabBar.storyboard */,
+				1B8B1C1E2A2D3A9600AA4C40 /* DetailImage.storyboard */,
 			);
 			path = StoryBoard;
 			sourceTree = "<group>";
@@ -236,11 +252,24 @@
 			isa = PBXGroup;
 			children = (
 				1B85066029BD204B007C9139 /* TabBarViewController.swift */,
+				1B52715E2A0863F7005DE9E7 /* MovieCollectionViewCell.swift */,
 				1B00433229BEA07F000AF21D /* VedioViewController.swift */,
 				1B00433429BEA0AA000AF21D /* AudioViewController.swift */,
+				1B5271602A086400005DE9E7 /* Movie.swift */,
 				1B00433629BEA0C3000AF21D /* PhotoViewController.swift */,
+				1B3626972A1ACBA800E33720 /* PlayRecordingViewController.swift */,
+				1B8B1C202A2D3B6B00AA4C40 /* DetailedImageViewController.swift */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		1B8B1C182A2D060300AA4C40 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				1B8B1C1A2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift */,
+				1B8B1C1C2A2D175A00AA4C40 /* PointOfInterestContentData.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 		1BC5820029BBC11A00625F14 /* PointOfinterest */ = {
@@ -413,6 +442,7 @@
 				1B5462ED29B809E30095AC64 /* ChaptersTableViewCell.xib in Resources */,
 				1BF67C3929DA457C00B235A8 /* SearchBarView.xib in Resources */,
 				1BDF85D62998ABB000FD5F7B /* LaunchScreen.storyboard in Resources */,
+				1B8B1C1F2A2D3A9600AA4C40 /* DetailImage.storyboard in Resources */,
 				1B85065F29BD1F2D007C9139 /* tabBar.storyboard in Resources */,
 				1BDF85D32998ABB000FD5F7B /* Assets.xcassets in Resources */,
 				1BDF85D12998ABAF00FD5F7B /* Main.storyboard in Resources */,
@@ -472,11 +502,14 @@
 				1B85066129BD204B007C9139 /* TabBarViewController.swift in Sources */,
 				1B52271729CE0936000F385E /* ChaptersData.swift in Sources */,
 				1B85065529BCEA92007C9139 /* PointOfInterestTableViewCell.swift in Sources */,
+				1B3626982A1ACBA800E33720 /* PlayRecordingViewController.swift in Sources */,
 				1B52271529CD6177000F385E /* Service.swift in Sources */,
 				1B564E1229ABAF1B0037629F /* ChaptersViewController.swift in Sources */,
 				1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */,
 				1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */,
 				1BDF85CE2998ABAF00FD5F7B /* ViewController.swift in Sources */,
+				1B8B1C1D2A2D175A00AA4C40 /* PointOfInterestContentData.swift in Sources */,
+				1B5271612A086400005DE9E7 /* Movie.swift in Sources */,
 				1BF67C3129DA3D2700B235A8 /* HomeModel.swift in Sources */,
 				1B12737B29D3F61A00C984C9 /* ChaptersModel.swift in Sources */,
 				1B5462EC29B809E30095AC64 /* ChaptersTableViewCell.swift in Sources */,
@@ -486,13 +519,16 @@
 				1B52270F29CD5B2B000F385E /* GlobalConstant.swift in Sources */,
 				1BEDA5D029EBA0750046963A /* UtilityMethods.swift in Sources */,
 				1BC5820A29BBC49A00625F14 /* PointOfInterestViewController.swift in Sources */,
+				1B52715F2A0863F7005DE9E7 /* MovieCollectionViewCell.swift in Sources */,
 				1B00433329BEA07F000AF21D /* VedioViewController.swift in Sources */,
+				1B8B1C212A2D3B6B00AA4C40 /* DetailedImageViewController.swift in Sources */,
 				1BDF85CC2998ABAF00FD5F7B /* SceneDelegate.swift in Sources */,
 				1BF67C3B29DA458F00B235A8 /* SearchBarView.swift in Sources */,
 				1BF67C2F29D9520600B235A8 /* PointOfInterestData.swift in Sources */,
 				1B00433529BEA0AA000AF21D /* AudioViewController.swift in Sources */,
 				1BEDA5D229ECAD720046963A /* UIViewController+Addition.swift in Sources */,
 				1B00433729BEA0C3000AF21D /* PhotoViewController.swift in Sources */,
+				1B8B1C1B2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

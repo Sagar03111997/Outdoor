@@ -11,6 +11,7 @@ class ViewController: UIViewController {
     
     @IBOutlet weak var btnExplore: UIButton!
     @IBOutlet weak var lblQuote: UILabel!
+    @IBOutlet weak var lblAuthorName: UILabel!
     
     let networker = HomeModel.shared
     var homeData: HomeData?
@@ -18,8 +19,6 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initialSetup()
-        
-        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -41,6 +40,7 @@ class ViewController: UIViewController {
                 self.homeData = homeData
                 DispatchQueue.main.async {
                     self.lblQuote.text = self.homeData?.quote
+                    self.lblAuthorName.text = self.homeData?.author
                 }
             }
             
@@ -57,13 +57,3 @@ class ViewController: UIViewController {
     
 }
 
-
-// Clean Up Code
-//let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
-//let controller = storyboard.instantiateViewController(withIdentifier: "Chapters")
-////  guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
-//guard let controller = storyboard.instantiateViewController(withIdentifier: "Chapters") as? ChaptersViewController else {return}
-//self.navigationItem.title = ""
-//self.navigationController?.pushViewController(controller, animated: false)
-////        self.navigationItem.title = ""
-////        navigationController.pushViewController(controller, animated: false)

@@ -37,6 +37,8 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         chapterTableView.delegate = self
         chapterTableView.dataSource = self
         chapterTableView.register(UINib(nibName: "ChaptersTableViewCell", bundle: nil), forCellReuseIdentifier: "ChaptersTableViewCell")
+        chapterTableView.rowHeight = UITableView.automaticDimension
+        chapterTableView.estimatedRowHeight = 500
         
         let placeholderText = "Search for new knowledge!"
         let attributes = [
@@ -111,18 +113,13 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
         if let url = chapters.imageURL {
             cell.loadImageFromUrl(url: url)
         }
+        cell.isExpanded = false // or set it based on your data model
+        cell.tableView = chapterTableView
         return cell
         
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-//        let storyboard = UIStoryboard.init(name: "pointOfInterest", bundle: nil)
-//        guard let vc = storyboard.instantiateViewController(withIdentifier: "pointOfInterest") as? PointOfInterestViewController else {return}
-//        vc.individualChapterData = chapters[indexPath.row]
-//        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
-//        self.navigationItem.title = ""
-//        navigationController.pushViewController(vc, animated: false)
-        
         let storyboard = UIStoryboard.init(name: "pointOfInterest", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "pointOfInterest") as? PointOfInterestViewController else {return}
         vc.individualChapterData = chapters[indexPath.row]

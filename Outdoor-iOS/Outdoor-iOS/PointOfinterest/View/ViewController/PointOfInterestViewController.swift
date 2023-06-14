@@ -18,8 +18,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     // MARK:- Variable Declaration
     var individualChapterData: ChaptersData?
     let networker = PointOfInterestModel.shared
-    var pointOfInterest: PointOfInterest?
-    
+    var pointOfInterest = [PointOfInterestData]()
+     
     override func viewDidLoad() {
         super.viewDidLoad()
         doIntialSsetup()
@@ -34,7 +34,6 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     func navigationBarSetup() {
         self.navigationItem.title = "Point Of Interest"
         // Set the tint color of the Back button in the navigation bar
-        navigationItem.backBarButtonItem?.tintColor = UIColor.red
     }
     
     
@@ -105,15 +104,15 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
 
 extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.pointOfInterest?.count ?? 0
+        return self.pointOfInterest.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         guard let cell = TableViewPointOfInterest.dequeueReusableCell(withIdentifier: "PointOfInterestTableViewCell", for: indexPath) as? PointOfInterestTableViewCell else {return UITableViewCell()}
-        let data = self.pointOfInterest?[indexPath.row]
-        cell.lblTitle.text = data?.title
-        if let url = data?.thumbnailDefaultontentURL {
+        let data = self.pointOfInterest[indexPath.row]
+        cell.lblTitle.text = data.title
+        if let url = data.thumbnailDefaultontentURL {
             cell.loadImageFromUrl(url: url)
             return cell
         }
