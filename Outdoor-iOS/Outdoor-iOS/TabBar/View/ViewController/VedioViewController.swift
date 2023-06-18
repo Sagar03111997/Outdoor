@@ -18,17 +18,18 @@ class VedioViewController: UIViewController {
     var player: AVPlayer!
     var playerLayer: AVPlayerLayer!
     var isVedioPlaying = false
+    var poiContentData = [String: String]()
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        print("reponse recevied from tab bar controller: \(poiContentData)")
         btnPause.setImage(UIImage(systemName: "play.circle.fill"), for: .normal)
         btnBack.setTitle("", for: .normal)
         btnPause.setTitle("", for: .normal)
         btnForward.setTitle("", for: .normal)
-        guard let url = URL(string: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4") else {return}
+        guard let url = URL(string: poiContentData["videoUrl"] ?? "") else {return}
         player = AVPlayer(url: url)
-        
         
         playerLayer = AVPlayerLayer(player: player)
         playerLayer.videoGravity = .resize

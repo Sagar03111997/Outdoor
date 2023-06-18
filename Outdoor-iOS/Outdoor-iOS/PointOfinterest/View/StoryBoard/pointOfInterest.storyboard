@@ -102,6 +102,7 @@
                     <connections>
                         <outlet property="TableViewPointOfInterest" destination="sez-A8-oOl" id="gIN-8V-Ppb"/>
                         <outlet property="btnSearch" destination="Rkm-6B-K9L" id="Kl7-5R-2Oc"/>
+                        <outlet property="mainView" destination="bOz-Q3-yMo" id="Gcl-KO-ldn"/>
                         <outlet property="txtFieldSearchPOI" destination="CGb-c8-u5X" id="nRZ-yO-idN"/>
                     </connections>
                 </viewController>

@@ -6,52 +6,56 @@
 //
 
 import UIKit
+import ProgressHUD
 
 class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
     // MARK:- IBOutlets
-    
     @IBOutlet weak var TableViewPointOfInterest: UITableView!
     @IBOutlet weak var btnSearch: UIButton!
     @IBOutlet weak var txtFieldSearchPOI: UITextField!
+    @IBOutlet weak var mainView: UIView!
     
     // MARK:- Variable Declaration
     var individualChapterData: ChaptersData?
     let networker = PointOfInterestModel.shared
     var pointOfInterest = [PointOfInterestData]()
-     
+    let poiContentNetworker = PointOfInterestContentModel.shared
+    var contentData: PointOfInterestContentData?
+    var poiContentData = [String: String]()
+    var isDictEmpty: Bool = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        doIntialSsetup()
+        mainView.isHidden = true
+        ProgressHUD.show()
         getPointOfInterestData(id: individualChapterData?.id ?? 1)
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        txtFieldSearchPOI.delegate = self
-        navigationBarSetup()
-    }
-    
     func navigationBarSetup() {
-        self.navigationItem.title = "Point Of Interest"
-        // Set the tint color of the Back button in the navigation bar
-    }
-    
-    
-    func doIntialSsetup() {
         let backButton = UIBarButtonItem()
         backButton.title = ""
         self.navigationController?.navigationBar.topItem?.backBarButtonItem = backButton
+        self.navigationItem.title = "Point Of Interest"
+        self.clearBackButtonTitle()
+    }
+    
+    func doInitialSetup() {
         tableViewSetup()
+        navigationBarSetup()
+        textFieldSetup()
+    }
+    
+    func textFieldSetup() {
         let placeholderText = "Search for new knowledge!"
         let attributes = [
             NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.textFieldSearchColor
         ]
+        txtFieldSearchPOI.delegate = self
         txtFieldSearchPOI.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
         btnSearch.setTitle("", for: .normal)
         btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
-        self.clearBackButtonTitle()
     }
-    
     
     func tableViewSetup() {
         TableViewPointOfInterest.delegate = self
@@ -67,9 +71,12 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 return
             }
             if (status != nil) {
+                ProgressHUD.dismiss()
+                self!.mainView.isHidden = false
                 guard let self = self else {return}
                 guard let response = data else {return}
                 self.pointOfInterest = response
+                self.doInitialSetup()
                 DispatchQueue.main.async {
                     self.TableViewPointOfInterest.reloadData()
                 }
@@ -84,6 +91,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 return
             }
             if (status != nil) {
+                ProgressHUD.dismiss()
                 guard let self = self else {return}
                 guard let response = data else {return}
                 self.pointOfInterest = response
@@ -99,6 +107,72 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         btnSearch.titleLabel?.textColor = .none
         guard let text = txtFieldSearchPOI.text else {return}
         searchPointOfInterestData(keyword: text)
+        ProgressHUD.show()
+    }
+    
+    func getPointOfInterestContentData(id: Int) {
+        poiContentNetworker.getPointOfInterestContent(id: id, completion: { [weak self] (data, status, error) in
+            if let responseError = error {
+                ProgressHUD.showError(responseError.localizedDescription)
+                return
+            }
+            if (status != nil) {
+                guard let self = self else { return }
+                guard let response = data else { return }
+                self.contentData = response
+                
+                if let images = self.contentData?.images {
+                    for imageUrl in images {
+                        self.poiContentData["imageUrl"] = imageUrl
+                    }
+                }
+                
+                if let videos = self.contentData?.videos {
+                    for videoUrl in videos {
+                        self.poiContentData["videoUrl"] = videoUrl
+                    }
+                }
+                
+                if let audios = self.contentData?.audio {
+                    for audioUrl in audios {
+                        self.poiContentData["audioUrl"] = audioUrl
+                    }
+                }
+                
+                if let descriptions = self.contentData?.description {
+                    for description in descriptions {
+                        self.poiContentData["description"] = description
+                    }
+                }
+                
+                DispatchQueue.main.async {
+                    self.isDictEmpty = !self.poiContentData.isEmpty
+                    ProgressHUD.dismiss()
+                    self.pushNewViewControllerIfNeeded()
+                }
+            }
+        })
+    }
+
+    func pushNewViewControllerIfNeeded() {
+        if isDictEmpty {
+            let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
+            guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {
+                ProgressHUD.showError("Something went wrong. Please try again later!")
+                return
+            }
+            
+            if let childViewControllers = vc.viewControllers {
+                for childViewController in childViewControllers {
+                    if let childViewController1 = childViewController as? VedioViewController {
+                        childViewController1.poiContentData = poiContentData
+                    }
+                }
+            }
+            
+            vc.poiContentData = poiContentData
+            self.navigationController?.pushViewController(vc, animated: false)
+        }
     }
 }
 
@@ -120,18 +194,10 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-//        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
-//        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
-//        guard let navigationController = UIApplication.shared.windows.first?.rootViewController as? UINavigationController else { return }
-//        self.navigationItem.title = ""
-//        navigationController.pushViewController(vc, animated: false)
-        
-        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
-        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
-        self.navigationController?.pushViewController(vc, animated: false)
-        
+        ProgressHUD.show()
+        getPointOfInterestContentData(id: indexPath.row + 1)
     }
-    
+
 }
 
 extension PointOfInterestViewController: UITextViewDelegate {
@@ -155,16 +221,5 @@ extension PointOfInterestViewController: UITextViewDelegate {
         return true
     }
     
-
+    
 }
-
-//for scene in UIApplication.shared.connectedScenes {
-//    if let windowScene = scene as? UIWindowScene {
-//        let windows = windowScene.windows
-//        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
-//        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {return}
-//        guard let navigationController = windows.first?.rootViewController as? UINavigationController else { return }
-//        self.navigationItem.title = ""
-//        navigationController.pushViewController(vc, animated: false)
-//    }
-//}
