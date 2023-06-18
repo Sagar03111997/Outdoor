@@ -50,7 +50,7 @@
                                         </connections>
                                     </button>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" red="0.95532506699999997" green="0.95615059140000003" blue="0.96963793040000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstItem="Y5g-2o-ds5" firstAttribute="leading" secondItem="Gf8-Uu-VBo" secondAttribute="leading" constant="20" id="5Wc-MD-fpS"/>
                                     <constraint firstItem="jDc-5N-7uN" firstAttribute="leading" secondItem="MjZ-y1-9MM" secondAttribute="leading" constant="25" id="5eY-mD-HLv"/>

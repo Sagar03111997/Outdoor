@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import ProgressHUD
 
 class ChaptersViewController: UIViewController, UITextFieldDelegate {
     
@@ -13,6 +14,9 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var chapterTableView: UITableView!
     @IBOutlet weak var btnSearch: UIButton!
     @IBOutlet weak var txtFieldSearchChapter: UITextField!
+    @IBOutlet weak var mainView: UIView!
+    @IBOutlet weak var tableView: UIView!
+    
     
     // MARK:- Variable Declaration
     var chapters = [ChaptersData]()
@@ -21,19 +25,42 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
     let networker = ChaptersModel.shared
     
     override func viewWillAppear(_ animated: Bool) {
-        btnSearch.titleLabel?.textColor = .none
-        doIntialSsetup()
-        self.navigationItem.title = "Chapters"
+        self.clearBackButtonTitle()
+        mainView.isHidden = true
+        ProgressHUD.show()
+        getChaptersData()
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        txtFieldSearchChapter.delegate = self
-        getChaptersData()
+
+    }
+    
+    // MARK: Api Calling
+    func getChaptersData() {
+        networker.getChapters { [weak self] (chaptersData, status, message, error) -> (Void) in
+            if let error = error {
+                ProgressHUD.showError(error.localizedDescription)
+                return
+            }
+            if (status != nil) {
+                ProgressHUD.dismiss()
+                guard let self = self else {return}
+                guard let chapters = chaptersData else {return}
+                self.mainView.isHidden = false
+                self.doIntialSsetup()
+                self.chapters = chapters
+                DispatchQueue.main.async {
+                    self.chapterTableView.reloadData()
+                }
+            }
+            
+        }
         
     }
     
     func doIntialSsetup() {
+        txtFieldSearchChapter.delegate = self
         chapterTableView.delegate = self
         chapterTableView.dataSource = self
         chapterTableView.register(UINib(nibName: "ChaptersTableViewCell", bundle: nil), forCellReuseIdentifier: "ChaptersTableViewCell")
@@ -48,37 +75,24 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         txtFieldSearchChapter.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
         btnSearch.setTitle("", for: .normal)
         btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
-        self.clearBackButtonTitle()
-    }
-    
-    // MARK: Api Calling
-    func getChaptersData() {
-        networker.getChapters { [weak self] (chaptersData, status, message, error) -> (Void) in
-            if let _ = error {
-                return
-            }
-            if (status != nil) {
-                guard let self = self else {return}
-                guard let chapters = chaptersData else {return}
-                self.chapters = chapters
-                DispatchQueue.main.async {
-                    self.chapterTableView.reloadData()
-                }
-            }
-            
-        }
+        btnSearch.titleLabel?.textColor = .none
+        self.navigationItem.title = "Chapters"
         
     }
     
+
     func searchChapter(text: String) {
-        
+        ProgressHUD.show()
         networker.searchChapters(keyword: text, completion: { [weak self] (chaptersData, status, message, error) -> (Void) in
-            if let _ = error {
+            if let error = error {
+                ProgressHUD.showError(error.localizedDescription)
                 return
             }
             if (status != nil) {
+                ProgressHUD.dismiss()
                 guard let self = self else {return}
                 guard let chapters = chaptersData else {return}
+                self.tableView.isHidden = false
                 self.chapters = chapters
                 DispatchQueue.main.async {
                     self.chapterTableView.reloadData()
@@ -93,7 +107,9 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         btnSearch.titleLabel?.text = ""
         btnSearch.titleLabel?.textColor = .none
         guard let text = txtFieldSearchChapter.text else {return}
+        tableView.isHidden = true
         searchChapter(text: text)
+        
     }
     
 }
