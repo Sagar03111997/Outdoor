@@ -11,6 +11,8 @@ class PhotoViewController: UIViewController {
     
     @IBOutlet weak var collectionView: UICollectionView!
     
+    var poiContentData = [String: String]()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.dataSource = self

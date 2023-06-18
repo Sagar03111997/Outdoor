@@ -1,17 +1,8 @@
 {
   "images" : [
     {
-      "idiom" : "universal",
-      "scale" : "1x"
-    },
-    {
-      "idiom" : "universal",
-      "scale" : "2x"
-    },
-    {
-      "filename" : "play_circle_FILL0_wght400_GRAD0_opsz48.png",
-      "idiom" : "universal",
-      "scale" : "3x"
+      "filename" : "istockphoto-1392345546-612x612.jpg",
+      "idiom" : "universal"
     }
   ],
   "info" : {

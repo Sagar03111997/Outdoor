@@ -8,8 +8,6 @@
 import UIKit
 
 class TabBarViewController: UITabBarController {
-    
-    var poiContentData = [String: String]()
 
     override func viewDidLoad() {
         super.viewDidLoad()

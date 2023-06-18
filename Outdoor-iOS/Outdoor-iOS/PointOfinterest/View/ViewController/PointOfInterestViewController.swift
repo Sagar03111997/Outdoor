@@ -164,13 +164,18 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             
             if let childViewControllers = vc.viewControllers {
                 for childViewController in childViewControllers {
-                    if let childViewController1 = childViewController as? VedioViewController {
-                        childViewController1.poiContentData = poiContentData
+                    if let vedioViewController = childViewController as? VedioViewController {
+                        vedioViewController.poiContentData = poiContentData
+                    } else if let playRecordingViewController = childViewController as? PlayRecordingViewController {
+                        playRecordingViewController.poiContentData = poiContentData
+                    } else if let audioViewController = childViewController as? AudioViewController {
+                        audioViewController.poiContentData = poiContentData
+                    } else if let detailedImageViewController = childViewController as? DetailedImageViewController {
+                        detailedImageViewController.poiContentData = poiContentData
                     }
                 }
             }
             
-            vc.poiContentData = poiContentData
             self.navigationController?.pushViewController(vc, animated: false)
         }
     }

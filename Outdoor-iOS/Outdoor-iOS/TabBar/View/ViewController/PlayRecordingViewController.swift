@@ -13,6 +13,7 @@ class PlayRecordingViewController: UIViewController {
     private var player: AVPlayer?
     private var playerItem: AVPlayerItem?
     var isAudioPlaying: Bool = false
+    var poiContentData = [String: String]()
     
     @IBOutlet weak var btnForward: UIButton!
     @IBOutlet weak var btnPauseAndPlay: UIButton!
@@ -47,7 +48,6 @@ class PlayRecordingViewController: UIViewController {
     
     @IBAction func btnPlayAndPausePressed(_ sender: Any) {
         if isAudioPlaying {
-
             player?.pause()
         } else {
             player?.play()

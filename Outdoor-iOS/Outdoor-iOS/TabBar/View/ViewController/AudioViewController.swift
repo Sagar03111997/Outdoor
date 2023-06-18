@@ -15,6 +15,7 @@ class AudioViewController: UIViewController {
     @IBOutlet weak var btnPause: UIButton!
     
     let speechSynthesizer = AVSpeechSynthesizer()
+    var poiContentData = [String: String]()
     
     override func viewDidLoad() {
         super.viewDidLoad()

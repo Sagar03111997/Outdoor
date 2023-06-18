@@ -14,6 +14,8 @@ class DetailedImageViewController: UIViewController {
     @IBOutlet weak var detailImageView: UIImageView!
     @IBOutlet weak var descriptionLabel: UILabel!
     
+    var poiContentData = [String: String]()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.clearBackButtonTitle()

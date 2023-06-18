@@ -7,75 +7,72 @@
 
 import UIKit
 import AVFoundation
+import ProgressHUD
+import AVKit
 
 class VedioViewController: UIViewController {
     
-    @IBOutlet weak var vedioView: UIView!
-    @IBOutlet weak var btnBack: UIButton!
-    @IBOutlet weak var btnPause: UIButton!
-    @IBOutlet weak var btnForward: UIButton!
+    @IBOutlet weak var thumbnailImageView: UIImageView!
+    @IBOutlet weak var btnPlay: UIButton!
     
-    var player: AVPlayer!
-    var playerLayer: AVPlayerLayer!
-    var isVedioPlaying = false
     var poiContentData = [String: String]()
-    
+    var playerViewController = AVPlayerViewController()
+    var playerView = AVPlayer()
+    var videoUrl = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        print("reponse recevied from tab bar controller: \(poiContentData)")
-        btnPause.setImage(UIImage(systemName: "play.circle.fill"), for: .normal)
-        btnBack.setTitle("", for: .normal)
-        btnPause.setTitle("", for: .normal)
-        btnForward.setTitle("", for: .normal)
+        btnPlay.isHidden = true
+        btnPlay.setTitle("", for: .normal)
         guard let url = URL(string: poiContentData["videoUrl"] ?? "") else {return}
-        player = AVPlayer(url: url)
-        
-        playerLayer = AVPlayerLayer(player: player)
-        playerLayer.videoGravity = .resize
-        
-        vedioView.layer.addSublayer(playerLayer)
-        
-    }
-    
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        playerLayer.frame = vedioView.bounds
-    }
-    
-    
-    @IBAction func btnBackPressed(_ sender: Any) {
-        let currentTime = CMTimeGetSeconds(player.currentTime())
-        var newTime = currentTime - 5.0
-        
-        if newTime < 0 {
-            newTime = 0
+        ProgressHUD.show()
+        self.getthumbnailFromImage(url: url) { image in
+            ProgressHUD.dismiss()
+            self.thumbnailImageView.image = image
+            self.btnPlay.isHidden = false
         }
         
-        let time: CMTime = CMTimeMake(value: Int64(newTime) * 1000, timescale: 1000)
-        player.seek(to: time)
     }
     
-    @IBAction func btnPausePressed(_ sender: Any) {
-        if isVedioPlaying {
-            btnPause.setImage(UIImage(systemName: "pause.circle.fill"), for: .normal)
-            player.pause()
-        } else {
-            btnPause.setImage(UIImage(systemName: "play.circle.fill"), for: .normal)
-            player.play()
+    // Create func for thumbnail
+    func getthumbnailFromImage(url: URL, completion: @escaping ((_ image: UIImage?)-> Void))
+    {
+        DispatchQueue.global().async {
+            
+            let asset = AVAsset(url: url)
+            let avAssetImageGenerator = AVAssetImageGenerator(asset: asset)
+            avAssetImageGenerator.appliesPreferredTrackTransform = true
+            
+            let thumbnailTime = CMTimeMake(value: 2, timescale: 1)
+            do {
+                let cgThumbImage = try avAssetImageGenerator.copyCGImage(at: thumbnailTime, actualTime: nil)
+                let thumbImage = UIImage(cgImage: cgThumbImage)
+                
+                DispatchQueue.main.async {
+                    completion(thumbImage)
+                }
+            } catch {
+                print(error.localizedDescription)
+            }
         }
-        isVedioPlaying = !isVedioPlaying
+ 
     }
     
-    @IBAction func btnForwardPressed(_ sender: Any) {
-        guard let duration = player.currentItem?.duration else {return}
-        let currentTime = CMTimeGetSeconds(player.currentTime())
-        let newTime = currentTime + 5.0
+    // Function handles video playing
+    
+    func playVideo() {
+        guard let url = URL(string: poiContentData["videoUrl"] ?? "") else {return}
+        playerView = AVPlayer(url: url)
+        playerViewController.player = playerView
         
-        if newTime < (CMTimeGetSeconds(duration) - 5.0) {
-            let time: CMTime = CMTimeMake(value: Int64(newTime) * 1000, timescale: 1000)
-            player.seek(to: time)
+        self.present(playerViewController, animated: true) {
+            self.playerViewController.player?.play()
         }
     }
+    
+    
+    @IBAction func btnPlayTapped(_ sender: Any) {
+        playVideo()
+    }
+    
 }
