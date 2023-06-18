@@ -28,7 +28,7 @@ class ChaptersModel {
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let url = URL(string: "http://146.115.2.17:8080/OutdoorsApi/api/chapters")!
+            guard let url = URL(string: UrlConstant.chaptersUrl) else {return}
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"
@@ -87,8 +87,9 @@ class ChaptersModel {
         
         if connectivity {
             
-            let baseUrl = "http://localhost:8001/api/chapters/search/" + "\(keyword)"
-            let url = URL(string: baseUrl)!
+            let baseUrl = "\(UrlConstant.chaptersSearchUrl)" + "\(keyword)"
+            guard let url = URL(string: baseUrl) else {return}
+//            let url = URL(string: baseUrl)!
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"

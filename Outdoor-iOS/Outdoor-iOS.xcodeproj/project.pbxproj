@@ -15,7 +15,6 @@
 		1B52270F29CD5B2B000F385E /* GlobalConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52270E29CD5B2B000F385E /* GlobalConstant.swift */; };
 		1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271029CD5B3F000F385E /* UrlConstant.swift */; };
 		1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271229CD5B4D000F385E /* ColorConstant.swift */; };
-		1B52271529CD6177000F385E /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271429CD6177000F385E /* Service.swift */; };
 		1B52271729CE0936000F385E /* ChaptersData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52271629CE0936000F385E /* ChaptersData.swift */; };
 		1B52715F2A0863F7005DE9E7 /* MovieCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52715E2A0863F7005DE9E7 /* MovieCollectionViewCell.swift */; };
 		1B5271612A086400005DE9E7 /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5271602A086400005DE9E7 /* Movie.swift */; };
@@ -60,7 +59,6 @@
 		1B52270E29CD5B2B000F385E /* GlobalConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstant.swift; sourceTree = "<group>"; };
 		1B52271029CD5B3F000F385E /* UrlConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrlConstant.swift; sourceTree = "<group>"; };
 		1B52271229CD5B4D000F385E /* ColorConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorConstant.swift; sourceTree = "<group>"; };
-		1B52271429CD6177000F385E /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Service.swift; path = "Outdoor-iOS/Chapters/Model/Service.swift"; sourceTree = SOURCE_ROOT; };
 		1B52271629CE0936000F385E /* ChaptersData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChaptersData.swift; path = "Outdoor-iOS/Chapters/Model/ChaptersData.swift"; sourceTree = SOURCE_ROOT; };
 		1B52715E2A0863F7005DE9E7 /* MovieCollectionViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MovieCollectionViewCell.swift; path = "../../../../../../Downloads/ios-tutorials-CollectionViews-Complete/CollectionViews/MovieCollectionViewCell.swift"; sourceTree = "<group>"; };
 		1B5271602A086400005DE9E7 /* Movie.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Movie.swift; path = "../../../../../../Downloads/ios-tutorials-CollectionViews-Complete/CollectionViews/Movie.swift"; sourceTree = "<group>"; };
@@ -113,7 +111,6 @@
 		1B3AF8E929CF9CED006CFD72 /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				1B52271429CD6177000F385E /* Service.swift */,
 				1B52271629CE0936000F385E /* ChaptersData.swift */,
 				1B12737A29D3F61A00C984C9 /* ChaptersModel.swift */,
 			);
@@ -503,7 +500,6 @@
 				1B52271729CE0936000F385E /* ChaptersData.swift in Sources */,
 				1B85065529BCEA92007C9139 /* PointOfInterestTableViewCell.swift in Sources */,
 				1B3626982A1ACBA800E33720 /* PlayRecordingViewController.swift in Sources */,
-				1B52271529CD6177000F385E /* Service.swift in Sources */,
 				1B564E1229ABAF1B0037629F /* ChaptersViewController.swift in Sources */,
 				1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */,
 				1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */,
@@ -676,6 +672,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LXRKJX342K;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Outdoor-iOS/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Outdoor;
@@ -706,6 +703,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LXRKJX342K;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Outdoor-iOS/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Outdoor;

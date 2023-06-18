@@ -23,7 +23,7 @@ class PointOfInterestContentModel {
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "http://146.115.2.17:8080/OutdoorsApi/point-of-interest-contents/bypoiid/" + "\(id)"
+            let baseUrl = "\(UrlConstant.poiContentUrl)" + "\(id)"
             let url = URL(string: baseUrl)!
             
             var request = URLRequest(url: url)

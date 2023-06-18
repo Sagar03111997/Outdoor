@@ -22,8 +22,8 @@ class PointOfInterestModel {
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "http://146.115.2.17:8080/OutdoorsApi/point-of-interests/bychapterid/" + "\(id)"
-            let url = URL(string: baseUrl)!
+            let baseUrl = "\(UrlConstant.poiUrl)" + "\(id)"
+            guard let url = URL(string: baseUrl) else {return}
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"
@@ -81,8 +81,8 @@ class PointOfInterestModel {
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "http://146.115.2.17:8080/OutdoorsApi/point-of-interests/bychapterid/" + "\(keyword)"
-            let url = URL(string: baseUrl)!
+            let baseUrl = "\(UrlConstant.poiSearchUrl)" + "\(keyword)"
+            guard let url = URL(string: baseUrl) else {return}
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"
