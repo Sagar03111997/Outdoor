@@ -23,7 +23,7 @@ class UtilityMethods: NSObject {
     
     // MARK: UIALertView methods
     func showSimpleAlertViewWith(alertTitle: String, alertMessage: String) {
-        var dialogMessage = UIAlertController(title: alertTitle, message: alertMessage, preferredStyle: .alert)
+        let dialogMessage = UIAlertController(title: alertTitle, message: alertMessage, preferredStyle: .alert)
         let ok = UIAlertAction(title: "OK", style: .default, handler: { (action) -> Void in
          })
         dialogMessage.addAction(ok)
@@ -40,4 +40,28 @@ class UtilityMethods: NSObject {
         let time = DispatchTime.now() + Double(Int64(delay * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC)
         DispatchQueue.main.asyncAfter(deadline: time, execute: block)
     }
+    
+  
+    func showSimpleAlertViewWithForInternetConnectivity(alertTitle: String, alertMessage: String) {
+        let dialogMessage = UIAlertController(title: alertTitle, message: alertMessage, preferredStyle: .alert)
+        
+        let okAction = UIAlertAction(title: "OK", style: .default) { _ in
+            if !GlobalConstant.isConnectedToInternet() {
+                self.showSimpleAlertViewWithForInternetConnectivity(alertTitle: alertTitle, alertMessage: alertMessage)
+            }
+        }
+        
+        dialogMessage.addAction(okAction)
+        
+        DispatchQueue.main.async {
+            var topViewController = UIApplication.shared.windows.first?.rootViewController
+            while let presentedViewController = topViewController?.presentedViewController {
+                topViewController = presentedViewController
+            }
+            
+            topViewController?.present(dialogMessage, animated: true, completion: nil)
+        }
+    }
+
+
 }

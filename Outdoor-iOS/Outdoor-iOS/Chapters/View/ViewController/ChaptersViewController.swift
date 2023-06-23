@@ -24,16 +24,17 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
     var isCollapse = false
     let networker = ChaptersModel.shared
     
+    
     override func viewWillAppear(_ animated: Bool) {
-        self.clearBackButtonTitle()
-        mainView.isHidden = true
-        ProgressHUD.show()
-        getChaptersData()
+        navigationController?.navigationBar.barTintColor = UIColor.red
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        self.clearBackButtonTitle()
+        mainView.isHidden = true
+        ProgressHUD.show()
+        getChaptersData()
     }
     
     // MARK: Api Calling
@@ -69,7 +70,7 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         
         let placeholderText = "Search for new knowledge!"
         let attributes = [
-            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.textFieldSearchColor
+            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.blackColorConstant
         ]
         
         txtFieldSearchChapter.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)

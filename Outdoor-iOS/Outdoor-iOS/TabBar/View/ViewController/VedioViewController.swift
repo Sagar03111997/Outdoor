@@ -14,6 +14,8 @@ class VedioViewController: UIViewController {
     
     @IBOutlet weak var thumbnailImageView: UIImageView!
     @IBOutlet weak var btnPlay: UIButton!
+    @IBOutlet weak var lblPoiContentTitle: UILabel!
+    var pointOfInterestContentTitle: String?
     
     var poiContentData = [String: String]()
     var playerViewController = AVPlayerViewController()
@@ -22,14 +24,17 @@ class VedioViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         btnPlay.isHidden = true
         btnPlay.setTitle("", for: .normal)
         guard let url = URL(string: poiContentData["videoUrl"] ?? "") else {return}
         ProgressHUD.show()
-        self.getthumbnailFromImage(url: url) { image in
+        self.getthumbnailFromImage(url: url) { [self] image in
             ProgressHUD.dismiss()
-            self.thumbnailImageView.image = image
-            self.btnPlay.isHidden = false
+            thumbnailImageView.layer.cornerRadius = 10
+            thumbnailImageView.image = image
+            btnPlay.isHidden = false
+            lblPoiContentTitle.text = pointOfInterestContentTitle
         }
         
     }

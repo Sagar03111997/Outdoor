@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="jxU-jj-jmF">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="vTB-9Q-pBN">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -50,7 +51,7 @@
                                         </connections>
                                     </button>
                                 </subviews>
-                                <color key="backgroundColor" red="0.95532506699999997" green="0.95615059140000003" blue="0.96963793040000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" name="outdoor-color-background"/>
                                 <constraints>
                                     <constraint firstItem="Y5g-2o-ds5" firstAttribute="leading" secondItem="Gf8-Uu-VBo" secondAttribute="leading" constant="20" id="5Wc-MD-fpS"/>
                                     <constraint firstItem="jDc-5N-7uN" firstAttribute="leading" secondItem="MjZ-y1-9MM" secondAttribute="leading" constant="25" id="5eY-mD-HLv"/>
@@ -84,28 +85,35 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1541.2213740458014" y="67.605633802816911"/>
+            <point key="canvasLocation" x="2467.93893129771" y="67.605633802816911"/>
         </scene>
         <!--Navigation Controller-->
-        <scene sceneID="oKJ-VH-11h">
+        <scene sceneID="v5j-I1-Fsw">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="jxU-jj-jmF" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="vTB-9Q-pBN" sceneMemberID="viewController">
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nct-mw-tXg">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="jZc-Xv-LeT">
                         <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="barTintColor" name="outdoor-color-navigation"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="Tbd-3u-Jso"/>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="3hf-Ox-Ore"/>
                     </connections>
                 </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="nrg-2u-e0u" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="oNM-Iw-03G" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="614.50381679389307" y="67.605633802816911"/>
+            <point key="canvasLocation" x="1541.2213740458014" y="67.605633802816911"/>
         </scene>
     </scenes>
     <resources>
+        <namedColor name="outdoor-color-background">
+            <color red="0.84299999475479126" green="0.88899999856948853" blue="0.85100001096725464" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="outdoor-color-navigation">
+            <color red="0.71299999952316284" green="0.85399997234344482" blue="0.75099998712539673" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

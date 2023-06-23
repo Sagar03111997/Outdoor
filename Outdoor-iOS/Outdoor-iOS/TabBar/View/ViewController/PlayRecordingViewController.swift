@@ -26,7 +26,7 @@ class PlayRecordingViewController: UIViewController {
         btnPauseAndPlay.setTitle("", for: .normal)
         btnBackward.setTitle("", for: .normal)
         
-        guard let audioURL = URL(string: "https://www.kozco.com/tech/piano2.wav") else {return}
+        guard let audioURL = URL(string: poiContentData["audioUrl"] ?? "") else {return}
         playerItem = AVPlayerItem(url: audioURL)
         player = AVPlayer(playerItem: playerItem)
 

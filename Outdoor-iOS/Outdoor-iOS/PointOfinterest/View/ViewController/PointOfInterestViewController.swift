@@ -49,7 +49,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     func textFieldSetup() {
         let placeholderText = "Search for new knowledge!"
         let attributes = [
-            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.textFieldSearchColor
+            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.blackColorConstant
         ]
         txtFieldSearchPOI.delegate = self
         txtFieldSearchPOI.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
@@ -148,13 +148,13 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 DispatchQueue.main.async {
                     self.isDictEmpty = !self.poiContentData.isEmpty
                     ProgressHUD.dismiss()
-                    self.pushNewViewControllerIfNeeded()
+                    self.pushNewViewControllerIfNeeded(index: id)
                 }
             }
         })
     }
 
-    func pushNewViewControllerIfNeeded() {
+    func pushNewViewControllerIfNeeded(index: Int) {
         if isDictEmpty {
             let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
             guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {
@@ -165,6 +165,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             if let childViewControllers = vc.viewControllers {
                 for childViewController in childViewControllers {
                     if let vedioViewController = childViewController as? VedioViewController {
+                        let data = self.pointOfInterest[index]
+                        vedioViewController.pointOfInterestContentTitle = data.title
                         vedioViewController.poiContentData = poiContentData
                     } else if let playRecordingViewController = childViewController as? PlayRecordingViewController {
                         playRecordingViewController.poiContentData = poiContentData

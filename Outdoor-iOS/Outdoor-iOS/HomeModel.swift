@@ -72,6 +72,7 @@ class HomeModel {
             task.resume()
         } else {
             // Write Code for Could Not Connect to Server
+            UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
         }
 
     }

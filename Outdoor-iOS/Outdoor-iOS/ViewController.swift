@@ -26,6 +26,7 @@ class ViewController: UIViewController {
     }
     
     func initialSetup() {
+        view.backgroundColor = UIColor(named: "outdoor-color-background")
         mainView.isHidden = false
         btnExplore.layer.cornerRadius = 25
     }
@@ -57,6 +58,7 @@ class ViewController: UIViewController {
         let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
         guard let controller = storyboard.instantiateViewController(withIdentifier: "Chapters") as? ChaptersViewController else {return}
         self.navigationItem.title = ""
+        self.navigationController?.navigationBar.barTintColor = .red
         self.navigationController?.pushViewController(controller, animated: false)
         
     }

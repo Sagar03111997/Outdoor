@@ -37,27 +37,23 @@ class ChaptersTableViewCell: UITableViewCell {
     var isExpanded = false {
         didSet {
             btnReadMore.setTitle(isExpanded ? "Show Less" : "Show More", for: .normal)
-            chapterDesc.numberOfLines = isExpanded ? 0 : 4
+            chapterDesc.numberOfLines = isExpanded ? 0 : 2
         }
     }
-    
     
     @objc private func showMoreButtonTapped() {
         isExpanded.toggle()
         tableView?.beginUpdates()
         tableView?.endUpdates()
+        
+        // Update the isExpanded property of the cell in the table view
+        if let indexPath = tableView?.indexPath(for: self) {
+            if let cell = tableView?.cellForRow(at: indexPath) as? ChaptersTableViewCell {
+                cell.isExpanded = isExpanded
+            }
+        }
     }
-    
-    //    @IBAction func btnReadMoreTapped(_ sender: Any) {
-    //        if self.chapterDesc.numberOfLines == 0 {
-    //            self.chapterDesc.numberOfLines = 3
-    //            self.btnReadMore.titleLabel?.text = "Read more"
-    //        } else {
-    //            self.chapterDesc.numberOfLines = 0
-    //            self.btnReadMore.titleLabel?.text = "Read less"
-    //        }
-    //    }
-    
+
     
     func loadImageFromUrl(url: String) {
         
