@@ -26,11 +26,21 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
     
     
     override func viewWillAppear(_ animated: Bool) {
-        navigationController?.navigationBar.barTintColor = UIColor.red
+        self.navigationItem.title = "Chapters"
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(false, animated: true)
+        if #available(iOS 15.0, *) {
+            let uiBarAppear = UIBarAppearance();
+            uiBarAppear.backgroundColor = UIColor(named: "outdoor-color-navigation")
+            let uiNavBarAppear = UINavigationBarAppearance(barAppearance: uiBarAppear)
+            self.navigationController?.navigationBar.standardAppearance = uiNavBarAppear
+            self.navigationController?.navigationBar.scrollEdgeAppearance = uiNavBarAppear
+            self.navigationController?.navigationBar.compactAppearance = uiNavBarAppear
+            self.navigationController?.navigationBar.compactScrollEdgeAppearance = uiNavBarAppear
+        }
         self.clearBackButtonTitle()
         mainView.isHidden = true
         ProgressHUD.show()
@@ -77,7 +87,6 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         btnSearch.setTitle("", for: .normal)
         btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
         btnSearch.titleLabel?.textColor = .none
-        self.navigationItem.title = "Chapters"
         
     }
     

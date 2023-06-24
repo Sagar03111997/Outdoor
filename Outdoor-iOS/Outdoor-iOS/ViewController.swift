@@ -18,6 +18,10 @@ class ViewController: UIViewController {
     let networker = HomeModel.shared
     var homeData: HomeData?
     
+    override func viewWillAppear(_ animated: Bool) {
+        navigationController?.setNavigationBarHidden(true, animated: true)
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         mainView.isHidden = true
