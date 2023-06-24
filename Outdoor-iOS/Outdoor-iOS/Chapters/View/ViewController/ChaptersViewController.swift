@@ -44,22 +44,22 @@ class ChaptersViewController: UIViewController {
         
     func setupSearchBar() {
         searchBar.delegate = self
-        searchBar.barTintColor = .white//UIColor(named: "outdoor-color-background")
+        searchBar.barTintColor = UIColor(named: "outdoor-color-background")
         searchBar.searchBarStyle = .minimal
 
         if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
-            searchTextField.backgroundColor = .white//UIColor(named: "outdoor-color-background")
-            searchTextField.textColor = .black//UIColor(named: "kdi-color-search-background")
+            searchTextField.backgroundColor = UIColor(named: "outdoor-color-search-background")
+            searchTextField.textColor = UIColor(named: "outdoor-color-title-label")
             searchTextField.layer.cornerRadius = 10
             searchTextField.layer.masksToBounds = true
             
             if let placeholder = searchTextField.placeholder {
-                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor.black])
+                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor(named: "outdoor-color-title-label")!])
             }
             
             if let glassIconView = searchTextField.leftView as? UIImageView {
                 glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
-                    glassIconView.tintColor = .black //UIColor(named: "kdi-color-search-background")
+                    glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
             }
         }
     }
@@ -82,7 +82,7 @@ class ChaptersViewController: UIViewController {
             self.navigationController?.navigationBar.compactAppearance = uiNavBarAppear
             self.navigationController?.navigationBar.compactScrollEdgeAppearance = uiNavBarAppear
         }
-        self.clearBackButtonTitle()
+        self.navigationBackButton()
     }
     
     

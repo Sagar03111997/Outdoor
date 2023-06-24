@@ -11,6 +11,7 @@ import Kingfisher
 class DetailedImageViewController: UIViewController {
     
     
+    @IBOutlet weak var lblHeading: UILabel!
     @IBOutlet weak var detailImageView: UIImageView!
     @IBOutlet weak var descriptionLabel: UILabel!
     
@@ -18,7 +19,7 @@ class DetailedImageViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.clearBackButtonTitle()
+        self.navigationBackButton()
         self.title = "Point Of Interest Content"
         loadImageFromUrl(url: "https://i.pinimg.com/736x/f5/81/e1/f581e14da3e1eef98d183dda0fba5ed7.jpg")
         

@@ -24,10 +24,13 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     var poiContentData = [String: String]()
     var isDictEmpty: Bool = false
     
+    override func viewWillAppear(_ animated: Bool) {
+        ProgressHUD.show()
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         mainView.isHidden = true
-        ProgressHUD.show()
         getPointOfInterestData(id: individualChapterData?.id ?? 1)
     }
     
@@ -39,22 +42,22 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
     func setupSearchBar() {
         searchBar.delegate = self
-        searchBar.barTintColor = .white//UIColor(named: "outdoor-color-background")
+        searchBar.barTintColor = UIColor(named: "outdoor-color-background")
         searchBar.searchBarStyle = .minimal
 
         if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
-            searchTextField.backgroundColor = .white//UIColor(named: "outdoor-color-background")
-            searchTextField.textColor = .black//UIColor(named: "kdi-color-search-background")
+            searchTextField.backgroundColor = UIColor(named: "outdoor-color-search-background")
+            searchTextField.textColor = UIColor(named: "outdoor-color-title-label")
             searchTextField.layer.cornerRadius = 10
             searchTextField.layer.masksToBounds = true
             
             if let placeholder = searchTextField.placeholder {
-                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor.black])
+                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor(named: "outdoor-color-title-label")!])
             }
             
             if let glassIconView = searchTextField.leftView as? UIImageView {
                 glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
-                    glassIconView.tintColor = .black //UIColor(named: "kdi-color-search-background")
+                    glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
             }
         }
     }
@@ -64,7 +67,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         backButton.title = ""
         self.navigationController?.navigationBar.topItem?.backBarButtonItem = backButton
         self.navigationItem.title = "Point Of Interest"
-        self.clearBackButtonTitle()
+        self.navigationBackButton()
     }
     
     func tableViewSetup() {

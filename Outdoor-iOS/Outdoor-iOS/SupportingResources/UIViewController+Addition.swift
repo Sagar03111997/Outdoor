@@ -10,9 +10,9 @@ import UIKit
 
 extension UIViewController {
     
-    func clearBackButtonTitle() {
+    func navigationBackButton() {
         self.navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(named: "backButton"), style: .plain, target: self, action: #selector(popUpViewController))
-        self.navigationItem.leftBarButtonItem?.tintColor = .black
+        self.navigationItem.leftBarButtonItem?.tintColor = UIColor(named: "outdoor-color-navigation-back-button")
     }
     
     @objc func popUpViewController () {

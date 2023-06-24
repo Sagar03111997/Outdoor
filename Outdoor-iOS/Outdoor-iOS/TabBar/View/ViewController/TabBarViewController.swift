@@ -12,7 +12,7 @@ class TabBarViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "Point Of Interest Content"
-        self.clearBackButtonTitle()
+        self.navigationBackButton()
     }
     
 }
