@@ -8,15 +8,13 @@
 import UIKit
 import ProgressHUD
 
-class ChaptersViewController: UIViewController, UITextFieldDelegate {
+class ChaptersViewController: UIViewController {
     
     // MARK:- IBOutlets
     @IBOutlet weak var chapterTableView: UITableView!
-    @IBOutlet weak var btnSearch: UIButton!
-    @IBOutlet weak var txtFieldSearchChapter: UITextField!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var tableView: UIView!
-    
+    @IBOutlet weak var searchBar: UISearchBar!
     
     // MARK:- Variable Declaration
     var chapters = [ChaptersData]()
@@ -27,10 +25,53 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
     
     override func viewWillAppear(_ animated: Bool) {
         self.navigationItem.title = "Chapters"
+        searchBar.resignFirstResponder()
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        mainView.isHidden = true
+        ProgressHUD.show()
+        getChaptersData()
+    }
+    
+    func doIntialSsetup() {
+        setupSearchBar()
+        tableViewSetup()
+        navigationBarSetup()
+
+    }
+        
+    func setupSearchBar() {
+        searchBar.delegate = self
+        searchBar.barTintColor = .white//UIColor(named: "outdoor-color-background")
+        searchBar.searchBarStyle = .minimal
+
+        if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
+            searchTextField.backgroundColor = .white//UIColor(named: "outdoor-color-background")
+            searchTextField.textColor = .black//UIColor(named: "kdi-color-search-background")
+            searchTextField.layer.cornerRadius = 10
+            searchTextField.layer.masksToBounds = true
+            
+            if let placeholder = searchTextField.placeholder {
+                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor.black])
+            }
+            
+            if let glassIconView = searchTextField.leftView as? UIImageView {
+                glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
+                    glassIconView.tintColor = .black //UIColor(named: "kdi-color-search-background")
+            }
+        }
+    }
+    
+    
+    func tableViewSetup() {
+        chapterTableView.delegate = self
+        chapterTableView.dataSource = self
+        chapterTableView.register(UINib(nibName: "ChaptersTableViewCell", bundle: nil), forCellReuseIdentifier: "ChaptersTableViewCell")
+    }
+    
+    func navigationBarSetup() {
         navigationController?.setNavigationBarHidden(false, animated: true)
         if #available(iOS 15.0, *) {
             let uiBarAppear = UIBarAppearance();
@@ -42,10 +83,8 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
             self.navigationController?.navigationBar.compactScrollEdgeAppearance = uiNavBarAppear
         }
         self.clearBackButtonTitle()
-        mainView.isHidden = true
-        ProgressHUD.show()
-        getChaptersData()
     }
+    
     
     // MARK: Api Calling
     func getChaptersData() {
@@ -56,11 +95,15 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
             }
             if (status != nil) {
                 ProgressHUD.dismiss()
+                self!.tableView.isHidden = false
+                
                 guard let self = self else {return}
                 guard let chapters = chaptersData else {return}
+                
                 self.mainView.isHidden = false
                 self.doIntialSsetup()
                 self.chapters = chapters
+                
                 DispatchQueue.main.async {
                     self.chapterTableView.reloadData()
                 }
@@ -70,27 +113,8 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         
     }
     
-    func doIntialSsetup() {
-        txtFieldSearchChapter.delegate = self
-        chapterTableView.delegate = self
-        chapterTableView.dataSource = self
-        chapterTableView.register(UINib(nibName: "ChaptersTableViewCell", bundle: nil), forCellReuseIdentifier: "ChaptersTableViewCell")
-        chapterTableView.rowHeight = UITableView.automaticDimension
-        chapterTableView.estimatedRowHeight = 500
-        
-        let placeholderText = "Search for new knowledge!"
-        let attributes = [
-            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.blackColorConstant
-        ]
-        
-        txtFieldSearchChapter.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
-        btnSearch.setTitle("", for: .normal)
-        btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
-        btnSearch.titleLabel?.textColor = .none
-        
-    }
+    // MARK: Api Call with searchText
     
-
     func searchChapter(text: String) {
         ProgressHUD.show()
         networker.searchChapters(keyword: text, completion: { [weak self] (chaptersData, status, message, error) -> (Void) in
@@ -99,10 +123,12 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
                 return
             }
             if (status != nil) {
+                self!.tableView.isHidden = false
                 ProgressHUD.dismiss()
+                
                 guard let self = self else {return}
                 guard let chapters = chaptersData else {return}
-                self.tableView.isHidden = false
+  
                 self.chapters = chapters
                 DispatchQueue.main.async {
                     self.chapterTableView.reloadData()
@@ -113,13 +139,12 @@ class ChaptersViewController: UIViewController, UITextFieldDelegate {
         
     }
     
-    @IBAction func btnSearchTapped(_ sender: Any) {
-        btnSearch.titleLabel?.text = ""
-        btnSearch.titleLabel?.textColor = .none
-        guard let text = txtFieldSearchChapter.text else {return}
+    func performSearch(with searchText: String) {
+        // Perform the search operation here
+        ProgressHUD.show()
         tableView.isHidden = true
-        searchChapter(text: text)
-        
+        searchBar.resignFirstResponder()
+        searchChapter(text: searchText)
     }
     
 }
@@ -154,27 +179,37 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
 }
-
-extension ChaptersViewController: UITextViewDelegate {
     
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        // Dismiss the keyboard or perform other actions
-        textField.resignFirstResponder()
-        return true
-    }
+extension ChaptersViewController: UISearchBarDelegate {
     
-    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let currentText = txtFieldSearchChapter.text ?? ""
-        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
-        
-        // Check if the new text is empty
-        if newText.isEmpty {
-            getChaptersData()
+    // Called when the user presses the search button on the keyboard
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        guard let searchText = searchBar.text else {
+            return
         }
         
-        return true
+        if searchText == "" {
+            // The search text is empty, show an alert
+            UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Empty Search", alertMessage: "Please enter the text you want to search.")
+        } else {
+            // Perform the search
+            performSearch(with: searchText)
+        }
+
     }
     
-
+    // Called when the text in the search bar changes
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        if searchText.isEmpty {
+            // The user cleared the search text
+            searchBar.resignFirstResponder()
+            ProgressHUD.show()
+            tableView.isHidden = true
+            getChaptersData()
+        }
+    }
 }
+    
+
+
 
