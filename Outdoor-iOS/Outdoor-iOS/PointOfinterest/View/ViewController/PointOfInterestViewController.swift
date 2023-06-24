@@ -11,12 +11,11 @@ import ProgressHUD
 class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
     // MARK:- IBOutlets
-    @IBOutlet weak var TableViewPointOfInterest: UITableView!
-    @IBOutlet weak var btnSearch: UIButton!
-    @IBOutlet weak var txtFieldSearchPOI: UITextField!
+    @IBOutlet weak var tableViewPointOfInterest: UITableView!
     @IBOutlet weak var mainView: UIView!
-    
+    @IBOutlet weak var searchBar: UISearchBar!
     // MARK:- Variable Declaration
+    
     var individualChapterData: ChaptersData?
     let networker = PointOfInterestModel.shared
     var pointOfInterest = [PointOfInterestData]()
@@ -32,6 +31,34 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         getPointOfInterestData(id: individualChapterData?.id ?? 1)
     }
     
+    func doInitialSetup() {
+        setupSearchBar()
+        navigationBarSetup()
+        tableViewSetup()
+    }
+    
+    func setupSearchBar() {
+        searchBar.delegate = self
+        searchBar.barTintColor = .white//UIColor(named: "outdoor-color-background")
+        searchBar.searchBarStyle = .minimal
+
+        if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
+            searchTextField.backgroundColor = .white//UIColor(named: "outdoor-color-background")
+            searchTextField.textColor = .black//UIColor(named: "kdi-color-search-background")
+            searchTextField.layer.cornerRadius = 10
+            searchTextField.layer.masksToBounds = true
+            
+            if let placeholder = searchTextField.placeholder {
+                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor.black])
+            }
+            
+            if let glassIconView = searchTextField.leftView as? UIImageView {
+                glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
+                    glassIconView.tintColor = .black //UIColor(named: "kdi-color-search-background")
+            }
+        }
+    }
+    
     func navigationBarSetup() {
         let backButton = UIBarButtonItem()
         backButton.title = ""
@@ -40,27 +67,10 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         self.clearBackButtonTitle()
     }
     
-    func doInitialSetup() {
-        tableViewSetup()
-        navigationBarSetup()
-        textFieldSetup()
-    }
-    
-    func textFieldSetup() {
-        let placeholderText = "Search for new knowledge!"
-        let attributes = [
-            NSAttributedString.Key.foregroundColor: ColorConstant.MainThemeColorConstants.blackColorConstant
-        ]
-        txtFieldSearchPOI.delegate = self
-        txtFieldSearchPOI.attributedPlaceholder = NSAttributedString(string: placeholderText, attributes: attributes)
-        btnSearch.setTitle("", for: .normal)
-        btnSearch.setImage(UIImage(named: "SearchBar"), for: .normal)
-    }
-    
     func tableViewSetup() {
-        TableViewPointOfInterest.delegate = self
-        TableViewPointOfInterest.dataSource = self
-        TableViewPointOfInterest.register(UINib(nibName: "PointOfInterestTableViewCell", bundle: nil), forCellReuseIdentifier: "PointOfInterestTableViewCell")
+        tableViewPointOfInterest.delegate = self
+        tableViewPointOfInterest.dataSource = self
+        tableViewPointOfInterest.register(UINib(nibName: "PointOfInterestTableViewCell", bundle: nil), forCellReuseIdentifier: "PointOfInterestTableViewCell")
     }
     
     // MARK: API call
@@ -72,13 +82,14 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             }
             if (status != nil) {
                 ProgressHUD.dismiss()
+                self?.tableViewPointOfInterest.isHidden = false
                 self!.mainView.isHidden = false
                 guard let self = self else {return}
                 guard let response = data else {return}
                 self.pointOfInterest = response
                 self.doInitialSetup()
                 DispatchQueue.main.async {
-                    self.TableViewPointOfInterest.reloadData()
+                    self.tableViewPointOfInterest.reloadData()
                 }
             }
         })
@@ -96,19 +107,12 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 guard let response = data else {return}
                 self.pointOfInterest = response
                 DispatchQueue.main.async {
-                    self.TableViewPointOfInterest.reloadData()
+                    self.tableViewPointOfInterest.reloadData()
                 }
             }
         })
     }
     
-    @IBAction func btnSearchTapped(_ sender: Any) {
-        btnSearch.titleLabel?.text = ""
-        btnSearch.titleLabel?.textColor = .none
-        guard let text = txtFieldSearchPOI.text else {return}
-        searchPointOfInterestData(keyword: text)
-        ProgressHUD.show()
-    }
     
     func getPointOfInterestContentData(id: Int) {
         poiContentNetworker.getPointOfInterestContent(id: id, completion: { [weak self] (data, status, error) in
@@ -190,7 +194,7 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        guard let cell = TableViewPointOfInterest.dequeueReusableCell(withIdentifier: "PointOfInterestTableViewCell", for: indexPath) as? PointOfInterestTableViewCell else {return UITableViewCell()}
+        guard let cell = tableViewPointOfInterest.dequeueReusableCell(withIdentifier: "PointOfInterestTableViewCell", for: indexPath) as? PointOfInterestTableViewCell else {return UITableViewCell()}
         let data = self.pointOfInterest[indexPath.row]
         cell.lblTitle.text = data.title
         if let url = data.thumbnailDefaultontentURL {
@@ -207,26 +211,33 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
 
 }
 
-extension PointOfInterestViewController: UITextViewDelegate {
+extension PointOfInterestViewController: UISearchBarDelegate {
     
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        // Dismiss the keyboard or perform other actions
-        textField.resignFirstResponder()
-        return true
-    }
-    
-    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let currentText = txtFieldSearchPOI.text ?? ""
-        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
-        
-        // Check if the new text is empty
-        if newText.isEmpty {
-            btnSearch.titleLabel?.text = ""
-            getPointOfInterestData(id: individualChapterData?.id ?? 1)
+    // Called when the user presses the search button on the keyboard
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        guard let searchText = searchBar.text else {
+            return
         }
         
-        return true
+        if searchText == "" {
+            // The search text is empty, show an alert
+            UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Empty Search", alertMessage: "Please enter the text you want to search.")
+        } else {
+            // Perform the search
+            searchPointOfInterestData(keyword: searchText)
+        }
+
     }
     
-    
+    // Called when the text in the search bar changes
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        if searchText.isEmpty {
+            // The user cleared the search text
+            searchBar.resignFirstResponder()
+            ProgressHUD.show()
+            tableViewPointOfInterest.isHidden = true
+            getPointOfInterestData(id: individualChapterData?.id ?? 1)
+        }
+    }
 }
+
