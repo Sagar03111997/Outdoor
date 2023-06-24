@@ -20,10 +20,6 @@ class ViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         navigationController?.setNavigationBarHidden(true, animated: true)
-    }
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
         mainView.isHidden = true
         ProgressHUD.show()
         getQuote()
@@ -35,7 +31,7 @@ class ViewController: UIViewController {
         btnExplore.layer.cornerRadius = 25
     }
     
-    func getQuote() {
+    func getQuote(){
         networker.getRandomQuote { [weak self] (data, status, error) -> (Void) in
             if let error = error {
                 ProgressHUD.showError(error.localizedDescription)
@@ -50,7 +46,12 @@ class ViewController: UIViewController {
                 DispatchQueue.main.async {
                     self.lblQuote.text = self.homeData?.quote
                     if let author = self.homeData?.author {
-                        self.lblAuthorName.text = "- \(author)"
+                        if author == "Unknown" || author == "unknown" {
+                            self.lblAuthorName.text = "- John Muir"
+                        }else {
+                            self.lblAuthorName.text = "- \(author)"
+                        }
+                        
                     }
                 }
             }
@@ -62,7 +63,6 @@ class ViewController: UIViewController {
         let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
         guard let controller = storyboard.instantiateViewController(withIdentifier: "Chapters") as? ChaptersViewController else {return}
         self.navigationItem.title = ""
-        self.navigationController?.navigationBar.barTintColor = .red
         self.navigationController?.pushViewController(controller, animated: false)
         
     }

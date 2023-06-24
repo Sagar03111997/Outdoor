@@ -76,7 +76,7 @@
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
-                        <color key="backgroundColor" red="0.95532506699999997" green="0.95615059140000003" blue="0.96963793040000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" name="outdoor-color-background"/>
                         <constraints>
                             <constraint firstAttribute="bottom" secondItem="3U2-dn-jB4" secondAttribute="bottom" id="GFt-CM-ytB"/>
                             <constraint firstItem="3U2-dn-jB4" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="MGo-nD-FeK"/>
