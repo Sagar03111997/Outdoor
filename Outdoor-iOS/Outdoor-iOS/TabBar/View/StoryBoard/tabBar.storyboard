@@ -201,7 +201,7 @@
                         <color key="backgroundColor" name="outdoor-color-background"/>
                         <constraints>
                             <constraint firstItem="q2N-J4-Nov" firstAttribute="bottom" secondItem="CB3-iQ-2IA" secondAttribute="bottom" id="0eB-vt-m7z"/>
-                            <constraint firstItem="CB3-iQ-2IA" firstAttribute="leading" secondItem="LVc-4C-B2W" secondAttribute="leading" id="4KO-U2-5kV"/>
+                            <constraint firstItem="CB3-iQ-2IA" firstAttribute="leading" secondItem="q2N-J4-Nov" secondAttribute="leading" id="4KO-U2-5kV"/>
                             <constraint firstItem="CB3-iQ-2IA" firstAttribute="top" secondItem="q2N-J4-Nov" secondAttribute="top" id="fT8-cL-j7T"/>
                             <constraint firstItem="q2N-J4-Nov" firstAttribute="trailing" secondItem="CB3-iQ-2IA" secondAttribute="trailing" id="gAU-U3-VLG"/>
                         </constraints>

@@ -132,7 +132,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 
                 if let images = self.contentData?.images {
                     for imageUrl in images {
-                        var fullUrl = UrlConstant.allContentStartUrl + "\(imageUrl)"
+                        let fullUrl = UrlConstant.allContentStartUrl + "\(imageUrl)"
                         self.imagesUrlArray.append(fullUrl)
                     }
                 }
@@ -202,7 +202,8 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
         let data = self.pointOfInterest[indexPath.row]
         cell.lblTitle.text = data.title
         if let url = data.thumbnailDefaultontentURL {
-            cell.loadImageFromUrl(url: url)
+            var fullUrl = UrlConstant.allContentStartUrl + "\(url)"
+            cell.loadImageFromUrl(url: fullUrl)
             return cell
         }
         return cell

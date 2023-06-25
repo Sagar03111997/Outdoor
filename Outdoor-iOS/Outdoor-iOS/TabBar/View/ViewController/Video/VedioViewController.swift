@@ -27,7 +27,8 @@ class VedioViewController: UIViewController {
         
         btnPlay.isHidden = true
         btnPlay.setTitle("", for: .normal)
-        guard let url = URL(string: poiContentData["videoUrl"] ?? "") else {return}
+        let fullUrl = UrlConstant.allContentStartUrl + "\(poiContentData["videoUrl"] ?? "")"
+        guard let url = URL(string: fullUrl) else {return}
         ProgressHUD.show()
         self.getthumbnailFromImage(url: url) { [self] image in
             ProgressHUD.dismiss()

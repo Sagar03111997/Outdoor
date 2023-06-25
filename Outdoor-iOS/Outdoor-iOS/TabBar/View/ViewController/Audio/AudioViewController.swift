@@ -25,9 +25,9 @@ class AudioViewController: UIViewController {
         btnForward.setTitle("", for: .normal)
         btnPauseAndPlay.setTitle("", for: .normal)
         btnBackward.setTitle("", for: .normal)
-        
-        guard let audioURL = URL(string: poiContentData["audioUrl"] ?? "") else {return}
-        playerItem = AVPlayerItem(url: audioURL)
+        let fullUrl = UrlConstant.allContentStartUrl + "\(poiContentData["audioUrl"] ?? "")"
+        guard let url = URL(string: fullUrl) else {return}
+        playerItem = AVPlayerItem(url: url)
         player = AVPlayer(playerItem: playerItem)
 
     }

@@ -28,8 +28,14 @@ class PhotoViewController: UIViewController {
         layout.minimumInteritemSpacing = spacing
         layout.minimumLineSpacing = spacing
         layout.sectionInset = UIEdgeInsets(top: spacing, left: spacing, bottom: spacing, right: spacing)
+
+        if let collectionViewFlowLayout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
+            collectionViewFlowLayout.sectionInsetReference = .fromSafeArea
+        }
+
         collectionView.collectionViewLayout = layout
     }
+
 }
 
 extension PhotoViewController: UICollectionViewDataSource {
