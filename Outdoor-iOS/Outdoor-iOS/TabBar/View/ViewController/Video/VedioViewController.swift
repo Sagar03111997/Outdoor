@@ -27,8 +27,8 @@ class VedioViewController: UIViewController {
         
         btnPlay.isHidden = true
         btnPlay.setTitle("", for: .normal)
-        let fullUrl = UrlConstant.allContentStartUrl + "\(poiContentData["videoUrl"] ?? "")"
-        guard let url = URL(string: fullUrl) else {return}
+        videoUrl = UrlConstant.allContentStartUrl + "\(poiContentData["videoUrl"] ?? "")"
+        guard let url = URL(string: videoUrl) else {return}
         ProgressHUD.show()
         self.getthumbnailFromImage(url: url) { [self] image in
             ProgressHUD.dismiss()
@@ -67,7 +67,7 @@ class VedioViewController: UIViewController {
     // Function handles video playing
     
     func playVideo() {
-        guard let url = URL(string: poiContentData["videoUrl"] ?? "") else {return}
+        guard let url = URL(string: videoUrl) else {return}
         playerView = AVPlayer(url: url)
         playerViewController.player = playerView
         
@@ -75,7 +75,6 @@ class VedioViewController: UIViewController {
             self.playerViewController.player?.play()
         }
     }
-    
     
     @IBAction func btnPlayTapped(_ sender: Any) {
         playVideo()
