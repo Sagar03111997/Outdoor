@@ -26,10 +26,6 @@ class ChaptersViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         self.navigationItem.title = "Chapters"
         searchBar.resignFirstResponder()
-    }
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
         mainView.isHidden = true
         ProgressHUD.show()
         getChaptersData()

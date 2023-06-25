@@ -26,12 +26,13 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
     override func viewWillAppear(_ animated: Bool) {
         ProgressHUD.show()
+        mainView.isHidden = true
+        getPointOfInterestData(id: individualChapterData?.id ?? 1)
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        mainView.isHidden = true
-        getPointOfInterestData(id: individualChapterData?.id ?? 1)
+
     }
     
     func doInitialSetup() {
