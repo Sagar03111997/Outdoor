@@ -88,7 +88,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="azJ-hF-2RW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1147" y="556"/>
+            <point key="canvasLocation" x="-584" y="556"/>
         </scene>
         <!--Vedio-->
         <scene sceneID="WPX-b8-wqw">
@@ -150,78 +150,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0Vm-HN-Jvn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1969" y="556"/>
-        </scene>
-        <!--Recording-->
-        <scene sceneID="44z-hz-aN1">
-            <objects>
-                <viewController storyboardIdentifier="AudioViewController" id="XJY-kH-8sU" customClass="AudioViewController" customModule="Outdoor_iOS" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="hWT-BM-LEo">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="TBe-Y5-O8f">
-                                <rect key="frame" x="21.666666666666657" y="226" width="350" height="400"/>
-                                <color key="backgroundColor" name="outdoor-color-navigation"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="400" id="Lwb-bk-HMV"/>
-                                    <constraint firstAttribute="width" constant="350" id="j6H-OL-5Pc"/>
-                                </constraints>
-                                <string key="text">Offering dozens of accommodation options between Maine and New Jersey, including locations on the Appalachian Trail. From classic campsites to backcountry huts to eco-lodges, AMC ensures that you’ll always have a jumping off point to explore the outdoors. Plus, your stay at any AMC destination supports our mission to promote conservation--grounded in science--and enjoyment of the outdoors</string>
-                                <color key="textColor" systemColor="labelColor"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                            </textView>
-                            <stackView opaque="NO" contentMode="scaleAspectFit" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="qy9-w7-ZsN">
-                                <rect key="frame" x="21.666666666666657" y="646" width="350" height="50"/>
-                                <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0sU-GQ-X0Q">
-                                        <rect key="frame" x="0.0" y="0.0" width="170" height="50"/>
-                                        <color key="backgroundColor" name="outdoor-color-navigation"/>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="Play"/>
-                                        <connections>
-                                            <action selector="btnPlayTapped:" destination="XJY-kH-8sU" eventType="touchUpInside" id="rPN-Lm-ECM"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p0d-Wj-MHo">
-                                        <rect key="frame" x="180" y="0.0" width="170" height="50"/>
-                                        <color key="backgroundColor" name="outdoor-color-navigation"/>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="Pause"/>
-                                        <connections>
-                                            <action selector="btnPauseTapped:" destination="XJY-kH-8sU" eventType="touchUpInside" id="VbJ-93-6xf"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="50" id="Bet-2P-bR1"/>
-                                </constraints>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="xlx-Qz-cv7"/>
-                        <color key="backgroundColor" name="outdoor-color-background"/>
-                        <constraints>
-                            <constraint firstItem="qy9-w7-ZsN" firstAttribute="leading" secondItem="TBe-Y5-O8f" secondAttribute="leading" id="7uV-cH-KwH"/>
-                            <constraint firstItem="qy9-w7-ZsN" firstAttribute="trailing" secondItem="TBe-Y5-O8f" secondAttribute="trailing" id="8gG-MI-6u7"/>
-                            <constraint firstItem="TBe-Y5-O8f" firstAttribute="centerX" secondItem="hWT-BM-LEo" secondAttribute="centerX" id="DET-9f-cFe"/>
-                            <constraint firstItem="qy9-w7-ZsN" firstAttribute="top" secondItem="TBe-Y5-O8f" secondAttribute="bottom" constant="20" id="MOB-AM-Pbc"/>
-                            <constraint firstItem="TBe-Y5-O8f" firstAttribute="centerY" secondItem="hWT-BM-LEo" secondAttribute="centerY" id="VqI-Nw-7z1"/>
-                        </constraints>
-                    </view>
-                    <tabBarItem key="tabBarItem" title="Recording" image="recordingtape" catalog="system" id="Mrf-GK-LqK"/>
-                    <connections>
-                        <outlet property="btnPause" destination="p0d-Wj-MHo" id="c9x-iE-ew2"/>
-                        <outlet property="btnPlay" destination="0sU-GQ-X0Q" id="SvJ-X4-DHz"/>
-                        <outlet property="txtView" destination="TBe-Y5-O8f" id="2bw-dC-pcO"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="ziu-17-rBX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-349" y="555"/>
+            <point key="canvasLocation" x="-1462" y="556"/>
         </scene>
         <!--Image-->
         <scene sceneID="VjL-Pq-PK1">
@@ -297,7 +226,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BTQ-uj-wO4" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="428" y="555"/>
+            <point key="canvasLocation" x="163" y="556"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="zm8-r5-YUo">
@@ -336,7 +265,6 @@
                         <segue destination="geb-lc-YcP" kind="relationship" relationship="viewControllers" id="wkl-A5-sEe"/>
                         <segue destination="egi-G6-FeW" kind="relationship" relationship="viewControllers" id="3NY-54-1Mj"/>
                         <segue destination="QbF-Vl-EAA" kind="relationship" relationship="viewControllers" id="Lua-VD-xtR"/>
-                        <segue destination="XJY-kH-8sU" kind="relationship" relationship="viewControllers" id="v0I-yD-uDp"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Oed-mw-JbB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -352,7 +280,6 @@
         <image name="pause.circle.fill" catalog="system" width="128" height="123"/>
         <image name="photo.fill.on.rectangle.fill" catalog="system" width="128" height="98"/>
         <image name="play.circle.fill" catalog="system" width="128" height="123"/>
-        <image name="recordingtape" catalog="system" width="128" height="60"/>
         <image name="speaker.fill" catalog="system" width="128" height="125"/>
         <image name="video.fill" catalog="system" width="128" height="81"/>
         <namedColor name="outdoor-color-background">
@@ -361,9 +288,6 @@
         <namedColor name="outdoor-color-navigation">
             <color red="0.71299999952316284" green="0.85399997234344482" blue="0.75099998712539673" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <systemColor name="labelColor">
-            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
         <systemColor name="tertiarySystemGroupedBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

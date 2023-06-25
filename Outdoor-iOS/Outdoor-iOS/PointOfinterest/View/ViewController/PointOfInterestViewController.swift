@@ -178,8 +178,6 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                         vedioViewController.poiContentData = poiContentData
                     } else if let playRecordingViewController = childViewController as? PlayRecordingViewController {
                         playRecordingViewController.poiContentData = poiContentData
-                    } else if let audioViewController = childViewController as? AudioViewController {
-                        audioViewController.poiContentData = poiContentData
                     } else if let detailedImageViewController = childViewController as? DetailedImageViewController {
                         detailedImageViewController.poiContentData = poiContentData
                     }

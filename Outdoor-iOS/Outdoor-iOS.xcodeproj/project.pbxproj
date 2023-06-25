@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		1B00433329BEA07F000AF21D /* VedioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433229BEA07F000AF21D /* VedioViewController.swift */; };
-		1B00433529BEA0AA000AF21D /* AudioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433429BEA0AA000AF21D /* AudioViewController.swift */; };
 		1B00433729BEA0C3000AF21D /* PhotoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00433629BEA0C3000AF21D /* PhotoViewController.swift */; };
 		1B12737B29D3F61A00C984C9 /* ChaptersModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B12737A29D3F61A00C984C9 /* ChaptersModel.swift */; };
 		1B3626982A1ACBA800E33720 /* PlayRecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B3626972A1ACBA800E33720 /* PlayRecordingViewController.swift */; };
@@ -52,7 +51,6 @@
 /* Begin PBXFileReference section */
 		180E26EB8D6B45CEFD2A43AC /* Pods-Outdoor-iOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Outdoor-iOS.release.xcconfig"; path = "Target Support Files/Pods-Outdoor-iOS/Pods-Outdoor-iOS.release.xcconfig"; sourceTree = "<group>"; };
 		1B00433229BEA07F000AF21D /* VedioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VedioViewController.swift; sourceTree = "<group>"; };
-		1B00433429BEA0AA000AF21D /* AudioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioViewController.swift; sourceTree = "<group>"; };
 		1B00433629BEA0C3000AF21D /* PhotoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewController.swift; sourceTree = "<group>"; };
 		1B12737A29D3F61A00C984C9 /* ChaptersModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersModel.swift; sourceTree = "<group>"; };
 		1B3626972A1ACBA800E33720 /* PlayRecordingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayRecordingViewController.swift; sourceTree = "<group>"; };
@@ -252,7 +250,6 @@
 				1BBDE7602A47DEAF00A7D76D /* Audio */,
 				1BBDE75F2A47DEA000A7D76D /* Video */,
 				1B85066029BD204B007C9139 /* TabBarViewController.swift */,
-				1B00433429BEA0AA000AF21D /* AudioViewController.swift */,
 			);
 			path = ViewController;
 			sourceTree = "<group>";
@@ -544,7 +541,6 @@
 				1BDF85CC2998ABAF00FD5F7B /* SceneDelegate.swift in Sources */,
 				1BF67C3B29DA458F00B235A8 /* SearchBarView.swift in Sources */,
 				1BF67C2F29D9520600B235A8 /* PointOfInterestData.swift in Sources */,
-				1B00433529BEA0AA000AF21D /* AudioViewController.swift in Sources */,
 				1BEDA5D229ECAD720046963A /* UIViewController+Addition.swift in Sources */,
 				1BBDE75E2A47DE0200A7D76D /* MovieCollectionViewCell.swift in Sources */,
 				1B00433729BEA0C3000AF21D /* PhotoViewController.swift in Sources */,
