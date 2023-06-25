@@ -14,14 +14,15 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var tableViewPointOfInterest: UITableView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var searchBar: UISearchBar!
-    // MARK:- Variable Declaration
     
+    // MARK:- Variable Declaration
     var individualChapterData: ChaptersData?
     let networker = PointOfInterestModel.shared
     var pointOfInterest = [PointOfInterestData]()
     let poiContentNetworker = PointOfInterestContentModel.shared
     var contentData: PointOfInterestContentData?
     var poiContentData = [String: String]()
+    var imagesUrlArray: [String] = []
     var isDictEmpty: Bool = false
     
     override func viewWillAppear(_ animated: Bool) {
@@ -131,7 +132,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 
                 if let images = self.contentData?.images {
                     for imageUrl in images {
-                        self.poiContentData["imageUrl"] = imageUrl
+                        var fullUrl = UrlConstant.allContentStartUrl + "\(imageUrl)"
+                        self.imagesUrlArray.append(fullUrl)
                     }
                 }
                 
@@ -178,8 +180,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                         vedioViewController.poiContentData = poiContentData
                     } else if let playRecordingViewController = childViewController as? AudioViewController {
                         playRecordingViewController.poiContentData = poiContentData
-                    } else if let detailedImageViewController = childViewController as? DetailedImageViewController {
-                        detailedImageViewController.poiContentData = poiContentData
+                    } else if let photoViewController = childViewController as? PhotoViewController {
+                        photoViewController.imagesUrlArray = self.imagesUrlArray
                     }
                 }
             }
