@@ -8,7 +8,7 @@
 import UIKit
 import AVFoundation
 
-class PlayRecordingViewController: UIViewController {
+class AudioViewController: UIViewController {
     
     private var player: AVPlayer?
     private var playerItem: AVPlayerItem?

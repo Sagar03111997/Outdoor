@@ -14,7 +14,7 @@
         <!--Audio-->
         <scene sceneID="ayR-Mf-9Vs">
             <objects>
-                <viewController storyboardIdentifier="PlayRecordingViewController" id="egi-G6-FeW" customClass="PlayRecordingViewController" customModule="Outdoor_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="PlayRecordingViewController" id="egi-G6-FeW" customClass="AudioViewController" customModule="Outdoor_iOS" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Z2X-yu-Nlx">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
