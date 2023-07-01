@@ -16,12 +16,13 @@ class DetailedImageViewController: UIViewController {
     @IBOutlet weak var descriptionLabel: UILabel!
     
     var poiContentData = [String: String]()
+    var imageUrl = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
         self.navigationBackButton()
         self.title = "Point Of Interest Content"
-        loadImageFromUrl(url: "https://i.pinimg.com/736x/f5/81/e1/f581e14da3e1eef98d183dda0fba5ed7.jpg")
+        loadImageFromUrl(url: imageUrl)
         
         descriptionLabel.text = "Offering dozens of accommodation options between Maine and New Jersey, including locations on the Appalachian Trail. From classic campsites to backcountry huts to eco-lodges, AMC ensures that you’ll always have a jumping off point to explore the outdoors. Plus, your stay at any AMC destination supports our mission to promote conservation--grounded in science--and enjoyment of the outdoors."
     }

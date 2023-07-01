@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -41,28 +41,16 @@
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jWq-Zi-EXl">
                                 <rect key="frame" x="10" y="385.33333333333331" width="372" height="85.666666666666686"/>
+                                <color key="tintColor" red="0.35775721069999999" green="0.83579891920000005" blue="0.97956758740000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain">
-                                    <attributedString key="attributedTitle">
-                                        <fragment content="Show More">
-                                            <attributes>
-                                                <color key="NSColor" red="0.1798059642" green="0.36946353320000003" blue="0.66792827840000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <font key="NSFont" size="14" name="Helvetica"/>
-                                                <font key="NSOriginalFont" size="12" name="Helvetica"/>
-                                                <shadow key="NSShadow" blurRadius="10">
-                                                    <size key="offset" width="9.1848509936051484e-17" height="1.5"/>
-                                                    <color key="color" red="0.0" green="0.0" blue="0.0" alpha="0.33333333333333331" colorSpace="calibratedRGB"/>
-                                                </shadow>
-                                                <integer key="NSUnderline" value="1"/>
-                                                <color key="NSUnderlineColor" red="0.1798059642" green="0.36946353320000003" blue="0.66792827840000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            </attributes>
-                                        </fragment>
-                                    </attributedString>
+                                <buttonConfiguration key="configuration" style="plain" title="Show More">
+                                    <fontDescription key="titleFontDescription" name="Helvetica" family="Helvetica" pointSize="8"/>
                                 </buttonConfiguration>
                             </button>
                         </subviews>
                         <color key="backgroundColor" name="outdoor-color-container-background"/>
                         <constraints>
+                            <constraint firstItem="jWq-Zi-EXl" firstAttribute="centerX" secondItem="h8P-G3-yNt" secondAttribute="centerX" id="7je-5d-1xZ"/>
                             <constraint firstAttribute="bottom" secondItem="jWq-Zi-EXl" secondAttribute="bottom" constant="10" id="8HN-NW-8YE"/>
                             <constraint firstItem="ZBr-tE-PeP" firstAttribute="leading" secondItem="WZY-Lk-MQr" secondAttribute="leading" constant="10" id="9gi-dg-YQH"/>
                             <constraint firstAttribute="trailing" secondItem="WXx-rl-2tt" secondAttribute="trailing" id="ErL-Wd-inJ"/>
@@ -105,10 +93,10 @@
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="outdoor-color-description">
-            <color red="0.12858635190000001" green="0.12858635190000001" blue="0.12858635190000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.1289999932050705" green="0.1289999932050705" blue="0.1289999932050705" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="outdoor-color-title-label">
-            <color red="0.090196078430000007" green="0.77647058820000003" blue="0.60784313729999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.090000003576278687" green="0.77600002288818359" blue="0.60799998044967651" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
     </resources>
 </document>
