@@ -25,7 +25,7 @@
 		1B85066129BD204B007C9139 /* TabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B85066029BD204B007C9139 /* TabBarViewController.swift */; };
 		1B8B1C1B2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1A2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift */; };
 		1B8B1C1D2A2D175A00AA4C40 /* PointOfInterestContentData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1C2A2D175A00AA4C40 /* PointOfInterestContentData.swift */; };
-		1B8B1C1F2A2D3A9600AA4C40 /* DetailImage.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1E2A2D3A9600AA4C40 /* DetailImage.storyboard */; };
+		1B8B1C1F2A2D3A9600AA4C40 /* imageDetail.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1B8B1C1E2A2D3A9600AA4C40 /* imageDetail.storyboard */; };
 		1B8B1C212A2D3B6B00AA4C40 /* DetailedImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8B1C202A2D3B6B00AA4C40 /* DetailedImageViewController.swift */; };
 		1BBDE75E2A47DE0200A7D76D /* ImageCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBDE75D2A47DE0200A7D76D /* ImageCollectionViewCell.swift */; };
 		1BC5820829BBC29C00625F14 /* pointOfInterest.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1BC5820729BBC29C00625F14 /* pointOfInterest.storyboard */; };
@@ -67,7 +67,7 @@
 		1B85066029BD204B007C9139 /* TabBarViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabBarViewController.swift; sourceTree = "<group>"; };
 		1B8B1C1A2A2D0BCC00AA4C40 /* PointOfInterestContentModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestContentModel.swift; sourceTree = "<group>"; };
 		1B8B1C1C2A2D175A00AA4C40 /* PointOfInterestContentData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointOfInterestContentData.swift; sourceTree = "<group>"; };
-		1B8B1C1E2A2D3A9600AA4C40 /* DetailImage.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = DetailImage.storyboard; sourceTree = "<group>"; };
+		1B8B1C1E2A2D3A9600AA4C40 /* imageDetail.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = imageDetail.storyboard; sourceTree = "<group>"; };
 		1B8B1C202A2D3B6B00AA4C40 /* DetailedImageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedImageViewController.swift; sourceTree = "<group>"; };
 		1BBDE75D2A47DE0200A7D76D /* ImageCollectionViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageCollectionViewCell.swift; sourceTree = "<group>"; };
 		1BC5820729BBC29C00625F14 /* pointOfInterest.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = pointOfInterest.storyboard; sourceTree = "<group>"; };
@@ -236,7 +236,7 @@
 			isa = PBXGroup;
 			children = (
 				1B85065E29BD1F2D007C9139 /* tabBar.storyboard */,
-				1B8B1C1E2A2D3A9600AA4C40 /* DetailImage.storyboard */,
+				1B8B1C1E2A2D3A9600AA4C40 /* imageDetail.storyboard */,
 			);
 			path = StoryBoard;
 			sourceTree = "<group>";
@@ -457,7 +457,7 @@
 				1B5462ED29B809E30095AC64 /* ChaptersTableViewCell.xib in Resources */,
 				1BF67C3929DA457C00B235A8 /* SearchBarView.xib in Resources */,
 				1BDF85D62998ABB000FD5F7B /* LaunchScreen.storyboard in Resources */,
-				1B8B1C1F2A2D3A9600AA4C40 /* DetailImage.storyboard in Resources */,
+				1B8B1C1F2A2D3A9600AA4C40 /* imageDetail.storyboard in Resources */,
 				1B85065F29BD1F2D007C9139 /* tabBar.storyboard in Resources */,
 				1BDF85D32998ABB000FD5F7B /* Assets.xcassets in Resources */,
 				1BDF85D12998ABAF00FD5F7B /* Main.storyboard in Resources */,

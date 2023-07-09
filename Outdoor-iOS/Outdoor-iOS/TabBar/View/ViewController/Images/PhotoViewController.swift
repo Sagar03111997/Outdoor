@@ -52,7 +52,7 @@ extension PhotoViewController: UICollectionViewDataSource {
 
 extension PhotoViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let storyboard = UIStoryboard.init(name: "DetailImage", bundle: nil)
+        let storyboard = UIStoryboard.init(name: "imageDetail", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "DetailedImageViewController") as? DetailedImageViewController else { return }
         vc.imageUrl = imagesUrlArray[indexPath.row]
         self.navigationController?.pushViewController(vc, animated: false)
