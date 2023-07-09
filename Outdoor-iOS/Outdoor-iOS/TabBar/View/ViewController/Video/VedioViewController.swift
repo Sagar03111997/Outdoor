@@ -14,6 +14,8 @@ class VedioViewController: UIViewController {
     
     @IBOutlet weak var thumbnailImageView: UIImageView!
     @IBOutlet weak var btnPlay: UIButton!
+    @IBOutlet weak var btnForward: UIButton!
+    @IBOutlet weak var btnBackward: UIButton!
     @IBOutlet weak var lblPoiContentTitle: UILabel!
     @IBOutlet weak var mainView: UIView!
     
@@ -30,6 +32,8 @@ class VedioViewController: UIViewController {
         btnPlay.isHidden = true
         mainView.isHidden = true
         btnPlay.setTitle("", for: .normal)
+        btnForward.setTitle("", for: .normal)
+        btnBackward.setTitle("", for: .normal)
         videoUrl = UrlConstant.allContentStartUrl + "\(poiContentData["videoUrl"] ?? "")"
         guard let url = URL(string: videoUrl) else {return}
         
