@@ -19,7 +19,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ObV-gz-o3R" userLabel="Main View">
-                                <rect key="frame" x="10" y="192.66666666666663" width="373" height="424"/>
+                                <rect key="frame" x="10" y="175.66666666666663" width="373" height="458"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="player" translatesAutoresizingMaskIntoConstraints="NO" id="zfx-Te-pMg">
                                         <rect key="frame" x="0.0" y="0.0" width="373" height="300"/>
@@ -33,8 +33,12 @@
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="HTd-PT-8u7">
+                                        <rect key="frame" x="20" y="344" width="333" height="4"/>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </progressView>
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="nCa-mi-ASC">
-                                        <rect key="frame" x="0.0" y="324" width="373" height="100"/>
+                                        <rect key="frame" x="0.0" y="358" width="373" height="100"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hnf-ME-dxK">
                                                 <rect key="frame" x="0.0" y="25" width="124.33333333333333" height="50"/>
@@ -79,9 +83,12 @@
                                     <constraint firstAttribute="bottom" secondItem="nCa-mi-ASC" secondAttribute="bottom" id="K48-m3-zXV"/>
                                     <constraint firstItem="0jB-Le-7pA" firstAttribute="leading" secondItem="zfx-Te-pMg" secondAttribute="leading" id="KTj-Pi-e27"/>
                                     <constraint firstItem="zfx-Te-pMg" firstAttribute="leading" secondItem="ObV-gz-o3R" secondAttribute="leading" id="Phj-s6-cbc"/>
+                                    <constraint firstItem="HTd-PT-8u7" firstAttribute="top" secondItem="0jB-Le-7pA" secondAttribute="bottom" constant="10" id="Y0M-gF-pou"/>
                                     <constraint firstItem="0jB-Le-7pA" firstAttribute="trailing" secondItem="zfx-Te-pMg" secondAttribute="trailing" id="Y6L-Aq-vXN"/>
                                     <constraint firstItem="nCa-mi-ASC" firstAttribute="leading" secondItem="0jB-Le-7pA" secondAttribute="leading" id="bn1-Bg-tWu"/>
-                                    <constraint firstItem="0jB-Le-7pA" firstAttribute="bottom" secondItem="nCa-mi-ASC" secondAttribute="top" constant="10" id="ocz-9a-vu4"/>
+                                    <constraint firstItem="nCa-mi-ASC" firstAttribute="top" secondItem="HTd-PT-8u7" secondAttribute="bottom" constant="10" id="lof-1a-N3Z"/>
+                                    <constraint firstItem="0jB-Le-7pA" firstAttribute="trailing" secondItem="HTd-PT-8u7" secondAttribute="trailing" constant="20" id="nLb-y1-QQ2"/>
+                                    <constraint firstItem="HTd-PT-8u7" firstAttribute="leading" secondItem="0jB-Le-7pA" secondAttribute="leading" constant="20" id="nlh-aD-4gN"/>
                                     <constraint firstItem="zfx-Te-pMg" firstAttribute="top" secondItem="ObV-gz-o3R" secondAttribute="top" id="r1O-g5-Nom"/>
                                     <constraint firstItem="nCa-mi-ASC" firstAttribute="trailing" secondItem="0jB-Le-7pA" secondAttribute="trailing" id="uxI-3c-Cky"/>
                                     <constraint firstItem="0jB-Le-7pA" firstAttribute="top" secondItem="zfx-Te-pMg" secondAttribute="bottom" constant="10" id="zOG-Ds-n32"/>
