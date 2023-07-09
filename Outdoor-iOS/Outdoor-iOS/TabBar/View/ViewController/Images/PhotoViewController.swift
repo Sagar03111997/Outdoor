@@ -13,6 +13,7 @@ class PhotoViewController: UIViewController {
     
     var poiContentData = [String: String]()
     var imagesUrlArray: [String] = []
+    var pointOfInterestContentTitle: String?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,6 +56,7 @@ extension PhotoViewController: UICollectionViewDelegate {
         let storyboard = UIStoryboard.init(name: "imageDetail", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "DetailedImageViewController") as? DetailedImageViewController else { return }
         vc.imageUrl = imagesUrlArray[indexPath.row]
+        vc.poiContentTitle = pointOfInterestContentTitle!
         self.navigationController?.pushViewController(vc, animated: false)
     }
 }

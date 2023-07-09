@@ -179,8 +179,12 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                         vedioViewController.pointOfInterestContentTitle = data.title
                         vedioViewController.poiContentData = poiContentData
                     } else if let playRecordingViewController = childViewController as? AudioViewController {
+                        let data = self.pointOfInterest[index]
+                        playRecordingViewController.pointOfInterestContentTitle = data.title
                         playRecordingViewController.poiContentData = poiContentData
                     } else if let photoViewController = childViewController as? PhotoViewController {
+                        let data = self.pointOfInterest[index]
+                        photoViewController.pointOfInterestContentTitle = data.title
                         photoViewController.imagesUrlArray = self.imagesUrlArray
                     }
                 }

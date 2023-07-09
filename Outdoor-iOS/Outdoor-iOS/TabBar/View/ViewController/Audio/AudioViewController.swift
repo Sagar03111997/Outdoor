@@ -19,10 +19,13 @@ class AudioViewController: UIViewController {
     @IBOutlet weak var btnForward: UIButton!
     @IBOutlet weak var btnPauseAndPlay: UIButton!
     @IBOutlet weak var btnBackward: UIButton!
+    @IBOutlet weak var lblPoiContentTitle: UILabel!
+    
+    var pointOfInterestContentTitle: String?
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        lblPoiContentTitle.text = pointOfInterestContentTitle
         btnForward.setTitle("", for: .normal)
         btnPauseAndPlay.setTitle("", for: .normal)
         btnBackward.setTitle("", for: .normal)
