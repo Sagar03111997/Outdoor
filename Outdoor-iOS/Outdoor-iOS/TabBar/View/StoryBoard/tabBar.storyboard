@@ -18,76 +18,95 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="769"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="music.note.list" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="aBp-fA-pWM">
-                                <rect key="frame" x="50" y="312.33333333333331" width="293" height="145"/>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" secondItem="aBp-fA-pWM" secondAttribute="height" multiplier="30:15" id="pTu-Sq-4sC"/>
-                                </constraints>
-                            </imageView>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ryf-9e-jMZ">
-                                <rect key="frame" x="50" y="507.33333333333326" width="293" height="100"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ObV-gz-o3R" userLabel="Main View">
+                                <rect key="frame" x="10" y="192.66666666666663" width="373" height="424"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4u0-jJ-0eo">
-                                        <rect key="frame" x="0.0" y="25.000000000000057" width="97.666666666666671" height="50"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="player" translatesAutoresizingMaskIntoConstraints="NO" id="zfx-Te-pMg">
+                                        <rect key="frame" x="0.0" y="0.0" width="373" height="300"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="50" id="R8k-qk-6o1"/>
+                                            <constraint firstAttribute="height" constant="300" id="hqg-uJ-gM9"/>
                                         </constraints>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" image="backward.circle.fill" catalog="system"/>
-                                        <connections>
-                                            <action selector="btnBackwardPressed:" destination="egi-G6-FeW" eventType="touchUpInside" id="ElF-5s-xF8"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hBq-xb-WGR">
-                                        <rect key="frame" x="97.666666666666657" y="33.000000000000057" width="97.666666666666657" height="34.333333333333343"/>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" image="pause.circle.fill" catalog="system"/>
-                                        <connections>
-                                            <action selector="btnPlayAndPausePressed:" destination="egi-G6-FeW" eventType="touchUpInside" id="e4r-uD-0GZ"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MtA-10-w5u">
-                                        <rect key="frame" x="195.33333333333334" y="33.000000000000057" width="97.666666666666657" height="34.333333333333343"/>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" image="forward.circle.fill" catalog="system"/>
-                                        <connections>
-                                            <action selector="btnForwardPressed:" destination="egi-G6-FeW" eventType="touchUpInside" id="Sct-tl-GAl"/>
-                                        </connections>
-                                    </button>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0jB-Le-7pA">
+                                        <rect key="frame" x="0.0" y="310" width="373" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="nCa-mi-ASC">
+                                        <rect key="frame" x="0.0" y="324" width="373" height="100"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hnf-ME-dxK">
+                                                <rect key="frame" x="0.0" y="25" width="124.33333333333333" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="hAQ-S8-gEg"/>
+                                                </constraints>
+                                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="backward"/>
+                                                <connections>
+                                                    <action selector="btnBackwardPressed:" destination="egi-G6-FeW" eventType="touchUpInside" id="8dc-yL-LB6"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cz6-0r-dzh">
+                                                <rect key="frame" x="124.33333333333334" y="25" width="124.33333333333334" height="50"/>
+                                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="videoPlay"/>
+                                                <connections>
+                                                    <action selector="btnPlayAndPausePressed:" destination="egi-G6-FeW" eventType="touchUpInside" id="fOQ-uX-obr"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="O1S-N0-0h1">
+                                                <rect key="frame" x="248.66666666666671" y="31" width="124.33333333333334" height="38"/>
+                                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="forward"/>
+                                                <connections>
+                                                    <action selector="btnForwardPressed:" destination="egi-G6-FeW" eventType="touchUpInside" id="U6a-Cu-wXU"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="100" id="5sV-4N-Sf1"/>
+                                        </constraints>
+                                    </stackView>
                                 </subviews>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="100" id="o3s-th-9l1"/>
+                                    <constraint firstAttribute="trailing" secondItem="zfx-Te-pMg" secondAttribute="trailing" id="6Fe-nB-JRh"/>
+                                    <constraint firstAttribute="bottom" secondItem="nCa-mi-ASC" secondAttribute="bottom" id="K48-m3-zXV"/>
+                                    <constraint firstItem="0jB-Le-7pA" firstAttribute="leading" secondItem="zfx-Te-pMg" secondAttribute="leading" id="KTj-Pi-e27"/>
+                                    <constraint firstItem="zfx-Te-pMg" firstAttribute="leading" secondItem="ObV-gz-o3R" secondAttribute="leading" id="Phj-s6-cbc"/>
+                                    <constraint firstItem="0jB-Le-7pA" firstAttribute="trailing" secondItem="zfx-Te-pMg" secondAttribute="trailing" id="Y6L-Aq-vXN"/>
+                                    <constraint firstItem="nCa-mi-ASC" firstAttribute="leading" secondItem="0jB-Le-7pA" secondAttribute="leading" id="bn1-Bg-tWu"/>
+                                    <constraint firstItem="0jB-Le-7pA" firstAttribute="bottom" secondItem="nCa-mi-ASC" secondAttribute="top" constant="10" id="ocz-9a-vu4"/>
+                                    <constraint firstItem="zfx-Te-pMg" firstAttribute="top" secondItem="ObV-gz-o3R" secondAttribute="top" id="r1O-g5-Nom"/>
+                                    <constraint firstItem="nCa-mi-ASC" firstAttribute="trailing" secondItem="0jB-Le-7pA" secondAttribute="trailing" id="uxI-3c-Cky"/>
+                                    <constraint firstItem="0jB-Le-7pA" firstAttribute="top" secondItem="zfx-Te-pMg" secondAttribute="bottom" constant="10" id="zOG-Ds-n32"/>
                                 </constraints>
-                            </stackView>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="JRy-Xc-158"/>
                         <color key="backgroundColor" name="outdoor-color-background"/>
                         <constraints>
-                            <constraint firstItem="ryf-9e-jMZ" firstAttribute="top" secondItem="aBp-fA-pWM" secondAttribute="bottom" constant="49.666666666666629" id="5I8-6Z-PLH"/>
-                            <constraint firstItem="aBp-fA-pWM" firstAttribute="centerY" secondItem="Z2X-yu-Nlx" secondAttribute="centerY" id="DuK-UZ-hj5"/>
-                            <constraint firstItem="aBp-fA-pWM" firstAttribute="centerX" secondItem="Z2X-yu-Nlx" secondAttribute="centerX" id="EZc-jn-nNH"/>
-                            <constraint firstItem="aBp-fA-pWM" firstAttribute="leading" secondItem="JRy-Xc-158" secondAttribute="leading" constant="50" id="Ijw-Sr-DkR"/>
-                            <constraint firstItem="ryf-9e-jMZ" firstAttribute="leading" secondItem="aBp-fA-pWM" secondAttribute="leading" id="PHC-Ly-P07"/>
-                            <constraint firstItem="ryf-9e-jMZ" firstAttribute="trailing" secondItem="aBp-fA-pWM" secondAttribute="trailing" id="RZW-xZ-GZI"/>
-                            <constraint firstItem="JRy-Xc-158" firstAttribute="trailing" secondItem="aBp-fA-pWM" secondAttribute="trailing" constant="50" id="ky3-4E-X1q"/>
+                            <constraint firstItem="ObV-gz-o3R" firstAttribute="centerX" secondItem="Z2X-yu-Nlx" secondAttribute="centerX" id="8xU-v5-Ltx"/>
+                            <constraint firstItem="ObV-gz-o3R" firstAttribute="leading" secondItem="JRy-Xc-158" secondAttribute="leading" constant="10" id="UVq-7B-7qR"/>
+                            <constraint firstItem="ObV-gz-o3R" firstAttribute="centerY" secondItem="Z2X-yu-Nlx" secondAttribute="centerY" constant="20" id="WVZ-DH-vrq"/>
+                            <constraint firstItem="JRy-Xc-158" firstAttribute="trailing" secondItem="ObV-gz-o3R" secondAttribute="trailing" constant="10" id="aPy-ZC-Cdk"/>
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Audio" image="speaker.fill" catalog="system" id="Bwb-h8-Mak"/>
                     <connections>
-                        <outlet property="btnBackward" destination="4u0-jJ-0eo" id="E0p-yy-G42"/>
-                        <outlet property="btnForward" destination="MtA-10-w5u" id="Yn2-yR-JjM"/>
-                        <outlet property="btnPauseAndPlay" destination="hBq-xb-WGR" id="syx-Wg-3sT"/>
+                        <outlet property="btnBackward" destination="hnf-ME-dxK" id="gZv-dF-ukM"/>
+                        <outlet property="btnForward" destination="O1S-N0-0h1" id="ceK-GP-7Co"/>
+                        <outlet property="btnPauseAndPlay" destination="Cz6-0r-dzh" id="0xH-ZU-J8K"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="azJ-hF-2RW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-584" y="556"/>
+            <point key="canvasLocation" x="-585.49618320610682" y="554.92957746478874"/>
         </scene>
         <!--Vedio-->
         <scene sceneID="WPX-b8-wqw">
@@ -107,16 +126,16 @@
                                             <constraint firstAttribute="height" constant="350" id="qnq-7g-722"/>
                                         </constraints>
                                     </imageView>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4sZ-cI-TLy">
+                                    <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4sZ-cI-TLy">
                                         <rect key="frame" x="161.66666666666666" y="150.00000000000003" width="50" height="50"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="50" id="NCE-6J-s7E"/>
                                             <constraint firstAttribute="height" constant="50" id="Oo8-1J-5U5"/>
                                         </constraints>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" image="play.circle.fill" catalog="system"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="videoPlay"/>
                                         <connections>
                                             <action selector="btnPlayTapped:" destination="geb-lc-YcP" eventType="touchUpInside" id="nPe-2d-ZRd"/>
                                         </connections>
@@ -260,7 +279,7 @@
                         <rect key="contentStretch" x="0.0" y="1" width="1" height="1"/>
                         <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="barTintColor" name="outdoor-color-navigation"/>
-                        <color key="selectedImageTintColor" name="outdoor-color-title-label"/>
+                        <color key="selectedImageTintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </tabBar>
                     <connections>
                         <segue destination="geb-lc-YcP" kind="relationship" relationship="viewControllers" id="wkl-A5-sEe"/>
@@ -275,22 +294,18 @@
     </scenes>
     <resources>
         <image name="Best Fodie" width="128" height="128"/>
-        <image name="backward.circle.fill" catalog="system" width="128" height="123"/>
-        <image name="forward.circle.fill" catalog="system" width="128" height="123"/>
-        <image name="music.note.list" catalog="system" width="128" height="115"/>
-        <image name="pause.circle.fill" catalog="system" width="128" height="123"/>
+        <image name="backward" width="24" height="24"/>
+        <image name="forward" width="24" height="24"/>
         <image name="photo.fill.on.rectangle.fill" catalog="system" width="128" height="98"/>
-        <image name="play.circle.fill" catalog="system" width="128" height="123"/>
+        <image name="player" width="350" height="622"/>
         <image name="speaker.fill" catalog="system" width="128" height="125"/>
         <image name="video.fill" catalog="system" width="128" height="81"/>
+        <image name="videoPlay" width="36" height="36"/>
         <namedColor name="outdoor-color-background">
             <color red="0.84299999475479126" green="0.88899999856948853" blue="0.85100001096725464" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="outdoor-color-navigation">
             <color red="0.71299999952316284" green="0.85399997234344482" blue="0.75099998712539673" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="outdoor-color-title-label">
-            <color red="0.090000003576278687" green="0.77600002288818359" blue="0.60799998044967651" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
     </resources>
 </document>
