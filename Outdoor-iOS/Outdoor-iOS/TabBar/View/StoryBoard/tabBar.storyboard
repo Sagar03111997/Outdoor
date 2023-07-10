@@ -33,7 +33,7 @@
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="HTd-PT-8u7">
+                                    <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="HTd-PT-8u7">
                                         <rect key="frame" x="20" y="354" width="333" height="4"/>
                                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     </progressView>
@@ -110,6 +110,7 @@
                         <outlet property="btnForward" destination="O1S-N0-0h1" id="ceK-GP-7Co"/>
                         <outlet property="btnPauseAndPlay" destination="Cz6-0r-dzh" id="0xH-ZU-J8K"/>
                         <outlet property="lblPoiContentTitle" destination="0jB-Le-7pA" id="oqS-eZ-BK5"/>
+                        <outlet property="progressView" destination="HTd-PT-8u7" id="6W4-PI-vnl"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="azJ-hF-2RW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
