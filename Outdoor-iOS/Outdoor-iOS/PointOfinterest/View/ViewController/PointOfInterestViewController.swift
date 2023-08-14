@@ -26,19 +26,19 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     var isDictEmpty: Bool = false
     
     override func viewWillAppear(_ animated: Bool) {
+        self.navigationItem.title = "Point Of Interest"
+        self.navigationBackButton()
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
         ProgressHUD.show()
         mainView.isHidden = true
         getPointOfInterestData(id: individualChapterData?.id ?? 1)
     }
     
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-    }
-    
     func doInitialSetup() {
         setupSearchBar()
-        navigationBarSetup()
         tableViewSetup()
     }
     
@@ -64,13 +64,6 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
-    func navigationBarSetup() {
-        let backButton = UIBarButtonItem()
-        backButton.title = ""
-        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backButton
-        self.navigationItem.title = "Point Of Interest"
-        self.navigationBackButton()
-    }
     
     func tableViewSetup() {
         tableViewPointOfInterest.delegate = self

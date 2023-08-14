@@ -77,6 +77,8 @@ class PointOfInterestModel {
         }
     }
     
+    // Point of Interest Search API
+    
     func searchPointOfInterest(keyword: String, completion: @escaping ([PointOfInterestData]?, _ status: Bool?, Error?) -> (Void)) {
         
         let connectivity = GlobalConstant.isConnectedToInternet()

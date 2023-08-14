@@ -62,6 +62,4 @@ class UtilityMethods: NSObject {
             topViewController?.present(dialogMessage, animated: true, completion: nil)
         }
     }
-
-
 }

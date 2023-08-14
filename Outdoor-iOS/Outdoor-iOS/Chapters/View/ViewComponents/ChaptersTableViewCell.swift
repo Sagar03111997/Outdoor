@@ -54,7 +54,6 @@ class ChaptersTableViewCell: UITableViewCell {
         }
     }
 
-    
     func loadImageFromUrl(url: String) {
         
         let processor = DownsamplingImageProcessor(size: contentImage.bounds.size)
@@ -75,7 +74,6 @@ class ChaptersTableViewCell: UITableViewCell {
                 }
             }
         }
-        
         
     }
     

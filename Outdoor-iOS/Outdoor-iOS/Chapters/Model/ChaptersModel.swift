@@ -11,6 +11,8 @@ enum NetworkerError: Error {
     case badResponse
     case badStatusCode(Int)
     case badData
+    case noCachedData
+    case noInternet
 }
 
 class ChaptersModel {
@@ -79,10 +81,11 @@ class ChaptersModel {
             // Write Code for Could Not Connect to Server
             UtilityMethods.sharedInstance.showSimpleAlertViewWithForInternetConnectivity(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
             completion(nil, false, "", "Please check your internet connection and try again." as? Error)
-
         }
         
     }
+    
+    // Chapter's Search API
     
     func searchChapters(keyword: String, completion: @escaping ([ChaptersData]?, _ status: Bool?, _ message: String?, Error?) -> (Void)) {
         
@@ -92,7 +95,6 @@ class ChaptersModel {
             
             let baseUrl = "\(UrlConstant.chaptersSearchUrl)" + "\(keyword)"
             guard let url = URL(string: baseUrl) else {return}
-//            let url = URL(string: baseUrl)!
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"
@@ -144,7 +146,6 @@ class ChaptersModel {
         }
         
     }
-    
     
 }
 

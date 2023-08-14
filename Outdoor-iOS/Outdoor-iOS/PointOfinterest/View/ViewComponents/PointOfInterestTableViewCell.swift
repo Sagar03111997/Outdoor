@@ -15,8 +15,8 @@ class PointOfInterestTableViewCell: UITableViewCell {
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var interestImageView: UIImageView!
     @IBOutlet weak var lblTitle: UILabel!
-    // MARK: Variable Declaration
     
+    // MARK: Variable Declaration
 
     override func awakeFromNib() {
         super.awakeFromNib()

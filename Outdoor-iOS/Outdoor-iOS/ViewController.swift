@@ -34,7 +34,8 @@ class ViewController: UIViewController {
     func getQuote(){
         networker.getRandomQuote { [weak self] (data, status, error) -> (Void) in
             if let error = error {
-                ProgressHUD.showError(error.localizedDescription)
+                UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
+//                ProgressHUD.showError(error.localizedDescription)
                 return
             }
             if (status != nil) {

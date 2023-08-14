@@ -35,7 +35,6 @@ class ChaptersViewController: UIViewController {
         setupSearchBar()
         tableViewSetup()
         navigationBarSetup()
-
     }
         
     func setupSearchBar() {
@@ -60,7 +59,6 @@ class ChaptersViewController: UIViewController {
         }
     }
     
-    
     func tableViewSetup() {
         chapterTableView.delegate = self
         chapterTableView.dataSource = self
@@ -80,7 +78,6 @@ class ChaptersViewController: UIViewController {
         }
         self.navigationBackButton()
     }
-    
     
     // MARK: Api Calling
     func getChaptersData() {
@@ -104,9 +101,7 @@ class ChaptersViewController: UIViewController {
                     self.chapterTableView.reloadData()
                 }
             }
-            
         }
-        
     }
     
     // MARK: Api Call with searchText
@@ -132,7 +127,6 @@ class ChaptersViewController: UIViewController {
             }
             
         })
-        
     }
     
     func performSearch(with searchText: String) {
@@ -142,7 +136,6 @@ class ChaptersViewController: UIViewController {
         searchBar.resignFirstResponder()
         searchChapter(text: searchText)
     }
-    
 }
 
 extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
@@ -173,7 +166,6 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
         self.navigationItem.title = ""
         self.navigationController?.pushViewController(vc, animated: false)
     }
-    
 }
     
 extension ChaptersViewController: UISearchBarDelegate {
@@ -191,7 +183,6 @@ extension ChaptersViewController: UISearchBarDelegate {
             // Perform the search
             performSearch(with: searchText)
         }
-
     }
     
     // Called when the text in the search bar changes

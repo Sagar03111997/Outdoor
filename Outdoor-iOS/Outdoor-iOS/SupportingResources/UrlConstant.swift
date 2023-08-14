@@ -25,5 +25,4 @@ class UrlConstant {
     
     static var poiContentUrl =  "\(baseUrl)/point-of-interest-contents/bypoiid/"
 
-    
 }
