@@ -6,6 +6,8 @@
 //
 
 import Foundation
+import CoreData
+import UIKit
 
 class HomeModel {
     
@@ -61,6 +63,9 @@ class HomeModel {
                 do {
                     let response = try JSONDecoder().decode(HomeData.self, from: data)
                     DispatchQueue.main.async {
+                        if let quote = response as? HomeData {
+                            self.saveQuoteToCoreData(quote.quote, quote.author)
+                        }
                         completion(response, true, nil)
                     }
                 } catch let error {
@@ -76,6 +81,25 @@ class HomeModel {
         }
 
     }
+    
+    func saveQuoteToCoreData(_ quote: String, _ author: String) {
+            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else {
+                return
+            }
+            
+            let context = appDelegate.persistentContainer.viewContext
+            let entity = NSEntityDescription.entity(forEntityName: "Quotes", in: context)!
+            let quoteObject = NSManagedObject(entity: entity, insertInto: context)
+            
+            quoteObject.setValue(quote, forKeyPath: "quote")
+            quoteObject.setValue(author, forKeyPath: "author")
+            
+            do {
+                try context.save()
+            } catch let error as NSError {
+                print("Could not save. \(error), \(error.userInfo)")
+            }
+        }
     
 }
 

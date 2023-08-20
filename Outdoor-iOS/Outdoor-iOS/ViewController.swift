@@ -7,6 +7,7 @@
 
 import UIKit
 import ProgressHUD
+import CoreData
 
 class ViewController: UIViewController {
     
@@ -20,6 +21,10 @@ class ViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         navigationController?.setNavigationBarHidden(true, animated: true)
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
         mainView.isHidden = true
         ProgressHUD.show()
         getQuote()
@@ -31,32 +36,56 @@ class ViewController: UIViewController {
         btnExplore.layer.cornerRadius = 25
     }
     
-    func getQuote(){
-        networker.getRandomQuote { [weak self] (data, status, error) -> (Void) in
-            if let error = error {
-                UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
-//                ProgressHUD.showError(error.localizedDescription)
-                return
-            }
-            if (status != nil) {
+    func getQuote() {
+        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        let context = appDelegate.persistentContainer.viewContext
+        let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Quotes")
+        
+        do {
+            let result = try context.fetch(fetchRequest)
+            if let quote = result.first as? Quotes {
+                // Display data from Core Data
                 ProgressHUD.dismiss()
-                guard let self = self else {return}
-                guard let homeData = data else {return}
                 self.initialSetup()
-                self.homeData = homeData
-                DispatchQueue.main.async {
-                    self.lblQuote.text = self.homeData?.quote
-                    if let author = self.homeData?.author {
-                        if author == "Unknown" || author == "unknown" {
-                            self.lblAuthorName.text = "- John Muir"
-                        }else {
-                            self.lblAuthorName.text = "- \(author)"
+                self.lblQuote.text = quote.quote
+                if let author = quote.author {
+                    if author == "Unknown" || author == "unknown" {
+                        self.lblAuthorName.text = "- John Muir"
+                    } else {
+                        self.lblAuthorName.text = "- \(author)"
+                    }
+                }
+            } else {
+                // Fetch from API since no data in Core Data
+                networker.getRandomQuote { [weak self] (data, status, error) -> Void in
+                    if error != nil {
+                        UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
+                        return
+                    }
+                    if (status != nil) {
+                        ProgressHUD.dismiss()
+                        guard let self = self else { return }
+                        guard let homeData = data else { return }
+                        self.initialSetup()
+                        self.homeData = homeData
+                        DispatchQueue.main.async {
+                            self.lblQuote.text = self.homeData?.quote
+                            if let author = self.homeData?.author {
+                                if author == "Unknown" || author == "unknown" {
+                                    self.lblAuthorName.text = "- John Muir"
+                                } else {
+                                    self.lblAuthorName.text = "- \(author)"
+                                }
+                            }
                         }
                         
+                        // Save to Core Data
+                        self.networker.saveQuoteToCoreData(homeData.quote, homeData.author)
                     }
                 }
             }
-            
+        } catch {
+            print("Error fetching data from Core Data: \(error)")
         }
     }
     
