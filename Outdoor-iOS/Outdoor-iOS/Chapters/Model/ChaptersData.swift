@@ -37,14 +37,4 @@ struct ChaptersData: Decodable {
         self.dateCreated = try container.decodeIfPresent(String.self, forKey: .dateCreated) ?? ""
     }
     
-    init() {
-        self.id = 0
-        self.description = ""
-        self.title = ""
-        self.thumbnailImageURL = ""
-        self.imageURL = ""
-        self.dateModified = ""
-        self.dateCreated = ""
-
-    }
 }

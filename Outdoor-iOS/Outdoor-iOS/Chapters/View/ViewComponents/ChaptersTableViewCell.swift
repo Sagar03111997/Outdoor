@@ -77,4 +77,28 @@ class ChaptersTableViewCell: UITableViewCell {
         
     }
     
+    func setPhotoCellWith(chapters: Chapters) {
+        DispatchQueue.main.async {
+            self.chapterTitle.text = chapters.title
+            self.chapterDesc.text = chapters.chapterDescription
+            if let url = chapters.imageURL, let imageURL = URL(string: url) {
+                // Use Kingfisher to load the image
+                let processor = DownsamplingImageProcessor(size: self.contentImage.bounds.size)
+                    |> RoundCornerImageProcessor(cornerRadius: 20)
+                self.contentImage.kf.indicatorType = .activity
+                self.contentImage.kf.setImage(
+                    with: imageURL,
+                    placeholder: UIImage(named: "placeholder"),
+                    options: [
+                        .processor(processor),
+                        .scaleFactor(UIScreen.main.scale),
+                        .transition(.fade(1)),
+                        .cacheOriginalImage
+                    ]
+                )
+            }
+        }
+    }
+
+    
 }
