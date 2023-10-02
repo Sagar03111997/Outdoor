@@ -256,10 +256,20 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let storyboard = UIStoryboard.init(name: "pointOfInterest", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "pointOfInterest") as? PointOfInterestViewController else {return}
-        vc.individualChapterData = chapters[indexPath.row]
+        
+        // Check for internet connectivity
+        if GlobalConstant.isConnectedToInternet() {
+            vc.individualChapterData = chapters[indexPath.row]
+        } else {
+            if let chapters = fetchedhResultController.object(at: indexPath) as? Chapters {
+                vc.chapterId = chapters.id
+            }
+        }
+
         self.navigationItem.title = ""
         self.navigationController?.pushViewController(vc, animated: false)
     }
+
 }
     
 extension ChaptersViewController: UISearchBarDelegate {
