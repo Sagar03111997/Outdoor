@@ -155,12 +155,12 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         for poiData in array {
             if let poiEntity = NSEntityDescription.insertNewObject(forEntityName: "PointOfInterest", into: context) as? PointOfInterest {
                 poiEntity.id = Int32(poiData.id)
-                poiEntity.chaptersID = Int32(poiData.chaptersID)
+//                poiEntity.chaptersID = Int32(poiData.chaptersID)
                 poiEntity.title = poiData.title
                 poiEntity.poiDescription = poiData.description
                 poiEntity.thumbnailDefaultontentURL = poiData.thumbnailDefaultontentURL
                 poiEntity.defaultContentURL = poiData.defaultContentURL
-                poiEntity.dateCreated = poiData.dateCreated
+//                poiEntity.dateCreated = poiData.dateCreated
                 poiEntity.longitude = poiData.longitude
                 poiEntity.latitude = poiData.latitude
             }

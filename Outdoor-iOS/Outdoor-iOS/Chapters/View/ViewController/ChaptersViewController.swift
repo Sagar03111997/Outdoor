@@ -79,6 +79,7 @@ class ChaptersViewController: UIViewController {
     func setupSearchBar() {
         searchBar.delegate = self
         searchBar.barTintColor = UIColor(named: "outdoor-color-background")
+        searchBar.tintColor = UIColor(named: "outdoor-color-title-label")
         searchBar.searchBarStyle = .minimal
 
         if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
@@ -170,8 +171,8 @@ class ChaptersViewController: UIViewController {
                 chapterEntity.chapterDescription = chapterData.description
                 chapterEntity.thumbnailImageURL = chapterData.thumbnailImageURL
                 chapterEntity.imageURL = chapterData.imageURL
-                chapterEntity.dateModified = chapterData.dateModified
-                chapterEntity.dateCreated = chapterData.dateCreated
+//                chapterEntity.dateModified = chapterData.dateModified
+//                chapterEntity.dateCreated = chapterData.dateCreated
             }
         }
         do {

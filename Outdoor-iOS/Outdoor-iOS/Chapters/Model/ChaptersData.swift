@@ -13,10 +13,10 @@ struct ChaptersData: Decodable {
     var title: String? = ""
     var thumbnailImageURL: String? = ""
     var imageURL: String? = ""
-    var dateModified: String?
-    var dateCreated: String?
+    var dateModified: Int?
+    var dateCreated: Int?
 
-    enum ChaptersData: String, CodingKey {
+    enum CodingKeys: String, CodingKey {
         case id
         case description
         case title
@@ -27,14 +27,14 @@ struct ChaptersData: Decodable {
     }
     
     init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: ChaptersData.self)
+        let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decodeIfPresent(Int.self, forKey: .id) ?? 0
         self.description = try container.decodeIfPresent(String.self, forKey: .description) ?? ""
         self.title = try container.decodeIfPresent(String.self, forKey: .title) ?? ""
         self.thumbnailImageURL = try container.decodeIfPresent(String.self, forKey: .thumbnailImageURL) ?? ""
         self.imageURL = try container.decodeIfPresent(String.self, forKey: .imageURL) ?? ""
-        self.dateModified = try container.decodeIfPresent(String.self, forKey: .dateModified) ?? ""
-        self.dateCreated = try container.decodeIfPresent(String.self, forKey: .dateCreated) ?? ""
+        self.dateModified = try container.decodeIfPresent(Int.self, forKey: .dateModified)
+        self.dateCreated = try container.decodeIfPresent(Int.self, forKey: .dateCreated)
     }
-    
 }
+

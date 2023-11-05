@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22154" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22130"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,28 +19,28 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WZY-Lk-MQr" userLabel="Main View">
-                        <rect key="frame" x="10" y="10" width="392" height="481"/>
+                        <rect key="frame" x="20" y="10" width="372" height="481"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Best Foodie" translatesAutoresizingMaskIntoConstraints="NO" id="WXx-rl-2tt">
-                                <rect key="frame" x="0.0" y="0.0" width="392" height="300"/>
+                                <rect key="frame" x="0.0" y="0.0" width="372" height="300"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="300" id="fIK-q4-SPO"/>
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" text="America’s Best Foodie Cities " textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="ZBr-tE-PeP">
-                                <rect key="frame" x="10" y="320" width="372" height="30"/>
+                                <rect key="frame" x="10" y="320" width="352" height="30"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
                                 <color key="textColor" name="outdoor-color-title-label"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h8P-G3-yNt">
-                                <rect key="frame" x="10" y="360" width="372" height="20.333333333333314"/>
+                                <rect key="frame" x="10" y="360" width="352" height="20.333333333333314"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" name="outdoor-color-description"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jWq-Zi-EXl">
-                                <rect key="frame" x="10" y="385.33333333333331" width="372" height="85.666666666666686"/>
+                                <rect key="frame" x="10" y="385.33333333333331" width="352" height="85.666666666666686"/>
                                 <color key="tintColor" red="0.35775721069999999" green="0.83579891920000005" blue="0.97956758740000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Show More">
@@ -69,9 +69,9 @@
                 </subviews>
                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
-                    <constraint firstAttribute="trailing" secondItem="WZY-Lk-MQr" secondAttribute="trailing" constant="10" id="LPk-W7-84j"/>
+                    <constraint firstAttribute="trailing" secondItem="WZY-Lk-MQr" secondAttribute="trailing" constant="20" id="LPk-W7-84j"/>
                     <constraint firstAttribute="bottom" secondItem="WZY-Lk-MQr" secondAttribute="bottom" constant="10" id="Qg6-Bz-GCW"/>
-                    <constraint firstItem="WZY-Lk-MQr" firstAttribute="leading" secondItem="h0B-Kt-wxu" secondAttribute="leading" constant="10" id="wZP-sM-5DN"/>
+                    <constraint firstItem="WZY-Lk-MQr" firstAttribute="leading" secondItem="h0B-Kt-wxu" secondAttribute="leading" constant="20" id="wZP-sM-5DN"/>
                     <constraint firstItem="WZY-Lk-MQr" firstAttribute="top" secondItem="h0B-Kt-wxu" secondAttribute="top" constant="10" id="xGm-m6-Xf8"/>
                 </constraints>
             </tableViewCellContentView>
@@ -84,7 +84,7 @@
                 <outlet property="contentImage" destination="WXx-rl-2tt" id="oyB-Pp-VBO"/>
                 <outlet property="mainView" destination="WZY-Lk-MQr" id="aC7-9s-1Xk"/>
             </connections>
-            <point key="canvasLocation" x="-435.1145038167939" y="-110.21126760563381"/>
+            <point key="canvasLocation" x="289" y="-104"/>
         </tableViewCell>
     </objects>
     <resources>
