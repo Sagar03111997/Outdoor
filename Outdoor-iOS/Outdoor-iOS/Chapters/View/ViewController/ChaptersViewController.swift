@@ -27,11 +27,14 @@ class ChaptersViewController: UIViewController {
     let networker = ChaptersModel.shared
     let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
-    override func viewDidLoad() {
-        super.viewDidLoad()
+    // MARK:- LifeCycle Methods
+    
+    override func viewWillAppear(_ animated: Bool) {
         self.navigationItem.title = "Chapters"
         searchBar.resignFirstResponder()
-        
+    }
+    override func viewDidLoad() {
+        super.viewDidLoad()
         if GlobalConstant.isConnectedToInternet() {
             mainView.isHidden = true
             ProgressHUD.show()
@@ -170,7 +173,6 @@ class ChaptersViewController: UIViewController {
             self.chaptersOffline.append(newItem)
             self.saveItems()
         }
-
     }
     
     func saveItems() {
@@ -183,13 +185,13 @@ class ChaptersViewController: UIViewController {
         self.chapterTableView.reloadData()
     }
     
-    func loadItems() {
-        let request: NSFetchRequest<Chapters> = Chapters.fetchRequest()
+    func loadItems(with request: NSFetchRequest<Chapters> = Chapters.fetchRequest()) {
         do {
             chaptersOffline = try context.fetch(request)
         } catch {
             print("Eror fetching data from context \(error)")
         }
+        self.chapterTableView.reloadData()
     }
     
     func deleteAllData(forEntity entityName: String) {
@@ -271,7 +273,15 @@ extension ChaptersViewController: UISearchBarDelegate {
             UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Empty Search", alertMessage: "Please enter the text you want to search.")
         } else {
             // Perform the search
-            performSearch(with: searchText)
+            if GlobalConstant.isConnectedToInternet() {
+                performSearch(with: searchText)
+            } else {
+                let request : NSFetchRequest<Chapters> = Chapters.fetchRequest()
+                let predicate = NSPredicate(format: "title CONTAINS[cd] %@", searchText)
+                request.sortDescriptors = [NSSortDescriptor(key: "title", ascending: true)]
+                loadItems(with: request)
+            }
+            
         }
     }
     
@@ -280,9 +290,14 @@ extension ChaptersViewController: UISearchBarDelegate {
         if searchText.isEmpty {
             // The user cleared the search text
             searchBar.resignFirstResponder()
-            ProgressHUD.show()
-            tableView.isHidden = true
-            getChaptersData()
+            if GlobalConstant.isConnectedToInternet() {
+                ProgressHUD.show()
+                tableView.isHidden = true
+                getChaptersData()
+            } else {
+                loadItems()
+            }
+
         }
     }
 }

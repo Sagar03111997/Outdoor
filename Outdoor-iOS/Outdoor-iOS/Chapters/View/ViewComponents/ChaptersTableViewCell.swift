@@ -59,7 +59,7 @@ class ChaptersTableViewCell: UITableViewCell {
         let processor = DownsamplingImageProcessor(size: contentImage.bounds.size)
         |> RoundCornerImageProcessor(cornerRadius: 20)
         contentImage.kf.indicatorType = .activity
-        self.contentImage.kf.setImage(with: URL(string: url), placeholder: UIImage(named: "agentsOfShield"), options: [
+        self.contentImage.kf.setImage(with: URL(string: url), placeholder: UIImage(named: "placeHolder"), options: [
             .processor(processor),
             .scaleFactor(UIScreen.main.scale),
             .transition(.fade(1)),
