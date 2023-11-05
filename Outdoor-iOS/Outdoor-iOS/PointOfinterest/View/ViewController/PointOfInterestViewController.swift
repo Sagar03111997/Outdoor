@@ -18,7 +18,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
     // MARK:- Variable Declaration
     var individualChapterData: ChaptersData?
-    var chapterId: Int32? = 0
+    var chapterId: Int64? = 0
     let networker = PointOfInterestModel.shared
     var pointOfInterest = [PointOfInterestData]()
     let poiContentNetworker = PointOfInterestContentModel.shared

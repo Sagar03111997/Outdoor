@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22222" systemVersion="22G120" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
-    <entity name="Chapters" representedClassName="Chapters" syncable="YES" codeGenerationType="class">
-        <attribute name="chapterDescription" optional="YES" attributeType="String"/>
-        <attribute name="dateCreated" optional="YES" attributeType="String"/>
-        <attribute name="dateModified" optional="YES" attributeType="String"/>
-        <attribute name="id" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="imageURL" optional="YES" attributeType="String"/>
-        <attribute name="thumbnailImageURL" optional="YES" attributeType="String"/>
-        <attribute name="title" optional="YES" attributeType="String"/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22222" systemVersion="23B74" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Chapters" representedClassName=".Chapters" syncable="YES" codeGenerationType="class">
+        <attribute name="chapterDescription" attributeType="String"/>
+        <attribute name="dateCreated" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="dateModified" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="id" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="imageURL" attributeType="String"/>
+        <attribute name="thumbnailImageURL" attributeType="String"/>
+        <attribute name="title" attributeType="String"/>
     </entity>
     <entity name="PointOfInterest" representedClassName="PointOfInterest" syncable="YES" codeGenerationType="class">
         <attribute name="chaptersID" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>

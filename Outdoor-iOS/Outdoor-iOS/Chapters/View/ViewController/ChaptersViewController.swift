@@ -12,30 +12,23 @@ import CoreData
 class ChaptersViewController: UIViewController {
     
     // MARK:- IBOutlets
+    
     @IBOutlet weak var chapterTableView: UITableView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var tableView: UIView!
     @IBOutlet weak var searchBar: UISearchBar!
     
     // MARK:- Variable Declaration
+    
     var chapters = [ChaptersData]()
+    var chaptersOffline = [Chapters]()
     var selectedIndex = -1
     var isCollapse = false
     let networker = ChaptersModel.shared
-    let appDelegate = UIApplication.shared.delegate as! AppDelegate
+    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
-    lazy var fetchedhResultController: NSFetchedResultsController<NSFetchRequestResult> = {
-        let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: String(describing: Chapters.self))
-        // Add sort descriptors here
-        fetchRequest.sortDescriptors = [NSSortDescriptor(key: "id", ascending: true)]
-        
-        let frc = NSFetchedResultsController(fetchRequest: fetchRequest, managedObjectContext: appDelegate.persistentContainer.viewContext, sectionNameKeyPath: nil, cacheName: nil)
-        frc.delegate = self
-        return frc
-    }()
-
-    
-    override func viewWillAppear(_ animated: Bool) {
+    override func viewDidLoad() {
+        super.viewDidLoad()
         self.navigationItem.title = "Chapters"
         searchBar.resignFirstResponder()
         
@@ -47,27 +40,8 @@ class ChaptersViewController: UIViewController {
             mainView.isHidden = false
             ProgressHUD.dismiss()
             doIntialSsetup()
-            updateTableContent()
+            loadItems()
         }
-    }
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-    }
-    
-    func updateTableContent() {
-
-        do {
-            try self.fetchedhResultController.performFetch()
-            if let numberOfObjects = self.fetchedhResultController.sections?[0].numberOfObjects {
-                print("COUNT FETCHED FIRST: \(numberOfObjects)")
-            } else {
-                print("No objects fetched.")
-            }
-        } catch let error {
-            print("ERROR FETCHING DATA: \(error)")
-        }
-    
     }
     
     func doIntialSsetup() {
@@ -75,13 +49,13 @@ class ChaptersViewController: UIViewController {
         tableViewSetup()
         navigationBarSetup()
     }
-        
+    
     func setupSearchBar() {
         searchBar.delegate = self
         searchBar.barTintColor = UIColor(named: "outdoor-color-background")
         searchBar.tintColor = UIColor(named: "outdoor-color-title-label")
         searchBar.searchBarStyle = .minimal
-
+        
         if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
             searchTextField.backgroundColor = UIColor(named: "outdoor-color-search-background")
             searchTextField.textColor = UIColor(named: "outdoor-color-title-label")
@@ -94,7 +68,7 @@ class ChaptersViewController: UIViewController {
             
             if let glassIconView = searchTextField.leftView as? UIImageView {
                 glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
-                    glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
+                glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
             }
         }
     }
@@ -133,7 +107,7 @@ class ChaptersViewController: UIViewController {
                 guard let self = self else {return}
                 guard let chapters = chaptersData else {return}
                 
-                self.clearData()
+                self.deleteAllData(forEntity: "Chapters")
                 self.saveInCoreDataWith(array: chapters)
                 
                 self.mainView.isHidden = false
@@ -144,41 +118,6 @@ class ChaptersViewController: UIViewController {
                     self.chapterTableView.reloadData()
                 }
             }
-        }
-    }
-    
-    private func clearData() {
-        do {
-            let context = appDelegate.persistentContainer.viewContext
-            let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: String(describing: Chapters.self))
-            do {
-                let objects  = try context.fetch(fetchRequest) as? [NSManagedObject]
-                _ = objects.map{$0.map{context.delete($0)}}
-                appDelegate.saveContext()
-            } catch let error {
-                print("ERROR DELETING : \(error)")
-            }
-        }
-    }
-    
-    private func saveInCoreDataWith(array: [ChaptersData]) {
-        let context = appDelegate.persistentContainer.viewContext
-        
-        for chapterData in array {
-            if let chapterEntity = NSEntityDescription.insertNewObject(forEntityName: "Chapters", into: context) as? Chapters {
-                chapterEntity.id = Int32(chapterData.id)
-                chapterEntity.title = chapterData.title
-                chapterEntity.chapterDescription = chapterData.description
-                chapterEntity.thumbnailImageURL = chapterData.thumbnailImageURL
-                chapterEntity.imageURL = chapterData.imageURL
-//                chapterEntity.dateModified = chapterData.dateModified
-//                chapterEntity.dateCreated = chapterData.dateCreated
-            }
-        }
-        do {
-            try context.save() // Save the changes after insertion
-        } catch let error {
-            print("Error while saving data \(error)")
         }
     }
     
@@ -197,7 +136,7 @@ class ChaptersViewController: UIViewController {
                 
                 guard let self = self else {return}
                 guard let chapters = chaptersData else {return}
-  
+                
                 self.chapters = chapters
                 DispatchQueue.main.async {
                     self.chapterTableView.reloadData()
@@ -214,20 +153,66 @@ class ChaptersViewController: UIViewController {
         searchBar.resignFirstResponder()
         searchChapter(text: searchText)
     }
+    
+    
+    // MARK: Core Data Methods
+    
+    func saveInCoreDataWith(array: [ChaptersData]) {
+        for chapterData in array {
+            let newItem = Chapters(context: self.context)
+            newItem.title = chapterData.title
+            newItem.id = Int64(chapterData.id)
+            newItem.chapterDescription = chapterData.description
+            newItem.dateCreated = Int64(chapterData.dateCreated ?? 0)
+            newItem.dateModified = Int64(chapterData.dateModified ?? 0)
+            newItem.imageURL = chapterData.imageURL
+            newItem.thumbnailImageURL = chapterData.thumbnailImageURL
+            self.chaptersOffline.append(newItem)
+            self.saveItems()
+        }
+
+    }
+    
+    func saveItems() {
+        do {
+            try context.save()
+            print("Saved Successfully")
+        } catch {
+            print("Error saving context \(error)")
+        }
+        self.chapterTableView.reloadData()
+    }
+    
+    func loadItems() {
+        let request: NSFetchRequest<Chapters> = Chapters.fetchRequest()
+        do {
+            chaptersOffline = try context.fetch(request)
+        } catch {
+            print("Eror fetching data from context \(error)")
+        }
+    }
+    
+    func deleteAllData(forEntity entityName: String) {
+        let fetchRequest: NSFetchRequest<NSFetchRequestResult> = NSFetchRequest(entityName: entityName)
+        let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
+        
+        do {
+            try context.execute(deleteRequest)
+        } catch {
+            print("Error deleting all objects from \(entityName): \(error)")
+        }
+    }
+
 }
 
 extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        var rowCount = 0
         if GlobalConstant.isConnectedToInternet() {
-            rowCount = chapters.count
+            return chapters.count
         } else {
-            if let count = fetchedhResultController.sections?.first?.numberOfObjects {
-                rowCount = count
-            }
+            return chaptersOffline.count
         }
-        return rowCount
-
+        
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -243,9 +228,12 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
                 cell.loadImageFromUrl(url: url)
             }
         } else {
-            if let chapters = fetchedhResultController.object(at: indexPath) as? Chapters {
-                cell.setPhotoCellWith(chapters: chapters)
-            }
+            let chapters = chaptersOffline[indexPath.row]
+            cell.chapterTitle.text = chapters.title
+            cell.chapterDesc.text = chapters.chapterDescription
+            if let url = chapters.imageURL {
+                cell.loadImageFromUrl(url: url)
+            } 
         }
         
         cell.isExpanded = false // or set it based on your data model
@@ -262,17 +250,14 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
         if GlobalConstant.isConnectedToInternet() {
             vc.individualChapterData = chapters[indexPath.row]
         } else {
-            if let chapters = fetchedhResultController.object(at: indexPath) as? Chapters {
-                vc.chapterId = chapters.id
-            }
+            vc.chapterId = chaptersOffline[indexPath.row].id
         }
-
         self.navigationItem.title = ""
         self.navigationController?.pushViewController(vc, animated: false)
     }
-
-}
     
+}
+
 extension ChaptersViewController: UISearchBarDelegate {
     
     // Called when the user presses the search button on the keyboard
@@ -299,29 +284,6 @@ extension ChaptersViewController: UISearchBarDelegate {
             tableView.isHidden = true
             getChaptersData()
         }
-    }
-}
-
-extension ChaptersViewController: NSFetchedResultsControllerDelegate {
-    
-    func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange anObject: Any, at indexPath: IndexPath?, for type: NSFetchedResultsChangeType, newIndexPath: IndexPath?) {
-        
-        switch type {
-        case .insert:
-            self.chapterTableView.insertRows(at: [newIndexPath!], with: .automatic)
-        case .delete:
-            self.chapterTableView.deleteRows(at: [indexPath!], with: .automatic)
-        default:
-            break
-        }
-    }
-    
-    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        self.chapterTableView.endUpdates()
-    }
-    
-    func controllerWillChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        chapterTableView.beginUpdates()
     }
 }
 
