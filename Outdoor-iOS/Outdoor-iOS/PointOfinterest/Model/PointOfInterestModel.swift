@@ -23,7 +23,7 @@ class PointOfInterestModel {
         
         if connectivity {
             let baseUrl = "\(UrlConstant.poiUrl)" + "\(id)"
-            guard let url = URL(string: baseUrl) else {return}
+            guard let url = URL(string: "http://146.115.2.17:8080/OutdoorsApi/point-of-interests") else {return}
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"
@@ -138,5 +138,4 @@ class PointOfInterestModel {
             UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
         }
     }
-    
 }

@@ -9,16 +9,16 @@
         <attribute name="thumbnailImageURL" attributeType="String"/>
         <attribute name="title" attributeType="String"/>
     </entity>
-    <entity name="PointOfInterest" representedClassName="PointOfInterest" syncable="YES" codeGenerationType="class">
-        <attribute name="chaptersID" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="dateCreated" optional="YES" attributeType="String"/>
+    <entity name="PointOfInterest" representedClassName=".PointOfInterest" syncable="YES" codeGenerationType="class">
+        <attribute name="chaptersId" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="dateCreated" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="defaultContentURL" optional="YES" attributeType="String"/>
-        <attribute name="id" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="id" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="latitude" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
         <attribute name="longitude" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
-        <attribute name="poiDescription" optional="YES" attributeType="String"/>
-        <attribute name="thumbnailDefaultontentURL" optional="YES" attributeType="String"/>
-        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="poiDescription" attributeType="String"/>
+        <attribute name="thumbnailDefaultontentURL" attributeType="String"/>
+        <attribute name="title" attributeType="String"/>
     </entity>
     <entity name="Quotes" representedClassName="Quotes" syncable="YES" codeGenerationType="class">
         <attribute name="author" optional="YES" attributeType="String"/>

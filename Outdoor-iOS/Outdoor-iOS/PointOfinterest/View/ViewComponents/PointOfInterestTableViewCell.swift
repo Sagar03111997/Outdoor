@@ -27,13 +27,10 @@ class PointOfInterestTableViewCell: UITableViewCell {
         mainView.layer.shadowOpacity = 0.75
         mainView.layer.shadowOffset = .zero
         mainView.layer.shadowRadius = 1
-        
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
     }
     
     func loadImageFromUrl(url: String) {
@@ -56,36 +53,6 @@ class PointOfInterestTableViewCell: UITableViewCell {
                 }
             }
         }
-        
-        
     }
-
-
-    func setPhotoCellWith(poiData: PointOfInterest) {
-        DispatchQueue.main.async {
-            self.lblTitle.text = poiData.title
-            if let relativeUrl = poiData.thumbnailDefaultontentURL {
-                let baseUrl = UrlConstant.allContentStartUrl
-                let fullUrl = baseUrl + relativeUrl
-                if let imageURL = URL(string: fullUrl) {
-                    // Use Kingfisher to load the image
-                    let processor = DownsamplingImageProcessor(size: self.interestImageView.bounds.size)
-                        |> RoundCornerImageProcessor(cornerRadius: 20)
-                    self.interestImageView.kf.indicatorType = .activity
-                    self.interestImageView.kf.setImage(
-                        with: imageURL,
-                        placeholder: UIImage(named: "placeholder"),
-                        options: [
-                            .processor(processor),
-                            .scaleFactor(UIScreen.main.scale),
-                            .transition(.fade(1)),
-                            .cacheOriginalImage
-                        ]
-                    )
-                }
-            }
-        }
-    }
-
     
 }

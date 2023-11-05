@@ -21,27 +21,18 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     var chapterId: Int64? = 0
     let networker = PointOfInterestModel.shared
     var pointOfInterest = [PointOfInterestData]()
+    var pointOfInterestOffline = [PointOfInterest]()
     let poiContentNetworker = PointOfInterestContentModel.shared
     var contentData: PointOfInterestContentData?
     var poiContentData = [String: String]()
     var imagesUrlArray: [String] = []
     var isDictEmpty: Bool = false
-    let appDelegate = UIApplication.shared.delegate as! AppDelegate
+    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
-    lazy var fetchedhResultController: NSFetchedResultsController<NSFetchRequestResult> = {
-        let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: String(describing: PointOfInterest.self))
-        // Add sort descriptors here
-        fetchRequest.sortDescriptors = [NSSortDescriptor(key: "id", ascending: true)]
-        
-        let frc = NSFetchedResultsController(fetchRequest: fetchRequest, managedObjectContext: appDelegate.persistentContainer.viewContext, sectionNameKeyPath: nil, cacheName: nil)
-        frc.delegate = self
-        return frc
-    }()
-    
+    // MARK: LifeCycle Methods
     override func viewWillAppear(_ animated: Bool) {
         self.navigationItem.title = "Point Of Interest"
         self.navigationBackButton()
-        
         if GlobalConstant.isConnectedToInternet() {
             ProgressHUD.show()
             mainView.isHidden = true
@@ -50,29 +41,13 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             mainView.isHidden = false
             ProgressHUD.dismiss()
             doInitialSetup()
-            updateTableContent()  // Updated here
+            loadItems()
         }
     }
-
     
     override func viewDidLoad() {
         super.viewDidLoad()
     }
-    
-    func updateTableContent() {
-        // The fetchRequest is already set up in your fetchedResultsController, so you don't need to modify it here
-        do {
-            try self.fetchedhResultController.performFetch()
-            if let numberOfObjects = self.fetchedhResultController.sections?[0].numberOfObjects {
-                print("COUNT FETCHED FIRST: \(numberOfObjects)")
-            } else {
-                print("No objects fetched.")
-            }
-        } catch let error {
-            print("ERROR FETCHING DATA: \(error)")
-        }
-    }
-
     
     func doInitialSetup() {
         setupSearchBar()
@@ -83,7 +58,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         searchBar.delegate = self
         searchBar.barTintColor = UIColor(named: "outdoor-color-background")
         searchBar.searchBarStyle = .minimal
-
+        
         if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
             searchTextField.backgroundColor = UIColor(named: "outdoor-color-search-background")
             searchTextField.textColor = UIColor(named: "outdoor-color-title-label")
@@ -96,7 +71,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             
             if let glassIconView = searchTextField.leftView as? UIImageView {
                 glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
-                    glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
+                glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
             }
         }
     }
@@ -121,57 +96,18 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 guard let self = self else {return}
                 guard let response = data else {return}
                 
-                self.clearData()
+                self.deleteAllData(forEntity: "PointOfInterest")
                 self.saveInCoreDataWith(array: response)
                 
                 self.mainView.isHidden = false
                 
-                self.pointOfInterest = response
+                self.pointOfInterest = response.filter { $0.chaptersId == self.individualChapterData?.id ?? 1 }
                 self.doInitialSetup()
                 DispatchQueue.main.async {
                     self.tableViewPointOfInterest.reloadData()
                 }
             }
         })
-    }
-    
-    private func clearData() {
-        do {
-            let context = appDelegate.persistentContainer.viewContext
-            let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: String(describing: PointOfInterest.self))
-            do {
-                let objects  = try context.fetch(fetchRequest) as? [NSManagedObject]
-                _ = objects.map{$0.map{context.delete($0)}}
-                appDelegate.saveContext()
-            } catch let error {
-                print("ERROR DELETING : \(error)")
-            }
-        }
-    }
-    
-    private func saveInCoreDataWith(array: [PointOfInterestData]) {
-        let context = appDelegate.persistentContainer.viewContext
-        
-        for poiData in array {
-            if let poiEntity = NSEntityDescription.insertNewObject(forEntityName: "PointOfInterest", into: context) as? PointOfInterest {
-                poiEntity.id = Int32(poiData.id)
-//                poiEntity.chaptersID = Int32(poiData.chaptersID)
-                poiEntity.title = poiData.title
-                poiEntity.poiDescription = poiData.description
-                poiEntity.thumbnailDefaultontentURL = poiData.thumbnailDefaultontentURL
-                poiEntity.defaultContentURL = poiData.defaultContentURL
-//                poiEntity.dateCreated = poiData.dateCreated
-                poiEntity.longitude = poiData.longitude
-                poiEntity.latitude = poiData.latitude
-            }
-        }
-        do {
-            // Save the changes after insertion
-            try context.save()
-            print("Data saved successfully")
-        } catch let error {
-            print("Error while saving data \(error)")
-        }
     }
     
     func searchPointOfInterestData(keyword: String) {
@@ -192,52 +128,33 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         })
     }
     
-    
     func getPointOfInterestContentData(id: Int) {
         poiContentNetworker.getPointOfInterestContent(id: id, completion: { [weak self] (data, status, error) in
+            guard let self = self else { return }
+            
             if let responseError = error {
                 ProgressHUD.showError(responseError.localizedDescription)
                 return
             }
-            if (status != nil) {
-                guard let self = self else { return }
-                guard let response = data else { return }
-                self.contentData = response
-                
-                if let images = self.contentData?.images {
-                    for imageUrl in images {
-                        let fullUrl = UrlConstant.allContentStartUrl + "\(imageUrl)"
-                        self.imagesUrlArray.append(fullUrl)
-                    }
-                }
-                
-                if let videos = self.contentData?.videos {
-                    for videoUrl in videos {
-                        self.poiContentData["videoUrl"] = videoUrl
-                    }
-                }
-                
-                if let audios = self.contentData?.audio {
-                    for audioUrl in audios {
-                        self.poiContentData["audioUrl"] = audioUrl
-                    }
-                }
-                
-                if let descriptions = self.contentData?.description {
-                    for description in descriptions {
-                        self.poiContentData["description"] = description
-                    }
-                }
-                
-                DispatchQueue.main.async {
-                    self.isDictEmpty = !self.poiContentData.isEmpty
-                    ProgressHUD.dismiss()
-                    self.pushNewViewControllerIfNeeded(index: id)
-                }
+            
+            guard let status = status, let response = data else { return }
+            
+            self.contentData = response
+            
+            self.imagesUrlArray = response.images?.map { UrlConstant.allContentStartUrl + "\($0)" } ?? []
+            
+            self.poiContentData["videoUrl"] = response.videos?.last
+            self.poiContentData["audioUrl"] = response.audio?.last
+            self.poiContentData["description"] = response.description?.last
+            
+            DispatchQueue.main.async {
+                self.isDictEmpty = !self.poiContentData.isEmpty
+                ProgressHUD.dismiss()
+                self.pushNewViewControllerIfNeeded(index: id)
             }
         })
     }
-
+    
     func pushNewViewControllerIfNeeded(index: Int) {
         if isDictEmpty {
             let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
@@ -246,48 +163,101 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 return
             }
             
-            if let childViewControllers = vc.viewControllers {
-                for childViewController in childViewControllers {
-                    if let vedioViewController = childViewController as? VedioViewController {
-                        let data = self.pointOfInterest[index]
-                        vedioViewController.pointOfInterestContentTitle = data.title
-                        vedioViewController.poiContentData = poiContentData
-                    } else if let playRecordingViewController = childViewController as? AudioViewController {
-                        let data = self.pointOfInterest[index]
-                        playRecordingViewController.pointOfInterestContentTitle = data.title
-                        playRecordingViewController.poiContentData = poiContentData
-                    } else if let photoViewController = childViewController as? PhotoViewController {
-                        let data = self.pointOfInterest[index]
-                        photoViewController.pointOfInterestContentTitle = data.title
-                        photoViewController.imagesUrlArray = self.imagesUrlArray
-                    }
+            let data = self.pointOfInterest[index]
+            vc.viewControllers?.forEach { viewController in
+                switch viewController {
+                case let vedioViewController as VedioViewController:
+                    vedioViewController.pointOfInterestContentTitle = data.title
+                    vedioViewController.poiContentData = poiContentData
+                    
+                case let playRecordingViewController as AudioViewController:
+                    playRecordingViewController.pointOfInterestContentTitle = data.title
+                    playRecordingViewController.poiContentData = poiContentData
+                    
+                case let photoViewController as PhotoViewController:
+                    photoViewController.pointOfInterestContentTitle = data.title
+                    photoViewController.imagesUrlArray = self.imagesUrlArray
+                    
+                default:
+                    break
                 }
             }
             
             self.navigationController?.pushViewController(vc, animated: false)
         }
     }
+    
+    
+    // MARK: CoreData Methods
+    func saveInCoreDataWith(array: [PointOfInterestData]) {
+        for poiData in array {
+            let newItem = PointOfInterest(context: self.context)
+            newItem.title = poiData.title
+            newItem.id = Int64(poiData.id)
+            newItem.poiDescription = poiData.description
+            newItem.dateCreated = Int64(poiData.dateCreated ?? 0)
+            newItem.chaptersId = Int64(poiData.chaptersId)
+            newItem.thumbnailDefaultontentURL = poiData.thumbnailDefaultontentURL
+            newItem.latitude = poiData.latitude
+            newItem.longitude = poiData.longitude
+            self.pointOfInterestOffline.append(newItem)
+            self.saveItems()
+        }
+    }
+    
+    func saveItems() {
+        do {
+            try context.save()
+            print("Saved Successfully")
+        } catch {
+            print("Error saving context \(error)")
+        }
+        self.tableViewPointOfInterest.reloadData()
+    }
+    
+    func loadItems(with request: NSFetchRequest<PointOfInterest> = PointOfInterest.fetchRequest()) {
+        if let chapterIdValue = chapterId {
+            let predicate = NSPredicate(format: "chaptersId == %lld", chapterIdValue)
+            request.predicate = predicate
+        }
+
+        do {
+            pointOfInterestOffline = try context.fetch(request)
+        } catch {
+            print("Error fetching data from context \(error)")
+        }
+        self.tableViewPointOfInterest.reloadData()
+    }
+
+
+    
+    func deleteAllData(forEntity entityName: String) {
+        let fetchRequest: NSFetchRequest<NSFetchRequestResult> = NSFetchRequest(entityName: entityName)
+        let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
+        
+        do {
+            try context.execute(deleteRequest)
+        } catch {
+            print("Error deleting all objects from \(entityName): \(error)")
+        }
+    }
 }
 
 extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSource {
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        //        return self.pointOfInterest.count
-        var rowCount = 0
-        if GlobalConstant.isConnectedToInternet() {
-            rowCount = self.pointOfInterest.count
-        } else {
-            if let count = fetchedhResultController.sections?.first?.numberOfObjects {
-                rowCount = count
-            }
-        }
-        return rowCount
         
+        if GlobalConstant.isConnectedToInternet() {
+            return self.pointOfInterest.count
+        } else {
+            return pointOfInterestOffline.count
+        }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         guard let cell = tableViewPointOfInterest.dequeueReusableCell(withIdentifier: "PointOfInterestTableViewCell", for: indexPath) as? PointOfInterestTableViewCell else {return UITableViewCell()}
-
+        
         if GlobalConstant.isConnectedToInternet() {
             let data = self.pointOfInterest[indexPath.row]
             cell.lblTitle.text = data.title
@@ -297,8 +267,12 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
                 return cell
             }
         } else {
-            if let poiData = fetchedhResultController.object(at: indexPath) as? PointOfInterest {
-                cell.setPhotoCellWith(poiData: poiData)
+            let data = self.pointOfInterestOffline[indexPath.row]
+            cell.lblTitle.text = data.title
+            if let url = data.thumbnailDefaultontentURL {
+                let fullUrl = UrlConstant.allContentStartUrl + "\(url)"
+                cell.loadImageFromUrl(url: fullUrl)
+                return cell
             }
         }
         
@@ -309,7 +283,7 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
         ProgressHUD.show()
         getPointOfInterestContentData(id: indexPath.row + 1)
     }
-
+    
 }
 
 extension PointOfInterestViewController: UISearchBarDelegate {
@@ -325,9 +299,15 @@ extension PointOfInterestViewController: UISearchBarDelegate {
             UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Empty Search", alertMessage: "Please enter the text you want to search.")
         } else {
             // Perform the search
-            searchPointOfInterestData(keyword: searchText)
+            if GlobalConstant.isConnectedToInternet() {
+                searchPointOfInterestData(keyword: searchText)
+            } else {
+                let request : NSFetchRequest<PointOfInterest> = PointOfInterest.fetchRequest()
+                let predicate = NSPredicate(format: "title CONTAINS[cd] %@", searchText)
+                request.sortDescriptors = [NSSortDescriptor(key: "title", ascending: true)]
+                loadItems(with: request)
+            }
         }
-
     }
     
     // Called when the text in the search bar changes
@@ -335,32 +315,15 @@ extension PointOfInterestViewController: UISearchBarDelegate {
         if searchText.isEmpty {
             // The user cleared the search text
             searchBar.resignFirstResponder()
-            ProgressHUD.show()
-            tableViewPointOfInterest.isHidden = true
-            getPointOfInterestData(id: individualChapterData?.id ?? 1)
+            if GlobalConstant.isConnectedToInternet() {
+                ProgressHUD.show()
+                tableViewPointOfInterest.isHidden = true
+                getPointOfInterestData(id: individualChapterData?.id ?? 1)
+            } else {
+                loadItems()
+            }
+            
         }
     }
 }
 
-extension PointOfInterestViewController: NSFetchedResultsControllerDelegate {
-    
-    func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange anObject: Any, at indexPath: IndexPath?, for type: NSFetchedResultsChangeType, newIndexPath: IndexPath?) {
-        
-        switch type {
-        case .insert:
-            self.tableViewPointOfInterest.insertRows(at: [newIndexPath!], with: .automatic)
-        case .delete:
-            self.tableViewPointOfInterest.deleteRows(at: [indexPath!], with: .automatic)
-        default:
-            break
-        }
-    }
-    
-    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        self.tableViewPointOfInterest.endUpdates()
-    }
-    
-    func controllerWillChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        tableViewPointOfInterest.beginUpdates()
-    }
-}

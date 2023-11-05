@@ -32,9 +32,6 @@ class ChaptersViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         self.navigationItem.title = "Chapters"
         searchBar.resignFirstResponder()
-    }
-    override func viewDidLoad() {
-        super.viewDidLoad()
         if GlobalConstant.isConnectedToInternet() {
             mainView.isHidden = true
             ProgressHUD.show()
@@ -45,6 +42,10 @@ class ChaptersViewController: UIViewController {
             doIntialSsetup()
             loadItems()
         }
+    }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
     }
     
     func doIntialSsetup() {
@@ -157,7 +158,6 @@ class ChaptersViewController: UIViewController {
         searchChapter(text: searchText)
     }
     
-    
     // MARK: Core Data Methods
     
     func saveInCoreDataWith(array: [ChaptersData]) {
@@ -214,7 +214,6 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
         } else {
             return chaptersOffline.count
         }
-        
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
