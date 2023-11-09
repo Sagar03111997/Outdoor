@@ -8,6 +8,7 @@
 import UIKit
 import ProgressHUD
 import CoreData
+import Kingfisher
 
 class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     
@@ -86,28 +87,73 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     // MARK: API call
     func getPointOfInterestData(id: Int) {
         networker.getPointOfInterest(id: id, completion: { [weak self] (data, status, error) in
+            guard let self = self else { return }
+
             if let responseError = error {
-                debugPrint("error", responseError.localizedDescription)
+                DispatchQueue.main.async {
+                    ProgressHUD.showError(responseError.localizedDescription)
+                }
                 return
             }
-            if (status != nil) {
-                ProgressHUD.dismiss()
-                self?.tableViewPointOfInterest.isHidden = false
-                guard let self = self else {return}
-                guard let response = data else {return}
-                
-                self.deleteAllData(forEntity: "PointOfInterest")
-                self.saveInCoreDataWith(array: response)
-                
-                self.mainView.isHidden = false
-                
-                self.pointOfInterest = response.filter { $0.chaptersId == self.individualChapterData?.id ?? 1 }
-                self.doInitialSetup()
-                DispatchQueue.main.async {
-                    self.tableViewPointOfInterest.reloadData()
+
+            if status != nil, let response = data {
+                self.cacheImagesAndSaveToCoreData(pointsOfInterest: response) {
+                    // Once images are cached and data saved, proceed to update UI
+                    DispatchQueue.main.async {
+                        ProgressHUD.dismiss()
+                        self.tableViewPointOfInterest.isHidden = false
+                        self.mainView.isHidden = false
+                        self.pointOfInterest = response.filter { $0.chaptersId == self.individualChapterData?.id ?? 1 }
+                        self.doInitialSetup()
+                        self.tableViewPointOfInterest.reloadData()
+                    }
                 }
             }
         })
+    }
+
+    // MARK: Image Caching and Core Data Saving
+    func cacheImagesAndSaveToCoreData(pointsOfInterest: [PointOfInterestData], completion: @escaping () -> Void) {
+        let cache = ImageCache.default
+        let group = DispatchGroup()
+
+        // Delete old data from Core Data
+        self.deleteAllData(forEntity: "PointOfInterest")
+
+        pointsOfInterest.forEach { pointOfInterest in
+            group.enter() // Enter group for each point of interest
+            let newItem = PointOfInterest(context: self.context) // Create Core Data object
+            newItem.title = pointOfInterest.title
+            newItem.id = Int64(pointOfInterest.id)
+            newItem.poiDescription = pointOfInterest.description
+            newItem.dateCreated = Int64(pointOfInterest.dateCreated ?? 0)
+            newItem.chaptersId = Int64(pointOfInterest.chaptersId)
+            newItem.thumbnailDefaultontentURL = pointOfInterest.thumbnailDefaultontentURL
+            newItem.latitude = pointOfInterest.latitude
+            newItem.longitude = pointOfInterest.longitude
+            self.pointOfInterestOffline.append(newItem)
+
+            // Cache image if URL is valid
+            if let urlString = pointOfInterest.thumbnailDefaultontentURL, let url = URL(string: UrlConstant.allContentStartUrl + urlString) {
+                KingfisherManager.shared.retrieveImage(with: url) { result in
+                    switch result {
+                    case .success(let imageResult):
+                        cache.store(imageResult.image, forKey: urlString)
+                    case .failure(let error):
+                        print("Error caching image: \(error.localizedDescription)")
+                    }
+                    group.leave() // Leave group whether caching is successful or not
+                }
+            } else {
+                print("Invalid URL for image.")
+                group.leave() // URL is invalid, leave group
+            }
+        }
+
+        group.notify(queue: .main) {
+            self.saveItems() // Save all items to Core Data after caching images
+            completion() // All tasks completed, call completion
+        }
     }
     
     func searchPointOfInterestData(keyword: String) {
@@ -281,7 +327,7 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         ProgressHUD.show()
-        getPointOfInterestContentData(id: indexPath.row + 1)
+         getPointOfInterestContentData(id: indexPath.row + 1)
     }
     
 }

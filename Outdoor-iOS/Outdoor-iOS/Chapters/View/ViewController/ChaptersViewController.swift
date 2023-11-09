@@ -8,6 +8,7 @@
 import UIKit
 import ProgressHUD
 import CoreData
+import Kingfisher
 
 class ChaptersViewController: UIViewController {
     
@@ -100,28 +101,70 @@ class ChaptersViewController: UIViewController {
     // MARK: Api Calling
     func getChaptersData() {
         networker.getChapters { [weak self] (chaptersData, status, message, error) -> (Void) in
+            guard let self = self else { return }
+
             if let error = error {
-                ProgressHUD.showError(error.localizedDescription)
+                DispatchQueue.main.async {
+                    ProgressHUD.showError(error.localizedDescription)
+                }
                 return
             }
-            if (status != nil) {
-                ProgressHUD.dismiss()
-                self!.tableView.isHidden = false
-                
-                guard let self = self else {return}
-                guard let chapters = chaptersData else {return}
-                
-                self.deleteAllData(forEntity: "Chapters")
-                self.saveInCoreDataWith(array: chapters)
-                
-                self.mainView.isHidden = false
-                self.doIntialSsetup()
-                self.chapters = chapters
-                
-                DispatchQueue.main.async {
-                    self.chapterTableView.reloadData()
+            
+            if status != nil, let chapters = chaptersData {
+                self.cacheImagesAndSaveToCoreData(chapters: chapters) {
+                    // All images are cached and data is saved to Core Data, now update UI in the main thread
+                    DispatchQueue.main.async {
+                        ProgressHUD.dismiss()
+                        self.tableView.isHidden = false
+                        self.mainView.isHidden = false
+                        self.doIntialSsetup()
+                        self.chapters = chapters
+                        self.chapterTableView.reloadData()
+                    }
                 }
             }
+        }
+    }
+
+    func cacheImagesAndSaveToCoreData(chapters: [ChaptersData], completion: @escaping () -> Void) {
+        let cache = ImageCache.default
+        let group = DispatchGroup()
+
+        // Delete old data from Core Data
+        self.deleteAllData(forEntity: "Chapters")
+
+        chapters.forEach { chapter in
+            group.enter() // Enter group for each chapter
+            let newItem = Chapters(context: self.context) // Create Core Data object
+            newItem.title = chapter.title
+            newItem.id = Int64(chapter.id)
+            newItem.chapterDescription = chapter.description
+            newItem.dateCreated = Int64(chapter.dateCreated ?? 0)
+            newItem.dateModified = Int64(chapter.dateModified ?? 0)
+            newItem.imageURL = chapter.imageURL
+            newItem.thumbnailImageURL = chapter.thumbnailImageURL
+            self.chaptersOffline.append(newItem)
+
+            // Cache image if URL is valid
+            if let urlString = chapter.imageURL, let url = URL(string: UrlConstant.allContentStartUrl + urlString) {
+                KingfisherManager.shared.retrieveImage(with: url) { result in
+                    switch result {
+                    case .success(let imageResult):
+                        cache.store(imageResult.image, forKey: urlString)
+                    case .failure(let error):
+                        print("Error caching image: \(error.localizedDescription)")
+                    }
+                    group.leave() // Leave group whether caching is successful or not
+                }
+            } else {
+                print("Invalid URL for image.")
+                group.leave() // URL is invalid, leave group
+            }
+        }
+
+        group.notify(queue: .main) {
+            self.saveItems() // Save all items to Core Data after caching images
+            completion() // All tasks completed, call completion
         }
     }
     
@@ -226,14 +269,16 @@ extension ChaptersViewController: UITableViewDelegate, UITableViewDataSource {
             cell.chapterTitle.text = chapters.title
             cell.chapterDesc.text = chapters.description
             if let url = chapters.imageURL {
-                cell.loadImageFromUrl(url: url)
+                let fullUrl = UrlConstant.allContentStartUrl + "\(url)"
+                cell.loadImageFromUrl(url: fullUrl)
             }
         } else {
             let chapters = chaptersOffline[indexPath.row]
             cell.chapterTitle.text = chapters.title
             cell.chapterDesc.text = chapters.chapterDescription
             if let url = chapters.imageURL {
-                cell.loadImageFromUrl(url: url)
+                let fullUrl = UrlConstant.allContentStartUrl + "\(url)"
+                cell.loadImageFromUrl(url: fullUrl)
             } 
         }
         
