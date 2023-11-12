@@ -15,6 +15,8 @@ class AudioViewController: UIViewController {
     @IBOutlet weak var btnBackward: UIButton!
     @IBOutlet weak var lblPoiContentTitle: UILabel!
     @IBOutlet weak var progressView: UIProgressView!
+    @IBOutlet weak var imageAudio: UIImageView!
+    @IBOutlet weak var btnDownload: UIButton!
     
     private var player: AVPlayer?
     private var playerItem: AVPlayerItem?
@@ -26,8 +28,10 @@ class AudioViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        imageAudio.layer.cornerRadius = 5
         lblPoiContentTitle.text = pointOfInterestContentTitle
         btnForward.setTitle("", for: .normal)
+        btnDownload.setTitle("", for: .normal)
         btnPauseAndPlay.setTitle("", for: .normal)
         btnBackward.setTitle("", for: .normal)
         audioUrl = UrlConstant.allContentStartUrl + "\(poiContentData["audioUrl"] ?? "")"
@@ -61,6 +65,49 @@ class AudioViewController: UIViewController {
         player?.pause()
         player?.seek(to: CMTime.zero)
     }
+    
+    @IBAction func btnDownloadAudioTapped(_ sender: Any) {
+        guard let url = URL(string: audioUrl) else { return }
+           
+           // Show a loader on the download button to indicate the download progress
+           let spinner = UIActivityIndicatorView(style: .medium)
+           spinner.startAnimating()
+           btnDownload.addSubview(spinner)
+           spinner.center = CGPoint(x: btnDownload.bounds.midX, y: btnDownload.bounds.midY)
+           btnDownload.isEnabled = false
+           
+           let downloadTask = URLSession.shared.downloadTask(with: url) { (location: URL?, response: URLResponse?, error: Error?) in
+               DispatchQueue.main.async {
+                   spinner.removeFromSuperview()
+                   self.btnDownload.isEnabled = true
+               }
+               
+               guard let location = location, error == nil else {
+                   print("Error downloading audio: \(error?.localizedDescription ?? "Unknown error")")
+                   return
+               }
+               
+               let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+               let destinationURL = documentsDirectory.appendingPathComponent(response?.suggestedFilename ?? "audio.mp3")
+               
+               do {
+                   try FileManager.default.moveItem(at: location, to: destinationURL)
+                   print("Audio downloaded successfully to: \(destinationURL)")
+                   
+                   // Update the download button's image to a filled tick icon
+                   DispatchQueue.main.async {
+                       self.btnDownload.setImage(UIImage(named: "tick_filled"), for: .normal) // Replace "tick_filled" with your filled tick icon's name
+                       self.btnDownload.tintColor = .green
+                   }
+                   
+               } catch {
+                   print("Error saving the audio: \(error)")
+               }
+           }
+           
+           downloadTask.resume()
+    }
+    
     
     @objc private func updateProgressView() {
         guard let player = player, let duration = playerItem?.duration.seconds, duration > 0 else { return }

@@ -20,6 +20,13 @@
         <attribute name="thumbnailDefaultontentURL" attributeType="String"/>
         <attribute name="title" attributeType="String"/>
     </entity>
+    <entity name="PointOfInterestContent" representedClassName=".PointOfInterestContent" syncable="YES" codeGenerationType="class">
+        <attribute name="contentType" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="contentURL" optional="YES" attributeType="String"/>
+        <attribute name="id" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="pointOfInterestsId" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="thumbnailContentURL" optional="YES" attributeType="String"/>
+    </entity>
     <entity name="Quotes" representedClassName="Quotes" syncable="YES" codeGenerationType="class">
         <attribute name="author" optional="YES" attributeType="String"/>
         <attribute name="quote" optional="YES" attributeType="String"/>
