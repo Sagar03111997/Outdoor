@@ -8,15 +8,12 @@
 import Foundation
 
 struct PointOfInterestContentData: Codable {
-    var images: [String]?
-    var audio: [String]?
-    var videos: [String]?
-    var description: [String]?
-    
-    enum CodingKeys: String, CodingKey {
-        case images = "0"
-        case audio = "1"
-        case videos = "2"
-        case description = "4"
-    }
+    let id: Int
+    let pointOfInterestsId: Int
+    let contentType: Int
+    let sequence: Int
+    let thumbnailContentURL: String
+    let contentURL: String
+    let dataModified: Int64
+    let dataCreated: Int64
 }

@@ -317,6 +317,7 @@ extension ChaptersViewController: UISearchBarDelegate {
             UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Empty Search", alertMessage: "Please enter the text you want to search.")
         } else {
             // Perform the search
+            searchBar.resignFirstResponder()
             if GlobalConstant.isConnectedToInternet() {
                 performSearch(with: searchText)
             } else {

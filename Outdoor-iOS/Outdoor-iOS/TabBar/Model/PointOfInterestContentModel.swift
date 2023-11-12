@@ -18,19 +18,18 @@ class PointOfInterestContentModel {
         session = URLSession(configuration: config)
     }
     
-    func getPointOfInterestContent(id: Int, completion: @escaping (PointOfInterestContentData?, _ status: Bool?, Error?) -> (Void)) {
-        
+    func getPointOfInterestContent( completion: @escaping ([PointOfInterestContentData]?, _ status: Bool?, Error?) -> Void) {
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "\(UrlConstant.poiContentUrl)" + "\(id)"
-            let url = URL(string: baseUrl)!
+            guard let url = URL(string: "http://146.115.2.17:8080/OutdoorsApi/point-of-interest-contents") else {
+                return
+            }
             
             var request = URLRequest(url: url)
             request.httpMethod = "GET"
             
-            let task = session.dataTask(with: request) { (data: Data?, response: URLResponse?, error: Error?) in
-                
+            let task = session.dataTask(with: request) { (data, response, error) in
                 if let error = error {
                     DispatchQueue.main.async {
                         completion(nil, false, error)
@@ -60,23 +59,23 @@ class PointOfInterestContentModel {
                 }
                 
                 do {
-                    let response = try JSONDecoder().decode(PointOfInterestContentData.self, from: data)
+                    let items = try JSONDecoder().decode([PointOfInterestContentData].self, from: data)
+//                    print("Successfully decoded items: \(items)")
                     DispatchQueue.main.async {
-                        completion(response, true, nil)
+                        completion(items, true, nil)
                     }
-                } catch let error {
+                } catch let decodeError {
                     DispatchQueue.main.async {
-                        completion(nil, false, error)
+                        completion(nil, false, decodeError)
                     }
                 }
             }
             task.resume()
         } else {
-            // Write Code for Could Not Connect to Server
+            // Handle the no connectivity case
             UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
-
         }
-
     }
+
     
 }
