@@ -177,7 +177,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         })
     }
     
-    func getPointOfInterestContentData() {
+    func getPointOfInterestContentData(index: Int) {
         poiContentNetworker.getPointOfInterestContent(completion: { [weak self] (items, status, error) in
             guard let self = self else { return }
             
@@ -234,6 +234,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
 //                self.isDictEmpty = images.isEmpty && audios.isEmpty && videos.isEmpty
                 ProgressHUD.dismiss()
                 // Proceed with any further actions, like navigating to the next view controller
+                self.pushNewViewControllerIfNeeded(index: index - 1)
             }
         })
     }
@@ -273,7 +274,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             let newItem = PointOfInterestContent(context: self.context)
             newItem.id = Int64(contentData.id)
             newItem.contentType = Int64(contentData.contentType)
-            newItem.contentURL = contentData.contentURL
+            newItem.contentURL = "http://146.115.2.17:8080" + contentData.contentURL.trimmingCharacters(in: .whitespacesAndNewlines) 
             newItem.pointOfInterestsId = Int64(contentData.pointOfInterestsId)
             newItem.thumbnailContentURL = contentData.thumbnailContentURL
         }
@@ -322,7 +323,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 let savedURL = documentsDirectory.appendingPathComponent(response?.suggestedFilename ?? url.lastPathComponent)
                 try FileManager.default.moveItem(at: tempLocation, to: savedURL)
                 DispatchQueue.main.async {
-//                    print("Saved Path = \(savedURL.path)")
+                    print("Saved Path = \(savedURL.path)")
                     completion(savedURL.path, nil)
                 }
             } catch {
@@ -336,35 +337,35 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     }
 
     func pushNewViewControllerIfNeeded(index: Int) {
-//        if isDictEmpty {
-//            let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
-//            guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {
-//                ProgressHUD.showError("Something went wrong. Please try again later!")
-//                return
-//            }
-//            
-//            let data = self.pointOfInterest[index]
-//            vc.viewControllers?.forEach { viewController in
-//                switch viewController {
-//                case let vedioViewController as VedioViewController:
-//                    vedioViewController.pointOfInterestContentTitle = data.title
-//                    vedioViewController.poiContentData = poiContentData
-//                    
-//                case let playRecordingViewController as AudioViewController:
-//                    playRecordingViewController.pointOfInterestContentTitle = data.title
-//                    playRecordingViewController.poiContentData = poiContentData
-//                    
-//                case let photoViewController as PhotoViewController:
-//                    photoViewController.pointOfInterestContentTitle = data.title
-//                    photoViewController.imagesUrlArray = self.imagesUrlArray
-//                    
-//                default:
-//                    break
-//                }
-//            }
-//            
-//            self.navigationController?.pushViewController(vc, animated: false)
-//        }
+        let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
+        guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {
+            ProgressHUD.showError("Something went wrong. Please try again later!")
+            return
+        }
+        
+        let data = self.pointOfInterest[index]
+        vc.viewControllers?.forEach { viewController in
+            switch viewController {
+            case let vedioViewController as VedioViewController:
+                vedioViewController.pointOfInterestContentTitle = data.title
+//                vedioViewController.poiContentData = poiContentData
+                
+            case let playRecordingViewController as AudioViewController:
+                playRecordingViewController.pointOfInterestContentTitle = data.title
+//                playRecordingViewController.poiContentData = poiContentData
+                
+            case let photoViewController as PhotoViewController:
+                photoViewController.pointOfInterestContentTitle = data.title
+                photoViewController.rowIndex = index + 1
+//                photoViewController.imagesUrlArray = self.imagesUrlArray
+                
+            default:
+                break
+            }
+        }
+        
+        self.navigationController?.pushViewController(vc, animated: false)
+        
     }
     
     
@@ -454,7 +455,7 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         ProgressHUD.show()
-         getPointOfInterestContentData()
+        getPointOfInterestContentData(index: indexPath.row + 1)
     }
     
 }

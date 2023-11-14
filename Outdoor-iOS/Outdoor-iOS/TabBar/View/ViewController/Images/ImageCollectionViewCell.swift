@@ -19,20 +19,18 @@ class ImageCollectionViewCell: UICollectionViewCell {
     
     func loadImageFromUrl(url: String) {
         let processor = DownsamplingImageProcessor(size: imageView.bounds.size)
-        |> RoundCornerImageProcessor(cornerRadius: 0)
-        
-        imageView.contentMode = .scaleToFill
+        |> RoundCornerImageProcessor(cornerRadius: 20)
         imageView.kf.indicatorType = .activity
-        imageView.kf.setImage(with: URL(string: url), placeholder: UIImage(named: "MediaDefaultImg"), options: [
+        self.imageView.kf.setImage(with: URL(string: url), placeholder: UIImage(named: "placeHolder"), options: [
             .processor(processor),
             .scaleFactor(UIScreen.main.scale),
             .transition(.fade(1)),
             .cacheOriginalImage
-        ]) { result in
+        ], progressBlock: nil) { (result) in
             DispatchQueue.main.async {
                 switch result {
                 case .success(let imageResult):
-                    debugPrint("Image success", imageResult.image)
+                    debugPrint("image sucess", imageResult.image)
                 case .failure(let error):
                     debugPrint("Error", error.localizedDescription)
                 }

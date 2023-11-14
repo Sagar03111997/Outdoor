@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CoreData
 
 class PhotoViewController: UIViewController {
     
@@ -14,9 +15,13 @@ class PhotoViewController: UIViewController {
     var poiContentData = [String: String]()
     var imagesUrlArray: [String] = []
     var pointOfInterestContentTitle: String?
+    var rowIndex: Int?
+    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        fetchImagesFromCoreData()
 
         collectionView.dataSource = self
         collectionView.delegate = self
@@ -35,6 +40,26 @@ class PhotoViewController: UIViewController {
         }
 
         collectionView.collectionViewLayout = layout
+    }
+    
+    func fetchImagesFromCoreData() {
+        let request: NSFetchRequest<PointOfInterestContent> = PointOfInterestContent.fetchRequest()
+
+        // Assuming 'rowIndex' holds the relevant PointOfInterest ID
+        if let poiID = rowIndex {
+            let predicate = NSPredicate(format: "pointOfInterestsId == %lld AND contentType == 0", Int64(poiID))
+            request.predicate = predicate
+        }
+
+        do {
+            let result = try context.fetch(request)
+            imagesUrlArray = result.compactMap { $0.contentURL }
+        } catch {
+            print("Error fetching image data from context: \(error)")
+        }
+
+        // Reload your collection view to display the images
+        collectionView.reloadData()
     }
 
 }
