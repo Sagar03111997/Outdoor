@@ -7,6 +7,7 @@
 
 import UIKit
 import AVFoundation
+import CoreData
 
 class AudioViewController: UIViewController {
     
@@ -24,22 +25,60 @@ class AudioViewController: UIViewController {
     var poiContentData = [String: String]()
     var audioUrl = ""
     var pointOfInterestContentTitle: String?
+    var localAudioPath: String?
     private var timer: Timer?
+    var pointOfInterestId: Int64?
+    
+    // Core Data context
+    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupAudioController()
+        fetchAudio()
+    }
+    
+    private func setupAudioController() {
+        // Setting up the UI components
         imageAudio.layer.cornerRadius = 5
         lblPoiContentTitle.text = pointOfInterestContentTitle
+        setupButtonImages()
+        // Other UI setup can be added here
+    }
+    
+    private func setupButtonImages() {
+        // Setting images for buttons
         btnForward.setTitle("", for: .normal)
-        btnDownload.setTitle("", for: .normal)
         btnPauseAndPlay.setTitle("", for: .normal)
         btnBackward.setTitle("", for: .normal)
-        audioUrl = UrlConstant.allContentStartUrl + "\(poiContentData["audioUrl"] ?? "")"
-        guard let url = URL(string: audioUrl) else { return }
+        // Set actual images if needed
+    }
+    
+    private func fetchAudio() {
+        let request: NSFetchRequest<PointOfInterestContent> = PointOfInterestContent.fetchRequest()
+        request.predicate = NSPredicate(format: "pointOfInterestsId == %lld AND contentType == %d", pointOfInterestId ?? 0, 1) // Assuming 1 is the content type for audio
+        
+        do {
+            let result = try context.fetch(request)
+            if let audioContent = result.first, let localAudioPath = audioContent.localAudioPath {
+                prepareAudioPlayer(with: URL(fileURLWithPath: localAudioPath))
+            } else {
+                // Handle scenario where no audio is found
+            }
+        } catch {
+            print("Error fetching audio data from Core Data: \(error)")
+        }
+    }
+    
+    private func prepareAudioPlayer(with url: URL) {
         playerItem = AVPlayerItem(url: url)
         player = AVPlayer(playerItem: playerItem)
         
-        // Add observer for playback progress
+        // Add observers for playback progress
+        addObserverForPlayback()
+    }
+    
+    private func addObserverForPlayback() {
         playerItem?.addObserver(self, forKeyPath: "duration", options: [.new, .initial], context: nil)
         player?.addPeriodicTimeObserver(forInterval: CMTime(seconds: 1, preferredTimescale: 1000), queue: DispatchQueue.main) { [weak self] _ in
             self?.updateProgressView()
@@ -48,73 +87,42 @@ class AudioViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
-        // Reset audio playback state and button image
+        prepareForPlayback()
+    }
+    
+    private func prepareForPlayback() {
+        // Resetting playback state and button image
         isAudioPlaying = false
         btnPauseAndPlay.setImage(UIImage(named: "videoPlay"), for: .normal)
-        
-        // Stop audio playback
+        // Stopping the playback
         player?.pause()
         player?.seek(to: CMTime.zero)
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        
-        // Stop audio playback when switching to a different tab
+        // Stopping audio playback when the view is disappearing
         player?.pause()
         player?.seek(to: CMTime.zero)
     }
     
-    @IBAction func btnDownloadAudioTapped(_ sender: Any) {
-        guard let url = URL(string: audioUrl) else { return }
-           
-           // Show a loader on the download button to indicate the download progress
-           let spinner = UIActivityIndicatorView(style: .medium)
-           spinner.startAnimating()
-           btnDownload.addSubview(spinner)
-           spinner.center = CGPoint(x: btnDownload.bounds.midX, y: btnDownload.bounds.midY)
-           btnDownload.isEnabled = false
-           
-           let downloadTask = URLSession.shared.downloadTask(with: url) { (location: URL?, response: URLResponse?, error: Error?) in
-               DispatchQueue.main.async {
-                   spinner.removeFromSuperview()
-                   self.btnDownload.isEnabled = true
-               }
-               
-               guard let location = location, error == nil else {
-                   print("Error downloading audio: \(error?.localizedDescription ?? "Unknown error")")
-                   return
-               }
-               
-               let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-               let destinationURL = documentsDirectory.appendingPathComponent(response?.suggestedFilename ?? "audio.mp3")
-               
-               do {
-                   try FileManager.default.moveItem(at: location, to: destinationURL)
-                   print("Audio downloaded successfully to: \(destinationURL)")
-                   
-                   // Update the download button's image to a filled tick icon
-                   DispatchQueue.main.async {
-                       self.btnDownload.setImage(UIImage(named: "tick_filled"), for: .normal) // Replace "tick_filled" with your filled tick icon's name
-                       self.btnDownload.tintColor = .green
-                   }
-                   
-               } catch {
-                   print("Error saving the audio: \(error)")
-               }
-           }
-           
-           downloadTask.resume()
+    
+    private func updateProgressView() {
+        guard let currentTime = player?.currentTime(), let duration = player?.currentItem?.duration else {
+            progressView.progress = 0
+            return
+        }
+        let progress = CMTimeGetSeconds(currentTime) / CMTimeGetSeconds(duration)
+        progressView.progress = Float(progress)
     }
     
+    // Add other button actions and functionalities as needed
     
-    @objc private func updateProgressView() {
-        guard let player = player, let duration = playerItem?.duration.seconds, duration > 0 else { return }
-        
-        let currentTime = player.currentTime().seconds
-        let progress = Float(currentTime / duration)
-        progressView.setProgress(progress, animated: true)
+    // Observer handling for AVPlayer
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        if keyPath == "duration", let duration = playerItem?.duration.seconds, duration > 0 {
+            updateProgressView()
+        }
     }
     
     @IBAction func btnBackwardPressed(_ sender: Any) {
@@ -130,15 +138,15 @@ class AudioViewController: UIViewController {
     }
     
     @IBAction func btnPlayAndPausePressed(_ sender: Any) {
+        // Handling play/pause button action
         if isAudioPlaying {
             player?.pause()
-            btnPauseAndPlay.setImage(UIImage(named: "videoPlay"), for: .normal)
+            (sender as AnyObject).setImage(UIImage(named: "videoPlay"), for: .normal)
         } else {
             player?.play()
-            btnPauseAndPlay.setImage(UIImage(named: "pause"), for: .normal)
+            (sender as AnyObject).setImage(UIImage(named: "videoPause"), for: .normal)
         }
-        
-        isAudioPlaying = !isAudioPlaying
+        isAudioPlaying.toggle()
     }
     
     @IBAction func btnForwardPressed(_ sender: Any) {
@@ -152,9 +160,4 @@ class AudioViewController: UIViewController {
         }
     }
     
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
-        if keyPath == "duration", let duration = playerItem?.duration.seconds, duration > 0 {
-            updateProgressView()
-        }
-    }
 }

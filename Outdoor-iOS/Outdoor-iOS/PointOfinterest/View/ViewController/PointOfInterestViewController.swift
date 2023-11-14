@@ -203,38 +203,32 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             let groupedItems = Dictionary(grouping: items, by: { $0.contentType })
             
             let images = groupedItems[0]?.map { UrlConstant.allContentStartUrl + $0.contentURL } ?? []
-            
             self.cacheImagesSeparately(images: images)
             
-            let audios = groupedItems[1]?.map { UrlConstant.allContentStartUrl + $0.contentURL } ?? []
-            let videos = groupedItems[2]?.map { UrlConstant.allContentStartUrl + $0.contentURL } ?? []
+            let audios = groupedItems[1]?.map { $0.contentURL } ?? []
+            let videos = groupedItems[2]?.map { $0.contentURL } ?? []
             
             let downloadGroup = DispatchGroup()
             
-            // Download audio files
-            for audioUrl in audios {
-                // I want to save
+            // Download and save audio files
+            for (index, audioUrl) in audios.enumerated() {
                 downloadGroup.enter()
-                self.downloadAndSaveFile(urlString: audioUrl) { localPath, error in
+                self.downloadAndSaveFile(urlString: audioUrl, poiId: Int64(index), contentType: 1) { localPath, error in
                     downloadGroup.leave()
                 }
             }
             
-            // Download video files
-            for videoUrl in videos {
-                
+            // Download and save video files
+            for (index, videoUrl) in videos.enumerated() {
                 downloadGroup.enter()
-                self.downloadAndSaveFile(urlString: videoUrl) { localPath, error in
+                self.downloadAndSaveFile(urlString: videoUrl, poiId: Int64(index), contentType: 2) { localPath, error in
                     downloadGroup.leave()
                 }
             }
             
             downloadGroup.notify(queue: .main) {
-                // Update the UI after all downloads are complete
-//                self.isDictEmpty = images.isEmpty && audios.isEmpty && videos.isEmpty
                 ProgressHUD.dismiss()
-                // Proceed with any further actions, like navigating to the next view controller
-                self.pushNewViewControllerIfNeeded(index: index - 1)
+                self.pushNewViewControllerIfNeeded(index: index)
             }
         })
     }
@@ -283,8 +277,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         completion()
     }
     
-    func downloadAndSaveFile(urlString: String, retries: Int = 3, completion: @escaping (String?, Error?) -> Void) {
-        guard let url = URL(string: urlString) else {
+    func downloadAndSaveFile(urlString: String, poiId: Int64, contentType: Int, retries: Int = 3, completion: @escaping (String?, Error?) -> Void) {
+        guard let url = URL(string: "http://146.115.2.17:8080" + urlString.trimmingCharacters(in: .whitespacesAndNewlines)) else {
             completion(nil, NSError(domain: "DownloadError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid URL"]))
             return
         }
@@ -296,11 +290,10 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         let session = URLSession(configuration: config)
 
         let downloadTask = session.downloadTask(with: url) { (tempLocation, response, error) in
-            // Check for error, retry if possible
             if let error = error as NSError? {
                 if retries > 0 && (error.code == NSURLErrorTimedOut || error.code == NSURLErrorNetworkConnectionLost) {
                     print("Retrying download for \(urlString), \(retries - 1) retries left.")
-                    self.downloadAndSaveFile(urlString: urlString, retries: retries - 1, completion: completion)
+                    self.downloadAndSaveFile(urlString: urlString, poiId: poiId, contentType: contentType, retries: retries - 1, completion: completion)
                 } else {
                     DispatchQueue.main.async {
                         completion(nil, error)
@@ -309,7 +302,6 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 return
             }
 
-            // Check for valid download location
             guard let tempLocation = tempLocation else {
                 DispatchQueue.main.async {
                     completion(nil, NSError(domain: "DownloadError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Download location is invalid"]))
@@ -318,12 +310,12 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             }
 
             do {
-                // Move file from temp location to documents directory
                 let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
                 let savedURL = documentsDirectory.appendingPathComponent(response?.suggestedFilename ?? url.lastPathComponent)
                 try FileManager.default.moveItem(at: tempLocation, to: savedURL)
                 DispatchQueue.main.async {
-                    print("Saved Path = \(savedURL.path)")
+                    self.updatePOIContentInCoreData(poiId: poiId, contentType: contentType, localPath: savedURL.path)
+                    print("File saved at - \(savedURL.path)")
                     completion(savedURL.path, nil)
                 }
             } catch {
@@ -336,6 +328,27 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         downloadTask.resume()
     }
 
+    private func updatePOIContentInCoreData(poiId: Int64, contentType: Int, localPath: String) {
+        let request: NSFetchRequest<PointOfInterestContent> = PointOfInterestContent.fetchRequest()
+        request.predicate = NSPredicate(format: "pointOfInterestsId == %lld AND contentType == %d", poiId, contentType)
+
+        do {
+            let results = try context.fetch(request)
+            if let poiContent = results.first {
+                if contentType == 1 {
+                    poiContent.localAudioPath = localPath
+                } else if contentType == 2 {
+                    poiContent.localVideoPath = localPath
+                }
+
+                try context.save()
+            }
+        } catch {
+            print("Error updating POI content in Core Data: \(error)")
+        }
+    }
+
+
     func pushNewViewControllerIfNeeded(index: Int) {
         let storyboard = UIStoryboard.init(name: "tabBar", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "TabBarViewController") as? TabBarViewController else {
@@ -343,31 +356,26 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
             return
         }
         
-        let data = self.pointOfInterest[index]
+        let poiId = self.pointOfInterest[index].id
         vc.viewControllers?.forEach { viewController in
             switch viewController {
-            case let vedioViewController as VedioViewController:
-                vedioViewController.pointOfInterestContentTitle = data.title
-//                vedioViewController.poiContentData = poiContentData
-                
-            case let playRecordingViewController as AudioViewController:
-                playRecordingViewController.pointOfInterestContentTitle = data.title
-//                playRecordingViewController.poiContentData = poiContentData
-                
+            case let videoViewController as VedioViewController:
+                videoViewController.pointOfInterestId = Int64(index)
+
+            case let audioViewController as AudioViewController:
+                audioViewController.pointOfInterestId = Int64(index)
+
             case let photoViewController as PhotoViewController:
-                photoViewController.pointOfInterestContentTitle = data.title
-                photoViewController.rowIndex = index + 1
-//                photoViewController.imagesUrlArray = self.imagesUrlArray
-                
+                photoViewController.rowIndex = index
+
             default:
                 break
             }
         }
         
         self.navigationController?.pushViewController(vc, animated: false)
-        
     }
-    
+
     
     // MARK: CoreData Methods
     func saveItems() {

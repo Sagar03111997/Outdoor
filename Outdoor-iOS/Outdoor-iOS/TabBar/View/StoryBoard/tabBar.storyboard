@@ -88,9 +88,6 @@
                                         <color key="tintColor" name="outdoor-color-search-text"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain" image="arrow.down.circle" catalog="system"/>
-                                        <connections>
-                                            <action selector="btnDownloadAudioTapped:" destination="egi-G6-FeW" eventType="touchUpInside" id="4Rz-Mp-24w"/>
-                                        </connections>
                                     </button>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -125,7 +122,6 @@
                     <tabBarItem key="tabBarItem" title="Audio" image="speaker.fill" catalog="system" id="Bwb-h8-Mak"/>
                     <connections>
                         <outlet property="btnBackward" destination="hnf-ME-dxK" id="gZv-dF-ukM"/>
-                        <outlet property="btnDownload" destination="0Il-ra-y56" id="ums-JT-yjd"/>
                         <outlet property="btnForward" destination="O1S-N0-0h1" id="ceK-GP-7Co"/>
                         <outlet property="btnPauseAndPlay" destination="Cz6-0r-dzh" id="0xH-ZU-J8K"/>
                         <outlet property="imageAudio" destination="zfx-Te-pMg" id="SPy-rx-iFa"/>
@@ -215,11 +211,19 @@
                                     <constraint firstAttribute="trailing" secondItem="KsD-bd-WGj" secondAttribute="trailing" id="ppK-Ur-ks9"/>
                                 </constraints>
                             </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZU8-bl-7sr">
+                                <rect key="frame" x="176" y="374.33333333333331" width="41.333333333333343" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Y1U-sa-pX8"/>
                         <color key="backgroundColor" name="outdoor-color-background"/>
                         <constraints>
+                            <constraint firstItem="ZU8-bl-7sr" firstAttribute="centerY" secondItem="Q62-rq-g8b" secondAttribute="centerY" id="JoY-hC-32e"/>
                             <constraint firstItem="gKa-gj-y5d" firstAttribute="centerY" secondItem="Q62-rq-g8b" secondAttribute="centerY" constant="20" id="UbU-TB-JZ7"/>
+                            <constraint firstItem="ZU8-bl-7sr" firstAttribute="centerX" secondItem="Q62-rq-g8b" secondAttribute="centerX" id="WsR-fm-BR7"/>
                             <constraint firstItem="gKa-gj-y5d" firstAttribute="centerX" secondItem="Q62-rq-g8b" secondAttribute="centerX" id="nqx-7I-NsU"/>
                             <constraint firstItem="Y1U-sa-pX8" firstAttribute="trailing" secondItem="gKa-gj-y5d" secondAttribute="trailing" constant="10" id="w2y-lV-cUP"/>
                             <constraint firstItem="gKa-gj-y5d" firstAttribute="leading" secondItem="Y1U-sa-pX8" secondAttribute="leading" constant="10" id="wa0-D4-pvT"/>
@@ -232,6 +236,7 @@
                         <outlet property="btnBackward" destination="RvV-Pe-krY" id="HHS-sp-0a7"/>
                         <outlet property="btnForward" destination="u06-KH-mnQ" id="Kgz-AH-LsR"/>
                         <outlet property="btnPlay" destination="NRs-UQ-Wkf" id="ils-Ug-hAU"/>
+                        <outlet property="lblNoVideo" destination="ZU8-bl-7sr" id="36D-qh-f7u"/>
                         <outlet property="lblPoiContentTitle" destination="vSB-lp-cz4" id="Lbr-mj-t4C"/>
                         <outlet property="mainView" destination="gKa-gj-y5d" id="bPB-LA-qb0"/>
                         <outlet property="thumbnailImageView" destination="KsD-bd-WGj" id="YVX-Zc-RZj"/>

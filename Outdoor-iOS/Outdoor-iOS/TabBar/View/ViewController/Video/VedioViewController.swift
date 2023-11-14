@@ -9,6 +9,7 @@ import UIKit
 import AVFoundation
 import ProgressHUD
 import AVKit
+import CoreData
 
 class VedioViewController: UIViewController {
     
@@ -18,40 +19,60 @@ class VedioViewController: UIViewController {
     @IBOutlet weak var btnBackward: UIButton!
     @IBOutlet weak var lblPoiContentTitle: UILabel!
     @IBOutlet weak var mainView: UIView!
+    @IBOutlet weak var lblNoVideo: UILabel!
     
     var pointOfInterestContentTitle: String?
-    
-    var poiContentData = [String: String]()
+    var localVideoPath: String?
+    var pointOfInterestId: Int64?
+
     var playerViewController = AVPlayerViewController()
     var playerView = AVPlayer()
-    var videoUrl = ""
-    
+    var videoUrl: URL?
+
+    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        lblPoiContentTitle.text = pointOfInterestContentTitle
         btnPlay.isHidden = true
-        mainView.isHidden = true
-        btnPlay.setTitle("", for: .normal)
-        btnForward.setTitle("", for: .normal)
-        btnBackward.setTitle("", for: .normal)
-        videoUrl = UrlConstant.allContentStartUrl + "\(poiContentData["videoUrl"] ?? "")"
-        guard let url = URL(string: videoUrl) else {return}
+        lblNoVideo.isHidden = true
+
+        fetchVideo()
+    }
+
+    func fetchVideo() {
+        let request: NSFetchRequest<PointOfInterestContent> = PointOfInterestContent.fetchRequest()
+        request.predicate = NSPredicate(format: "pointOfInterestsId == %lld AND contentType == %d", pointOfInterestId ?? 0, 2)
         
-        self.getthumbnailFromImage(url: url) { [self] image in
-            mainView.isHidden = false
-            thumbnailImageView.layer.cornerRadius = 10
-            thumbnailImageView.image = image
-            btnPlay.isHidden = false
-            lblPoiContentTitle.text = pointOfInterestContentTitle
+        do {
+            let result = try context.fetch(request)
+            if let videoContent = result.first, let localVideoPath = videoContent.localVideoPath {
+                // Load video from local file
+                videoUrl = URL(fileURLWithPath: localVideoPath)
+                prepareVideoThumbnail()
+            } else {
+                lblNoVideo.isHidden = false
+                lblNoVideo.text = "No video found"
+            }
+        } catch {
+            print("Error fetching video data from context: \(error)")
         }
-        
+    }
+
+    func prepareVideoThumbnail() {
+        guard let url = videoUrl else { return }
+
+        getThumbnailFromImage(url: url) { [weak self] image in
+            guard let self = self else { return }
+            self.thumbnailImageView.layer.cornerRadius = 10
+            self.thumbnailImageView.image = image
+            self.btnPlay.isHidden = false
+        }
     }
     
-    // Create func for thumbnail
-    func getthumbnailFromImage(url: URL, completion: @escaping ((_ image: UIImage?)-> Void))
-    {
+    func getThumbnailFromImage(url: URL, completion: @escaping ((_ image: UIImage?)-> Void)) {
         DispatchQueue.global().async {
-            
             let asset = AVAsset(url: url)
             let avAssetImageGenerator = AVAssetImageGenerator(asset: asset)
             avAssetImageGenerator.appliesPreferredTrackTransform = true
@@ -68,13 +89,10 @@ class VedioViewController: UIViewController {
                 print(error.localizedDescription)
             }
         }
- 
     }
     
-    // Function handles video playing
-    
     func playVideo() {
-        guard let url = URL(string: videoUrl) else {return}
+        guard let url = videoUrl else { return }
         playerView = AVPlayer(url: url)
         playerViewController.player = playerView
         

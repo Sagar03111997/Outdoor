@@ -24,6 +24,8 @@
         <attribute name="contentType" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="contentURL" optional="YES" attributeType="String"/>
         <attribute name="id" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="localAudioPath" optional="YES" attributeType="String"/>
+        <attribute name="localVideoPath" optional="YES" attributeType="String"/>
         <attribute name="pointOfInterestsId" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="thumbnailContentURL" optional="YES" attributeType="String"/>
     </entity>
