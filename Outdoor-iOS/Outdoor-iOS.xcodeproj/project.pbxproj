@@ -33,8 +33,8 @@
 		1BC5820A29BBC49A00625F14 /* PointOfInterestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC5820929BBC49A00625F14 /* PointOfInterestViewController.swift */; };
 		1BDF85CA2998ABAF00FD5F7B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF85C92998ABAF00FD5F7B /* AppDelegate.swift */; };
 		1BDF85CC2998ABAF00FD5F7B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF85CB2998ABAF00FD5F7B /* SceneDelegate.swift */; };
-		1BDF85CE2998ABAF00FD5F7B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF85CD2998ABAF00FD5F7B /* ViewController.swift */; };
-		1BDF85D12998ABAF00FD5F7B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1BDF85CF2998ABAF00FD5F7B /* Main.storyboard */; };
+		1BDF85CE2998ABAF00FD5F7B /* QuotesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF85CD2998ABAF00FD5F7B /* QuotesViewController.swift */; };
+		1BDF85D12998ABAF00FD5F7B /* quotes.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1BDF85CF2998ABAF00FD5F7B /* quotes.storyboard */; };
 		1BDF85D32998ABB000FD5F7B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1BDF85D22998ABB000FD5F7B /* Assets.xcassets */; };
 		1BDF85D62998ABB000FD5F7B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1BDF85D42998ABB000FD5F7B /* LaunchScreen.storyboard */; };
 		1BEDA5D029EBA0750046963A /* UtilityMethods.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BEDA5CF29EBA0750046963A /* UtilityMethods.swift */; };
@@ -75,8 +75,8 @@
 		1BDF85C62998ABAF00FD5F7B /* Outdoor-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Outdoor-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1BDF85C92998ABAF00FD5F7B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		1BDF85CB2998ABAF00FD5F7B /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		1BDF85CD2998ABAF00FD5F7B /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		1BDF85D02998ABAF00FD5F7B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		1BDF85CD2998ABAF00FD5F7B /* QuotesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotesViewController.swift; sourceTree = "<group>"; };
+		1BDF85D02998ABAF00FD5F7B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/quotes.storyboard; sourceTree = "<group>"; };
 		1BDF85D22998ABB000FD5F7B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1BDF85D52998ABB000FD5F7B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		1BDF85D72998ABB000FD5F7B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -172,7 +172,7 @@
 		1B564E0729ABA9FF0037629F /* ViewController */ = {
 			isa = PBXGroup;
 			children = (
-				1BDF85CD2998ABAF00FD5F7B /* ViewController.swift */,
+				1BDF85CD2998ABAF00FD5F7B /* QuotesViewController.swift */,
 			);
 			name = ViewController;
 			sourceTree = "<group>";
@@ -180,7 +180,7 @@
 		1B564E0829ABAA080037629F /* StoryBoard */ = {
 			isa = PBXGroup;
 			children = (
-				1BDF85CF2998ABAF00FD5F7B /* Main.storyboard */,
+				1BDF85CF2998ABAF00FD5F7B /* quotes.storyboard */,
 			);
 			name = StoryBoard;
 			sourceTree = "<group>";
@@ -466,7 +466,7 @@
 				1B8B1C1F2A2D3A9600AA4C40 /* imageDetail.storyboard in Resources */,
 				1B85065F29BD1F2D007C9139 /* tabBar.storyboard in Resources */,
 				1BDF85D32998ABB000FD5F7B /* Assets.xcassets in Resources */,
-				1BDF85D12998ABAF00FD5F7B /* Main.storyboard in Resources */,
+				1BDF85D12998ABAF00FD5F7B /* quotes.storyboard in Resources */,
 				1B85065629BCEA92007C9139 /* PointOfInterestTableViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -527,7 +527,7 @@
 				1B564E1229ABAF1B0037629F /* ChaptersViewController.swift in Sources */,
 				1B52271329CD5B4D000F385E /* ColorConstant.swift in Sources */,
 				1B52271129CD5B3F000F385E /* UrlConstant.swift in Sources */,
-				1BDF85CE2998ABAF00FD5F7B /* ViewController.swift in Sources */,
+				1BDF85CE2998ABAF00FD5F7B /* QuotesViewController.swift in Sources */,
 				1B8B1C1D2A2D175A00AA4C40 /* PointOfInterestContentData.swift in Sources */,
 				1BF67C3129DA3D2700B235A8 /* HomeModel.swift in Sources */,
 				1B12737B29D3F61A00C984C9 /* ChaptersModel.swift in Sources */,
@@ -553,12 +553,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		1BDF85CF2998ABAF00FD5F7B /* Main.storyboard */ = {
+		1BDF85CF2998ABAF00FD5F7B /* quotes.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
 				1BDF85D02998ABAF00FD5F7B /* Base */,
 			);
-			name = Main.storyboard;
+			name = quotes.storyboard;
 			sourceTree = "<group>";
 		};
 		1BDF85D42998ABB000FD5F7B /* LaunchScreen.storyboard */ = {
@@ -703,9 +703,9 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIMainStoryboardFile = quotes;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -738,9 +738,9 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIMainStoryboardFile = quotes;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

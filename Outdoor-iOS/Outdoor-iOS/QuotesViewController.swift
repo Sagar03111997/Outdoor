@@ -9,7 +9,7 @@ import UIKit
 import ProgressHUD
 import CoreData
 
-class ViewController: UIViewController {
+class QuotesViewController: UIViewController {
     
     @IBOutlet weak var btnExplore: UIButton!
     @IBOutlet weak var lblQuote: UILabel!
