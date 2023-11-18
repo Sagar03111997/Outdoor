@@ -11,83 +11,34 @@ import CoreData
 
 class QuotesViewController: UIViewController {
     
+    // MARK:- IBOutlets
     @IBOutlet weak var btnExplore: UIButton!
     @IBOutlet weak var lblQuote: UILabel!
     @IBOutlet weak var lblAuthorName: UILabel!
     @IBOutlet weak var mainView: UIView!
     
+    // MARK:- Variable Declaration
     let networker = HomeModel.shared
-    var homeData: HomeData?
+    var homeData = [HomeData]()
+    var quotesOffline = [Quotes]()
     
+    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    
+    
+    // MARK:- LifeCycle Methods
     override func viewWillAppear(_ animated: Bool) {
         navigationController?.setNavigationBarHidden(true, animated: true)
+        setupInitialUI()
+        getQuotes()
     }
     
-    override func viewDidLoad() {
-        super.viewDidLoad()
+    private func setupInitialUI() {
         mainView.isHidden = true
         ProgressHUD.show()
-        getQuote()
-    }
-    
-    func initialSetup() {
         view.backgroundColor = UIColor(named: "outdoor-color-background")
-        mainView.isHidden = false
         btnExplore.layer.cornerRadius = 25
     }
     
-    func getQuote() {
-        let appDelegate = UIApplication.shared.delegate as! AppDelegate
-        let context = appDelegate.persistentContainer.viewContext
-        let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Quotes")
-        
-        do {
-            let result = try context.fetch(fetchRequest)
-            if let quote = result.first as? Quotes {
-                // Display data from Core Data
-                ProgressHUD.dismiss()
-                self.initialSetup()
-                self.lblQuote.text = quote.quote
-                if let author = quote.author {
-                    if author == "Unknown" || author == "unknown" {
-                        self.lblAuthorName.text = "- John Muir"
-                    } else {
-                        self.lblAuthorName.text = "- \(author)"
-                    }
-                }
-            } else {
-                // Fetch from API since no data in Core Data
-                networker.getRandomQuote { [weak self] (data, status, error) -> Void in
-                    if error != nil {
-                        UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "No Internet Connectivity", alertMessage: "Please check your internet connection and try again.")
-                        return
-                    }
-                    if (status != nil) {
-                        ProgressHUD.dismiss()
-                        guard let self = self else { return }
-                        guard let homeData = data else { return }
-                        self.initialSetup()
-                        self.homeData = homeData
-                        DispatchQueue.main.async {
-                            self.lblQuote.text = self.homeData?.quote
-                            if let author = self.homeData?.author {
-                                if author == "Unknown" || author == "unknown" {
-                                    self.lblAuthorName.text = "- John Muir"
-                                } else {
-                                    self.lblAuthorName.text = "- \(author)"
-                                }
-                            }
-                        }
-                        
-                        // Save to Core Data
-                        self.networker.saveQuoteToCoreData(homeData.quote, homeData.author)
-                    }
-                }
-            }
-        } catch {
-            print("Error fetching data from Core Data: \(error)")
-        }
-    }
     
     @IBAction func btnExploreWithUsTapped(_ sender: Any) {
         let storyboard = UIStoryboard.init(name: "Chapters", bundle: nil)
@@ -95,6 +46,67 @@ class QuotesViewController: UIViewController {
         self.navigationItem.title = ""
         self.navigationController?.pushViewController(controller, animated: false)
         
+    }
+    
+    func getQuotes() {
+        // Fetch quotes from Core Data
+        let fetchRequest: NSFetchRequest<Quotes> = Quotes.fetchRequest()
+        self.quotesOffline = CoreDataManager.shared.loadItems(with: fetchRequest)
+
+        // Check if quotes are available in Core Data
+        if !self.quotesOffline.isEmpty {
+            // Pick a random quote from Core Data
+            if let randomQuote = self.quotesOffline.randomElement() {
+                DispatchQueue.main.async {
+                    self.lblQuote.text = randomQuote.quote
+                    self.lblAuthorName.text = self.formatAuthorName(author: randomQuote.author)
+                    ProgressHUD.dismiss()
+                    self.mainView.isHidden = false
+                }
+            }
+        } else {
+            // Fetch quotes from API
+            fetchQuotesFromAPI()
+        }
+    }
+
+    func fetchQuotesFromAPI() {
+        networker.getRandomQuote { [weak self] (data, status, error) -> Void in
+            if let error = error {
+                UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Something went wrong!", alertMessage: error.localizedDescription)
+                return
+            }
+            if let status = status, let self = self, let quotes = data {
+                self.setupInitialUI()
+                self.saveData(quotes: quotes)
+                DispatchQueue.main.async {
+                    self.lblQuote.text = quotes.first?.quote
+                    self.lblAuthorName.text = self.formatAuthorName(author: quotes.first?.author)
+                    ProgressHUD.dismiss()
+                    self.mainView.isHidden = false
+                }
+            }
+        }
+    }
+
+    func formatAuthorName(author: String?) -> String {
+        guard let author = author, !author.lowercased().contains("unknown") else {
+            return "- John Muir"
+        }
+        return "- \(author)"
+    }
+    
+    func saveData(quotes: [HomeData]) {
+        
+        CoreDataManager.shared.deleteAllData(forEntity: "Quotes")
+        
+        for quote in quotes {
+            let item = Quotes(context: self.context)
+            item.author = quote.author
+            item.quote = quote.quote
+            self.quotesOffline.append(item)
+            CoreDataManager.shared.saveItems()
+        }
     }
     
 }

@@ -13,7 +13,7 @@ class UrlConstant {
     
     static var allContentStartUrl = "http://146.115.2.17:8080/"
     
-    static var quotessUrl =  "\(baseUrl)/api/quotes/random"
+    static var quotessUrl =  "\(baseUrl)/api/quotes"
 
     static var chaptersUrl =  "\(baseUrl)/api/chapters"
     

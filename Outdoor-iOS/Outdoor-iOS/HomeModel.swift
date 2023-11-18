@@ -20,7 +20,7 @@ class HomeModel {
         session = URLSession(configuration: config)
     }
     
-    func getRandomQuote(completion: @escaping (HomeData?, _ status: Bool?, Error?) -> (Void)) {
+    func getRandomQuote(completion: @escaping ([HomeData]?, _ status: Bool?, Error?) -> (Void)) {
         
         let connectivity = GlobalConstant.isConnectedToInternet()
         
@@ -61,11 +61,8 @@ class HomeModel {
                 }
                 
                 do {
-                    let response = try JSONDecoder().decode(HomeData.self, from: data)
+                    let response = try JSONDecoder().decode([HomeData].self, from: data)
                     DispatchQueue.main.async {
-                        if let quote = response as? HomeData {
-                            self.saveQuoteToCoreData(quote.quote, quote.author)
-                        }
                         completion(response, true, nil)
                     }
                 } catch let error {
