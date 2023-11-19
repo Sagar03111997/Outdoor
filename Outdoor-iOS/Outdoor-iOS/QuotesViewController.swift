@@ -60,6 +60,7 @@ class QuotesViewController: UIViewController {
             // Pick a random quote from Core Data
             if let randomQuote = self.quotesOffline.randomElement() {
                 DispatchQueue.main.async {
+                    self.btnExplore.isHidden = false
                     self.lblQuote.text = randomQuote.quote
                     self.lblAuthorName.text = self.formatAuthorName(author: randomQuote.author)
                     ProgressHUD.dismiss()
