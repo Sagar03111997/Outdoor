@@ -31,7 +31,8 @@ class CoreDataManager {
     }
     
     //MARK: Method to load items
-    func loadItems<T: NSManagedObject>(with request: NSFetchRequest<T>) -> [T] {
+    func loadItems<T: NSManagedObject>(with request: NSFetchRequest<T>, predicate: NSPredicate? = nil) -> [T] {
+        request.predicate = predicate
         do {
             let result = try context.fetch(request)
             return result

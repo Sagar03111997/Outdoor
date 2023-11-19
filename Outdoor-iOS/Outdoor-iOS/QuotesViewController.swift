@@ -21,7 +21,7 @@ class QuotesViewController: UIViewController {
     let networker = HomeModel.shared
     var homeData = [HomeData]()
     var quotesOffline = [Quotes]()
-    var dataCoordinator: DataCoordinator?
+    var downloadContent: DownloadContent?
     
     let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
@@ -105,8 +105,8 @@ class QuotesViewController: UIViewController {
     func downloadData() {
         // Handle quotes data...
         // Once done, start fetching other data
-        dataCoordinator = DataCoordinator(networker: ChaptersModel.shared, coreDataManager: CoreDataManager.shared)
-        dataCoordinator?.startFetchingData { error in
+        downloadContent = DownloadContent(networker: ChaptersModel.shared, poiNetworker: PointOfInterestModel.shared, coreDataManager: CoreDataManager.shared)
+        downloadContent?.startFetchingData { error in
             if let error = error {
                 UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Something went wrong!", alertMessage: error.localizedDescription)
                 return
