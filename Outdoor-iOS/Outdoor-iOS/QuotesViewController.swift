@@ -21,6 +21,7 @@ class QuotesViewController: UIViewController {
     let networker = HomeModel.shared
     var homeData = [HomeData]()
     var quotesOffline = [Quotes]()
+    var dataCoordinator: DataCoordinator?
     
     let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
@@ -68,24 +69,49 @@ class QuotesViewController: UIViewController {
             // Fetch quotes from API
             fetchQuotesFromAPI()
         }
+        
     }
 
     func fetchQuotesFromAPI() {
-        networker.getRandomQuote { [weak self] (data, status, error) -> Void in
+        networker.getRandomQuote { [weak self] (data, status, error) in
+            guard let self = self else { return }
+
             if let error = error {
                 UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Something went wrong!", alertMessage: error.localizedDescription)
                 return
             }
-            if let status = status, let self = self, let quotes = data {
-                self.setupInitialUI()
+
+            if status == true, let quotes = data {
                 self.saveData(quotes: quotes)
                 DispatchQueue.main.async {
-                    self.lblQuote.text = quotes.first?.quote
-                    self.lblAuthorName.text = self.formatAuthorName(author: quotes.first?.author)
+                    if let quote = quotes.first {
+                        self.displayQuote(quote)
+                        self.downloadData()  // Start downloading other data
+                    }
                     ProgressHUD.dismiss()
                     self.mainView.isHidden = false
                 }
             }
+        }
+    }
+    
+    func displayQuote(_ quote: HomeData) {
+        self.lblQuote.text = quote.quote
+        self.lblAuthorName.text = self.formatAuthorName(author: quote.author)
+    }
+
+
+    
+    func downloadData() {
+        // Handle quotes data...
+        // Once done, start fetching other data
+        dataCoordinator = DataCoordinator(networker: ChaptersModel.shared, coreDataManager: CoreDataManager.shared)
+        dataCoordinator?.startFetchingData { error in
+            if let error = error {
+                UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Something went wrong!", alertMessage: error.localizedDescription)
+                return
+            }
+            // Data fetching completed
         }
     }
 

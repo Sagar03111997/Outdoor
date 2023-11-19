@@ -43,7 +43,7 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
         if GlobalConstant.isConnectedToInternet() {
             ProgressHUD.show()
             mainView.isHidden = true
-            getPointOfInterestData(id: individualChapterData?.id ?? 1)
+            getPointOfInterestData()
         } else {
             mainView.isHidden = false
             ProgressHUD.dismiss()
@@ -87,8 +87,8 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
     }
     
     // MARK: API call
-    func getPointOfInterestData(id: Int) {
-        networker.getPointOfInterest(id: id, completion: { [weak self] (data, status, error) in
+    func getPointOfInterestData() {
+        networker.getPointOfInterest(completion: { [weak self] (data, status, error) in
             guard let self = self else { return }
 
             if let responseError = error {
@@ -224,11 +224,6 @@ class PointOfInterestViewController: UIViewController, UITextFieldDelegate {
                 self.downloadAndSaveFile(urlString: videoUrl, poiId: Int64(index), contentType: 2) { localPath, error in
                     downloadGroup.leave()
                 }
-            }
-            
-            downloadGroup.notify(queue: .main) {
-                ProgressHUD.dismiss()
-                self.pushNewViewControllerIfNeeded(index: index)
             }
         })
     }
@@ -500,7 +495,7 @@ extension PointOfInterestViewController: UISearchBarDelegate {
             if GlobalConstant.isConnectedToInternet() {
                 ProgressHUD.show()
                 tableViewPointOfInterest.isHidden = true
-                getPointOfInterestData(id: individualChapterData?.id ?? 1)
+//                getPointOfInterestData(id: individualChapterData?.id ?? 1)
             } else {
                 loadItems()
             }

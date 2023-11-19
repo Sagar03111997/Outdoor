@@ -36,6 +36,28 @@ class UtilityMethods: NSObject {
         })
     }
     
+    func setupSearchBar(searchBar: UISearchBar) {
+        searchBar.barTintColor = UIColor(named: "outdoor-color-background")
+        searchBar.tintColor = UIColor(named: "outdoor-color-title-label")
+        searchBar.searchBarStyle = .minimal
+        
+        if let searchTextField = searchBar.value(forKey: "searchField") as? UITextField {
+            searchTextField.backgroundColor = UIColor(named: "outdoor-color-search-background")
+            searchTextField.textColor = UIColor(named: "outdoor-color-title-label")
+            searchTextField.layer.cornerRadius = 10
+            searchTextField.layer.masksToBounds = true
+            
+            if let placeholder = searchTextField.placeholder {
+                searchTextField.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [NSAttributedString.Key.foregroundColor: UIColor(named: "outdoor-color-title-label")!])
+            }
+            
+            if let glassIconView = searchTextField.leftView as? UIImageView {
+                glassIconView.image = glassIconView.image?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
+                glassIconView.tintColor = UIColor(named: "outdoor-color-title-label")
+            }
+        }
+    }
+    
     class func runAfterDelay(_ delay: TimeInterval, block: @escaping () -> Void) {
         let time = DispatchTime.now() + Double(Int64(delay * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC)
         DispatchQueue.main.asyncAfter(deadline: time, execute: block)

@@ -17,12 +17,12 @@ class PointOfInterestModel {
         session = URLSession(configuration: config)
     }
     
-    func getPointOfInterest(id: Int, completion: @escaping ([PointOfInterestData]?, _ status: Bool?, Error?) -> (Void)) {
+    func getPointOfInterest( completion: @escaping ([PointOfInterestData]?, _ status: Bool?, Error?) -> (Void)) {
         
         let connectivity = GlobalConstant.isConnectedToInternet()
         
         if connectivity {
-            let baseUrl = "\(UrlConstant.poiUrl)" + "\(id)"
+//            let baseUrl = "\(UrlConstant.poiUrl)" + "\(id)"
             guard let url = URL(string: "http://146.115.2.17:8080/OutdoorsApi/point-of-interests") else {return}
             
             var request = URLRequest(url: url)
