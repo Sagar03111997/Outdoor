@@ -29,6 +29,7 @@ class QuotesViewController: UIViewController {
     // MARK:- LifeCycle Methods
     override func viewWillAppear(_ animated: Bool) {
         navigationController?.setNavigationBarHidden(true, animated: true)
+        btnExplore.isHidden = true
         setupInitialUI()
         getQuotes()
     }
@@ -103,15 +104,13 @@ class QuotesViewController: UIViewController {
 
     
     func downloadData() {
-        // Handle quotes data...
-        // Once done, start fetching other data
-        downloadContent = DownloadContent(networker: ChaptersModel.shared, poiNetworker: PointOfInterestModel.shared, coreDataManager: CoreDataManager.shared)
+        downloadContent = DownloadContent(networker: ChaptersModel.shared, poiNetworker: PointOfInterestModel.shared, poiContentNetworker: PointOfInterestContentModel.shared, coreDataManager: CoreDataManager.shared)
         downloadContent?.startFetchingData { error in
             if let error = error {
                 UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Something went wrong!", alertMessage: error.localizedDescription)
                 return
             }
-            // Data fetching completed
+            self.btnExplore.isHidden = false
         }
     }
 

@@ -23,7 +23,6 @@ class ChaptersViewController: UIViewController {
     var chaptersOffline = [Chapters]()
     var selectedIndex = -1
     var isCollapse = false
-    let networker = ChaptersModel.shared
     let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     // MARK:- LifeCycle Methods

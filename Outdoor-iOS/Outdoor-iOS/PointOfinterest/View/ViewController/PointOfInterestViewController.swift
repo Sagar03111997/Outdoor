@@ -312,7 +312,7 @@ extension PointOfInterestViewController: UITableViewDelegate, UITableViewDataSou
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         ProgressHUD.show()
-        getPointOfInterestContentData(index: indexPath.row + 1)
+        pushNewViewControllerIfNeeded(index: indexPath.row + 1)
     }
     
 }
