@@ -51,14 +51,21 @@ class VedioViewController: UIViewController {
                 // Load video from local file
                 videoUrl = URL(fileURLWithPath: localVideoPath)
                 prepareVideoThumbnail()
+                mainView.isHidden = false // Show the mainView as video is present
+                lblNoVideo.isHidden = true // Hide the 'No video found' label
             } else {
-                lblNoVideo.isHidden = false
-                lblNoVideo.text = "No video found"
+                mainView.isHidden = true // Hide the mainView as no video is present
+                lblNoVideo.isHidden = false // Show the 'No video found' label
+                lblNoVideo.text = "No video found for this point of Interest!!"
             }
         } catch {
             print("Error fetching video data from context: \(error)")
+            mainView.isHidden = true // Hide the mainView as an error occurred
+            lblNoVideo.isHidden = false // Show the 'No video found' label
+            lblNoVideo.text = "Error loading video"
         }
     }
+
 
     func prepareVideoThumbnail() {
         guard let url = videoUrl else { return }

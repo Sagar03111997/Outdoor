@@ -144,7 +144,7 @@ class AudioViewController: UIViewController {
             (sender as AnyObject).setImage(UIImage(named: "videoPlay"), for: .normal)
         } else {
             player?.play()
-            (sender as AnyObject).setImage(UIImage(named: "videoPause"), for: .normal)
+            (sender as AnyObject).setImage(UIImage(named: "Pause"), for: .normal)
         }
         isAudioPlaying.toggle()
     }
