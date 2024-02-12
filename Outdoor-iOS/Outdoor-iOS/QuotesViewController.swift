@@ -36,7 +36,7 @@ class QuotesViewController: UIViewController {
     
     private func setupInitialUI() {
         mainView.isHidden = true
-        ProgressHUD.show()
+        ProgressHUD.show("Please do not refresh or go back till we download the content for you.", interaction: false)
         view.backgroundColor = UIColor(named: "outdoor-color-background")
         btnExplore.layer.cornerRadius = 25
     }
@@ -90,7 +90,6 @@ class QuotesViewController: UIViewController {
                         self.displayQuote(quote)
                         self.downloadData()  // Start downloading other data
                     }
-                    ProgressHUD.dismiss()
                     self.mainView.isHidden = false
                 }
             }
@@ -111,6 +110,7 @@ class QuotesViewController: UIViewController {
                 UtilityMethods.sharedInstance.showSimpleAlertViewWith(alertTitle: "Something went wrong!", alertMessage: error.localizedDescription)
                 return
             }
+            ProgressHUD.dismiss()
             self.btnExplore.isHidden = false
         }
     }
